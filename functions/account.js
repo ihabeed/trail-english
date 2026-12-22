@@ -13,13 +13,21 @@ export async function onRequest({env,request:r,waitUntil}){
  if(r.method!=='POST'||r.headers.get('Origin')!==url.origin||r.headers.get('Content-Type')!=='application/json')return respond({},403)
  const raw=await r.text()
  if(raw.length>50000)return respond({},413)
- const {action,user,secret,state,rev,owner,remember,confirmDelete}=JSON.parse(raw)
+ const {action,user,secret,state,rev,owner,remember,confirmDelete,code}=JSON.parse(raw)
  const now=Date.now(), db=env.DB, q=(sql,...args)=>db.prepare(sql).bind(...args)
  const [active,...saved]=(r.headers.get('Cookie')?.match(/(?:^|; *)__Host-trail=([^;]+)/)?.[1]||'').split('.').slice(0,7)
  const tok=await digest(active||'')
  const pack=(current,others)=>[current||'-',...others].join('.')
- const send=u=>respond({name:u.display,s:u.progress?JSON.parse(u.progress):null,rev:u.rev})
- const session=key=>q('SELECT u.name,u.display FROM sessions t JOIN users u ON u.name=t.name WHERE t.token=? AND t.expires>?',key,now).first()
+ const send=async u=>respond({name:u.display,s:u.progress?JSON.parse(u.progress):null,rev:u.rev,isAdmin:!!await ownerEntry(u.name)})
+ const unblocked="NOT EXISTS (SELECT 1 FROM trail_account_status b WHERE b.name=u.name AND b.blocked=1)"
+ const session=key=>q('SELECT u.name,u.display FROM sessions t JOIN users u ON u.name=t.name WHERE t.token=? AND t.expires>? AND '+unblocked,key,now).first()
+ const touch=async(key,name)=>{
+ const activeSql=' FROM sessions t JOIN users u ON u.name=t.name WHERE t.token=? AND t.name=? AND t.expires>? AND '+unblocked
+ await db.batch([
+ q('INSERT INTO trail_user_activity(name,last_seen) SELECT u.name,?'+activeSql+' ON CONFLICT(name) DO UPDATE SET last_seen=MAX(last_seen,excluded.last_seen)',now,key,name,now),
+ q('INSERT INTO trail_session_activity(token,name,last_seen) SELECT t.token,u.name,?'+activeSql+' ON CONFLICT(token) DO UPDATE SET last_seen=MAX(last_seen,excluded.last_seen)',now,key,name,now)])
+ }
+ const ownerEntry=async name=>q('SELECT 1 AS yes FROM trail_admin_owners a JOIN users u ON u.name=a.name AND u.salt=a.user_salt WHERE a.name=?',name).first()
  const list=async()=>{const items=[]
  for(const rawToken of saved){
  if(!/^[a-f0-9]{64}$/.test(rawToken))continue
@@ -49,9 +57,11 @@ export async function onRequest({env,request:r,waitUntil}){
  }else if(cur)await q('DELETE FROM sessions WHERE token=?',tok).run()
  return respond({},200,pack(chosen?.rawToken,others))
  }
- if(action==='me'||action==='save'){
- const u=await q('SELECT u.display,u.progress,u.rev,u.name FROM sessions t JOIN users u ON t.name=u.name WHERE t.token=? AND t.expires>?',tok,now).first()
+ if(action==='me'||action==='save'||action==='presence'){
+ const u=await q('SELECT u.display,u.progress,u.rev,u.name FROM sessions t JOIN users u ON t.name=u.name WHERE t.token=? AND t.expires>? AND '+unblocked,tok,now).first()
  if(!u)return respond({},401)
+ await touch(tok,u.name)
+ if(action==='presence')return respond({})
  if(action==='me')return send(u)
  const valid=i=>Number.isInteger(i)&&i>=0&&i<36
  if(owner!==u.display||!state||!valid(state.next)||![state.errors,state.done].every(a=>Array.isArray(a)&&a.length<=36&&a.every(valid))||!state.daily||!Object.entries(state.daily).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isSafeInteger(v)&&v>=0))return respond({},400)
@@ -71,35 +81,58 @@ export async function onRequest({env,request:r,waitUntil}){
  const grammar=state.grammar===undefined?(previous.grammar||{}):state.grammar
  if(!grammar||typeof grammar!=='object'||Array.isArray(grammar)||Object.keys(grammar).length>52||!Object.entries(grammar).every(([k,v])=>/^(0|[1-9]|[1-4][0-9]|5[01])$/.test(k)&&Number.isSafeInteger(v)&&v>=0&&v<=now+86400000))return respond({},400)
  const p=JSON.stringify({writing:history,vocab,skills,grammar,profile,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
- const result=await q('UPDATE users SET progress=?,rev=rev+1 WHERE name=? AND rev=?',p,u.name,rev).run()
+ const result=await q("UPDATE users SET progress=?,rev=rev+1 WHERE name=? AND rev=? AND NOT EXISTS (SELECT 1 FROM trail_account_status b WHERE b.name=users.name AND b.blocked=1) AND EXISTS (SELECT 1 FROM sessions t WHERE t.name=users.name AND t.token=? AND t.expires>?)",p,u.name,rev,tok,now).run()
  return result.meta.changes?respond({rev:rev+1}):respond({},409)
  }
- if(!['login','register','delete'].includes(action)||typeof user!=='string'||!/^[A-Za-z][A-Za-z0-9_]{1,23}$/.test(user)||typeof secret!=='string'||!/^[a-f0-9]{64}$/.test(secret))return respond({},400)
+ if(!['login','register','delete','recover'].includes(action)||typeof user!=='string'||!/^[A-Za-z][A-Za-z0-9_]{1,23}$/.test(user)||typeof secret!=='string'||!/^[a-f0-9]{64}$/.test(secret))return respond({},400)
  const name=user.toLowerCase(),windowId=Math.floor(now/600000),ip=await digest(r.headers.get('CF-Connecting-IP')||'local')
  const limits=await db.batch([ip,'u:'+name].map(k=>q('INSERT INTO limits VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET v=v+1 RETURNING v',k+windowId,now+600000)))
  if(limits[0].results[0].v>35||limits[1].results[0].v>12)return respond({},429)
+ if(action==='recover'){
+ if(typeof code!=='string'||!/^[a-f0-9]{64}$/.test(code))return respond({},401)
+ const codeHash=await digest(code),newSalt=random(),newHash=await derive(secret,newSalt)
+ const validCode='EXISTS (SELECT 1 FROM trail_recovery_codes c WHERE c.name=users.name AND c.user_salt=users.salt AND c.code_hash=? AND c.expires>?)'
+ const notOwner='NOT EXISTS (SELECT 1 FROM trail_admin_owners a WHERE a.name=users.name AND a.user_salt=users.salt)'
+ const notBlocked='NOT EXISTS (SELECT 1 FROM trail_account_status b WHERE b.name=users.name AND b.blocked=1)'
+ const resetDone='EXISTS (SELECT 1 FROM users WHERE name=? AND salt=?)'
+ const writes=await db.batch([
+ q('UPDATE users SET salt=?,hash=?,rev=rev+1 WHERE name=? AND '+validCode+' AND '+notOwner+' AND '+notBlocked,newSalt,newHash,name,codeHash,now),
+ q('DELETE FROM sessions WHERE name=? AND '+resetDone,name,name,newSalt),
+ q('DELETE FROM trail_session_activity WHERE name=? AND '+resetDone,name,name,newSalt),
+ q("INSERT INTO trail_recovery_audit(actor,target,action,at) SELECT ?,?,'reset',? WHERE "+resetDone,name,name,now,name,newSalt),
+ q('DELETE FROM trail_recovery_codes WHERE name=? AND code_hash=? AND '+resetDone,name,codeHash,name,newSalt)])
+ return writes[0].meta.changes===1?respond({ok:true}):respond({},401)
+ }
  let u=await q('SELECT * FROM users WHERE name=?',name).first()
  const salt=u?.salt||random(), hash=await derive(secret,salt)
  if(action==='register'){
  if(u)return respond({},409)
  const result=await q('INSERT OR IGNORE INTO users(name,display,salt,hash) VALUES (?,?,?,?)',name,user,salt,hash).run()
  if(!result.meta.changes)return respond({},409)
- u={display:user,rev:0}
+ u={display:user,rev:0,salt,hash}
  }else if(!u||!crypto.subtle.timingSafeEqual(encode(hash),encode(u.hash)))return respond({},401)
+ if(await q('SELECT 1 AS yes FROM trail_account_status WHERE name=? AND blocked=1',name).first())return respond({},403)
  if(action==='delete'){
+ if(await ownerEntry(name))return respond({},403)
  const cur=await session(tok)
  if(confirmDelete!==true||!cur||cur.name!==name||cur.display!==owner)return respond({},403)
  const others=(await list()).filter(x=>x.name!==name).map(x=>x.rawToken)
- const deleted=await db.batch([q('DELETE FROM sessions WHERE name=? AND EXISTS (SELECT 1 FROM users WHERE name=? AND hash=?)',name,name,hash),q('DELETE FROM users WHERE name=? AND hash=?',name,hash)])
- if(!deleted[1].meta.changes)return respond({},409)
+ const canDelete='EXISTS (SELECT 1 FROM users u WHERE u.name=? AND u.hash=? AND NOT EXISTS(SELECT 1 FROM trail_admin_owners a WHERE a.name=u.name AND a.user_salt=u.salt) AND '+unblocked+')'
+ const tables=['sessions','trail_session_activity','trail_user_activity','trail_account_status','trail_recovery_codes','trail_admin_pending']
+ const deleted=await db.batch([...tables.map(table=>q('DELETE FROM '+table+' WHERE name=? AND '+canDelete,name,name,hash)),q('DELETE FROM users WHERE name=? AND '+canDelete,name,name,hash)])
+ if(!deleted[deleted.length-1].meta.changes)return respond({},409)
  return respond({},200,others.length?pack('',others):'clear')
  }
  const token=random()
  const parked=await list()
  const others=parked.filter(x=>x.name!==name).map(x=>x.rawToken)
 
- await db.batch([...parked.filter(x=>x.name===name).map(x=>q('DELETE FROM sessions WHERE token=?',x.key)),q('DELETE FROM limits WHERE expires<?',now),q('DELETE FROM sessions WHERE expires<? OR token=?',now,tok),q('INSERT INTO sessions VALUES (?,?,?)',await digest(token),name,now+2592000000)])
- return respond({name:u.display,rev:u.rev,s:u.progress?JSON.parse(u.progress):null},200,pack(token,others))
+ const key=await digest(token)
+ const logged=await db.batch([...parked.filter(x=>x.name===name).map(x=>q('DELETE FROM sessions WHERE token=?',x.key)),q('DELETE FROM limits WHERE expires<?',now),q('DELETE FROM sessions WHERE expires<? OR token=?',now,tok),q('INSERT INTO sessions(token,name,expires) SELECT ?,u.name,? FROM users u WHERE u.name=? AND u.salt=? AND u.hash=? AND '+unblocked,key,now+2592000000,name,salt,hash)])
+ if(!logged[logged.length-1].meta.changes)return respond({},403)
+ await touch(key,name)
+ await q('DELETE FROM trail_session_activity WHERE token NOT IN (SELECT token FROM sessions)').run()
+ return respond({name:u.display,rev:u.rev,s:u.progress?JSON.parse(u.progress):null,isAdmin:!!await ownerEntry(name)},200,pack(token,others))
  }catch{return respond({},500)}
 }
 
