@@ -56,12 +56,21 @@ export async function onRequest({env,request:r,waitUntil}){
  const valid=i=>Number.isInteger(i)&&i>=0&&i<36
  if(owner!==u.display||!state||!valid(state.next)||![state.errors,state.done].every(a=>Array.isArray(a)&&a.length<=36&&a.every(valid))||!state.daily||!Object.entries(state.daily).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isSafeInteger(v)&&v>=0))return respond({},400)
  const profile=state.profile||{}
- if(typeof profile!=='object'||Array.isArray(profile)||!Object.entries(profile).every(([k,v])=>typeof v==='string'&&['name','city','food','age','hobby','country'].includes(k)&&(!v||(k==='age'?/^\d{1,3}$/.test(v)&&+v>=2&&+v<=119:k==='country'?/^[A-Z]{2}$/.test(v):/^[A-Za-z][A-Za-z ']{0,31}$/.test(v)))))return respond({},400)
+ if(typeof profile!=='object'||Array.isArray(profile)||!Object.entries(profile).every(([k,v])=>typeof v==='string'&&['name','city','food','age','hobby','country','level'].includes(k)&&(!v||(k==='age'?/^\d{1,3}$/.test(v)&&+v>=2&&+v<=119:k==='country'?/^[A-Z]{2}$/.test(v):k==='level'?['pre','A1','A2','B1','B2','C1','C2'].includes(v):/^[A-Za-z][A-Za-z ']{0,31}$/.test(v)))))return respond({},400)
  const writing=state.writing===undefined?(JSON.parse(u.progress||'{}').writing||[]):state.writing
  const validAttempt=x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<40&&typeof x.ok==='boolean'&&Number.isSafeInteger(x.time)&&x.time>=0&&x.time<=8640000000000000&&[x.raw,x.form,x.model].every(v=>typeof v==='string'&&v.length>0&&v.length<=180)
  if(!Array.isArray(writing)||writing.length>40||!writing.every(validAttempt))return respond({},400)
  const history=writing.map(({i,ok,time,raw,form,model})=>({i,ok,time,raw,form,model}))
- const p=JSON.stringify({writing:history,profile,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
+ const previous=JSON.parse(u.progress||'{}')
+ const vocab=state.vocab===undefined?(previous.vocab||{}):state.vocab
+ const validVocab=([key,value])=>/^v1-(a1|a2|b1|b2|c1|c2)-[01][0-9]$/.test(key)&&Array.isArray(value)&&value.length===4&&value.every(Number.isSafeInteger)&&value[0]>=0&&value[0]<=now+365*86400000&&value[1]>=0&&value[1]<=6&&value[2]>=1&&value[2]<=10000&&value[3]>=0&&value[3]<=value[2]
+ if(!vocab||typeof vocab!=='object'||Array.isArray(vocab)||Object.keys(vocab).length>120||!Object.entries(vocab).every(validVocab))return respond({},400)
+ const skills=state.skills===undefined?(previous.skills||{}):state.skills
+ const validScore=x=>x&&Number.isSafeInteger(x.at)&&x.at>=0&&x.at<=now+86400000&&Array.isArray(x.scores)&&x.scores.length===3&&x.scores.every((v,i)=>v===null&&i===1||Number.isInteger(v)&&v>=0&&v<=2)
+ if(!skills||typeof skills!=='object'||Array.isArray(skills)||Object.keys(skills).length>6||!Object.entries(skills).every(([k,v])=>/^[0-5]$/.test(k)&&Array.isArray(v)&&v.length<=8&&v.every(validScore)))return respond({},400)
+ const grammar=state.grammar===undefined?(previous.grammar||{}):state.grammar
+ if(!grammar||typeof grammar!=='object'||Array.isArray(grammar)||Object.keys(grammar).length>52||!Object.entries(grammar).every(([k,v])=>/^(0|[1-9]|[1-4][0-9]|5[01])$/.test(k)&&Number.isSafeInteger(v)&&v>=0&&v<=now+86400000))return respond({},400)
+ const p=JSON.stringify({writing:history,vocab,skills,grammar,profile,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
  const result=await q('UPDATE users SET progress=?,rev=rev+1 WHERE name=? AND rev=?',p,u.name,rev).run()
  return result.meta.changes?respond({rev:rev+1}):respond({},409)
  }
@@ -93,3 +102,4 @@ export async function onRequest({env,request:r,waitUntil}){
  return respond({name:u.display,rev:u.rev,s:u.progress?JSON.parse(u.progress):null},200,pack(token,others))
  }catch{return respond({},500)}
 }
+
