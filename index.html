@@ -925,6 +925,7 @@ function speechUI(a){
  <div id=studio>
  <div class=row><label for=mic>المايك</label><button class=link type=button id=refresh onclick="listMics(true)">عرض المايكات</button></div>
  <select id=mic aria-label="اختيار المايك"><option value="">الافتراضي للجهاز</option></select>
+ <label for=voiceEngine>محرك التعرف</label><select id=voiceEngine><option value=standard>المحرك العادي · كلمات أثناء الكلام</option><option value=multilingual>Whisper متعدد اللغات · تجريبي على الجهاز</option><option id=voiceCloudOption value=cloud disabled>Whisper متعدد اللغات السحابي · غير مفعّل بعد</option></select><p class=muted>المحرّك متعدد اللغات يفهم الصوت بعد إكمال الجملة ويحاول التعرف بلغات مختلفة. لا يضمن صحة كل كلمة.</p>
  <label class=choice><input type=checkbox id=local> التعرّف على جهازي</label>
  <div class=muted id=privacy></div>
  <div class=row><strong id=take>المحاولة الأولى</strong><span id=stars aria-label="عدد المحاولات الصحيحة">☆ ☆</span></div>
@@ -939,11 +940,11 @@ function speechUI(a){
 function tell(t){if($('#msg'))$('#msg').textContent=t}
 function resetControls(){
  if(!$('#studio'))return
- for(const x of ['mic','refresh','record','local'])$('#'+x).disabled=locked
+ for(const x of ['mic','refresh','record','local','voiceEngine'])if($('#'+x))$('#'+x).disabled=locked
  $('#confirmVoice').disabled=true;$('#cancelVoice').hidden=true
  if($('#nameRetry'))$('#nameRetry').hidden=locked||!nameRetryPrefix||!!selected||!nativeSpeech()
  $('#record').textContent=wins?'كرّر الجملة':'ابدأ النطق'
- $('#local').disabled=locked||!!selected||!(window.SpeechRecognition||window.webkitSpeechRecognition)
+ $('#local').disabled=locked||voiceEngine!=='standard'||!!selected||!(window.SpeechRecognition||window.webkitSpeechRecognition)
 }
 function cancelSpeech(){
  if(!rec)return
@@ -952,7 +953,7 @@ function cancelSpeech(){
 function showMode(){
  const local=!!selected||useLocal||!(window.SpeechRecognition||window.webkitSpeechRecognition)
  $('#local').checked=local
- $('#privacy').textContent=local?'كلامك يظهر وأنت تتكلّم، والصوت يبقى على جهازك.':'نشوف الكلمات اللي يفهمها المتصفح، وممكن يرسل صوتك لخدمة النطق عنده. المايك المحدّد يدويًا يستخدم التعرّف على الجهاز.'
+ $('#privacy').textContent=voiceEngine==='multilingual'?'التسجيل يبقى على جهازك. قد يستغرق التحليل وقتًا بعد انتهاء كلامك.':voiceEngine==='cloud'?'عند بدء النطق، يرسل تسجيل التمرين إلى Cloudflare للتعرّف. لا تحفظ الصفحة صوتك.':local?'كلامك يظهر وأنت تتكلّم، والصوت يبقى على جهازك.':'نشوف الكلمات اللي يفهمها المتصفح، وممكن يرسل صوتك لخدمة النطق عنده. المايك المحدّد يدويًا يستخدم التعرّف على الجهاز.'
  resetControls()
 }
 function micError(e){
@@ -980,7 +981,7 @@ function prepareSpeech(){
  wins=0;nameRetryPrefix=''
  $('#mic').onchange=e=>{selected=e.target.value;showMode();tell('جاهز. اضغط ابدأ النطق.')}
  $('#local').onchange=e=>{useLocal=e.target.checked;showMode()}
- showMode();listMics();if(!speechPack&&!loading)warmSpeech().catch(()=>{})
+ setVoiceEngineUI();showMode();listMics();if(!speechPack&&!loading)warmSpeech().catch(()=>{})
 }
 function spoken(v){const line=recognizedNameLine(v);return line.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').replace(/\b\d{1,3}\b/g,x=>+x<=119?numberWord(+x):x).replace(/[^\p{L}\p{N} _]/gu,' ').trim().replace(/ +/g,' ').replace(/\bi m\b/g,'im').replace(/\bwouldve\b/g,'would have').replace(/\bim\b/g,'i am').replace(/\bive\b/g,'i have').replace(/\b(?:its|it s)\b/g,'it is').replace(/\bcant\b/g,'cannot').replace(/\bwe ll\b/g,'well')}
 function assess(text,verifiedNameAlias=false){
@@ -1013,6 +1014,7 @@ function assess(text,verifiedNameAlias=false){
 }
 async function speak(again=false,arabicName=false){
  if(rec||locked||!$('#studio'))return
+ if(!arabicName&&voiceEngine!=='standard')return speakMulti(again)
  if(arabicName&&(!nameRetryPrefix||selected||!nativeSpeech()))return
  const priorNamePrefix=arabicName?nameRetryPrefix:'',nameLanguage=arabicName?$('#nameLanguage').value:'en-US',nativeAlias=arabicName?$('#nameAlias').value.trim():''
  const validNativeName=v=>sameName(v,firstName)||(!!nameKey(nativeAlias)&&nameKey(v)===nameKey(nativeAlias))
@@ -1460,21 +1462,45 @@ function trailTranslationNotes(english){
  return a.length?'ملاحظات على تراكيب وكلمات معروفة؛ ليست تحليلًا كاملًا للجملة:\n• '+a.join('\n• '):'المترجم المحلي لا يشرح هذه الصياغة تلقائيًا. ارجع إلى منهج القواعد لمراجعة التحليل.'
 }
 const TrailTranslator=(()=>{let local,portable,loading;const options={sourceLanguage:'ar',targetLanguage:'en'};
-function open(){set('<div class="panel translation-box"><div class=row><small>مساعدك في التعبير</small>'+btn('رجوع','home()','link')+'</div><h1>المترجم العربي إلى الإنجليزي</h1><p>اكتب جملة بالعربي. نعطيك ترجمة مقترحة بالإنجليزي وملاحظات على القواعد المعروفة. اللهجات والسياق قد تحتاج تصحيحًا.</p><label for=trSource>العربية</label><textarea id=trSource lang=ar dir=rtl maxlength=300 rows=5 placeholder="مثال: أبي أشرب موية"></textarea><small id=trCount>0 / 300</small><button id=trLocal class=primary>ترجم على الجهاز</button><button id=trPortable>مترجم محلي بديل (تحميل أول مرة)</button><p class=muted>بدون إرسال الجمل إلى خادم الترجمة. بعض المتصفحات تدعم الترجمة المدمجة. المترجم البديل تجريبي ويحمّل ملفات لغة بحجم يقارب 120 ميغا أو أكثر أول مرة؛ قد يحتاج ذاكرة أكبر على الجوال. لا يضمن دقة كل اللهجات. الشرح الكامل عبر الخدمة السحابية غير مفعّل حاليًا.</p><div id=trStatus role=status></div><div id=trOut class=en lang=en dir=ltr style="white-space:pre-wrap;min-height:72px" aria-live=polite></div><div class=context><h3>كيف تكوّنت الجملة؟</h3><p id=trExplain dir=rtl style="white-space:pre-wrap"></p></div><div class=row><button id=trListen disabled>استمع</button><button id=trCopy disabled>نسخ</button></div></div>');
- const src=$('#trSource'),out=$('#trOut'),explain=$('#trExplain'),status=$('#trStatus'),a=$('#trLocal'),b=$('#trPortable'),copy=$('#trCopy'),listen=$('#trListen');let busy=false;
+function open(){set('<div class="panel translation-box"><div class=row><small>مساعدك في التعبير</small>'+btn('رجوع','home()','link')+'</div><h1>المترجم العربي إلى الإنجليزي</h1><p>اكتب جملة بالعربي. نعطيك ترجمة مقترحة بالإنجليزي وملاحظات على القواعد المعروفة. اللهجات والسياق قد تحتاج تصحيحًا.</p><label for=trSource>العربية</label><textarea id=trSource lang=ar dir=rtl maxlength=300 rows=5 placeholder="مثال: أبي أشرب موية"></textarea><small id=trCount>0 / 300</small><button id=trLocal class=primary>ترجم على الجهاز</button><button id=trPortable>مترجم محلي بديل (تحميل أول مرة)</button><button id=trCloud disabled hidden>ترجمة وشرح كامل عبر الخدمة</button><p id=trCloudPrivacy class=muted hidden>هذا الخيار يرسل النص إلى Cloudflare للترجمة والشرح. لا تدخل معلومات شخصية أو سرية.</p><p class=muted>بدون إرسال الجمل إلى خادم الترجمة. بعض المتصفحات تدعم الترجمة المدمجة. المترجم البديل تجريبي ويحمّل ملفات لغة بحجم يقارب 120 ميغا أو أكثر أول مرة؛ قد يحتاج ذاكرة أكبر على الجوال. لا يضمن دقة كل اللهجات. الشرح الكامل عبر الخدمة السحابية غير مفعّل حاليًا.</p><div id=trStatus role=status></div><div id=trOut class=en lang=en dir=ltr style="white-space:pre-wrap;min-height:72px" aria-live=polite></div><div class=context><h3>كيف تكوّنت الجملة؟</h3><p id=trExplain dir=rtl style="white-space:pre-wrap"></p></div><div class=row><button id=trListen disabled>استمع</button><button id=trCopy disabled>نسخ</button></div></div>');
+ const src=$('#trSource'),out=$('#trOut'),explain=$('#trExplain'),status=$('#trStatus'),a=$('#trLocal'),b=$('#trPortable'),copy=$('#trCopy'),listen=$('#trListen'),cloudButton=$('#trCloud');let busy=false,cloudAvailable=false;fetch('/language',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(x=>{cloudAvailable=x.cloud===true;if(src.isConnected&&cloudAvailable){cloudButton.hidden=false;cloudButton.disabled=false;$('#trCloudPrivacy').hidden=false}}).catch(()=>{});
  src.addEventListener('input',()=>$('#trCount').textContent=Array.from(src.value).length+' / 300')
  a.disabled=!globalThis.Translator;if(a.disabled)a.textContent='الترجمة المدمجة غير متاحة على هذا المتصفح'
- async function run(kind){if(busy)return;const text=src.value.trim();if(!text||!/[\u0600-\u06ff]/.test(text)){status.textContent='اكتب جملة عربية أول.';return}if(Array.from(text).length>300){status.textContent='اختصر الجملة إلى 300 حرف.';return}busy=true;a.disabled=b.disabled=true;copy.disabled=listen.disabled=true;out.textContent=explain.textContent='';status.textContent='جارٍ الترجمة…';
- try{let translated;
- if(kind==='native'){if(await Translator.availability(options)==='unavailable')throw Error('العربية غير مدعومة في المترجم المدمج؛ جرّب البديل.');if(!local)local=await Translator.create({...options,monitor(m){m.addEventListener('downloadprogress',e=>{if(src.isConnected)status.textContent='تحميل ملفات الترجمة: '+Math.round(e.loaded*100)+'٪'})}});translated=await local.translate(text)}
+ async function run(kind){if(busy)return;const text=src.value.trim();if(!text||!/[\u0600-\u06ff]/.test(text)){status.textContent='اكتب جملة عربية أول.';return}if(Array.from(text).length>300){status.textContent='اختصر الجملة إلى 300 حرف.';return}busy=true;a.disabled=b.disabled=cloudButton.disabled=true;copy.disabled=listen.disabled=true;out.textContent=explain.textContent='';status.textContent='جارٍ الترجمة…';
+ try{let translated,details='';
+ if(kind==='cloud'){const res=await fetch('/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});const data=await res.json();if(!res.ok)throw Error(data.message||'خدمة الترجمة غير متاحة.');translated=data.translation;details=data.explanation;if(typeof details!=='string'||!details.trim())throw Error('ما وصلنا شرح صالح.')}
+ else if(kind==='native'){if(await Translator.availability(options)==='unavailable')throw Error('العربية غير مدعومة في المترجم المدمج؛ جرّب البديل.');if(!local)local=await Translator.create({...options,monitor(m){m.addEventListener('downloadprogress',e=>{if(src.isConnected)status.textContent='تحميل ملفات الترجمة: '+Math.round(e.loaded*100)+'٪'})}});translated=await local.translate(text)}
  else{if(!portable){if(!loading)loading=(async()=>{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;return pipeline('translation','Xenova/opus-mt-ar-en',{device:'wasm',dtype:'q8',revision:'09c7556',progress_callback:p=>{if(src.isConnected&&Number.isFinite(p.progress))status.textContent='تجهيز ملفات اللغة: '+Math.round(p.progress)+'٪ من الملف الحالي'}})})();try{portable=await loading}finally{loading=null}}if(!src.isConnected)return;status.textContent='جارٍ الترجمة محليًا…';const res=await portable(text,{max_new_tokens:256});translated=res?.[0]?.translation_text}
  if(typeof translated!=='string'||!translated.trim()||!/[A-Za-z]/.test(translated))throw Error('ما وصلت ترجمة إنجليزية صالحة. حاول بصياغة أخرى.')
- if(src.isConnected){out.textContent=translated.trim();explain.textContent=trailTranslationNotes(translated);status.textContent='تمت الترجمة المحلية (اقتراح يمكن مراجعته).';copy.disabled=listen.disabled=false}
- }catch(e){if(src.isConnected)status.textContent='تعذرت الترجمة على جهازك. جرّب متصفح Chrome حديثًا أو جملة أقصر. '+(kind==='native'&&e.message?.includes('العربية')?e.message:'')}
- finally{busy=false;if(src.isConnected){a.disabled=!globalThis.Translator;b.disabled=false}}}
- a.onclick=()=>run('native');b.onclick=()=>{if(portable||confirm('المترجم البديل يحتاج تنزيل ملفات كبيرة، حوالي 120 ميغا أو أكثر. تبدأ التنزيل؟'))run('portable')};copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='تم النسخ.'}catch{status.textContent='حدد الترجمة وانسخها يدويًا.'}};listen.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(out.textContent);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch{status.textContent='الصوت غير متاح في متصفحك.'}}
+ if(src.isConnected){out.textContent=translated.trim();explain.textContent=details||trailTranslationNotes(translated);status.textContent=kind==='cloud'?'تمت الترجمة والشرح المقترح.':'تمت الترجمة المحلية (اقتراح يمكن مراجعته).';copy.disabled=listen.disabled=false}
+ }catch(e){if(src.isConnected)status.textContent=kind==='cloud'?(e.message||'تعذرت الترجمة السحابية.'):('تعذرت الترجمة على جهازك. جرّب متصفح Chrome حديثًا أو جملة أقصر. '+(kind==='native'&&e.message?.includes('العربية')?e.message:''))}
+ finally{busy=false;if(src.isConnected){a.disabled=!globalThis.Translator;b.disabled=false;cloudButton.disabled=!cloudAvailable}}}
+ a.onclick=()=>run('native');cloudButton.onclick=()=>{if(cloudAvailable)run('cloud')};b.onclick=()=>{if(portable||confirm('المترجم البديل يحتاج تنزيل ملفات كبيرة، حوالي 120 ميغا أو أكثر. تبدأ التنزيل؟'))run('portable')};copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='تم النسخ.'}catch{status.textContent='حدد الترجمة وانسخها يدويًا.'}};listen.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(out.textContent);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch{status.textContent='الصوت غير متاح في متصفحك.'}}
 }
 return {open}})()
+
+let voiceEngine='standard',multiSpeechModel=null,multiSpeechLoading=null,cloudSpeechAvailable=false;
+function pcm16(samples,rate){
+ const size=Math.floor(samples.length*16000/rate),out=new Float32Array(size);
+ for(let i=0;i<size;i++){const a=i*rate/16000,z=Math.min(samples.length,(i+1)*rate/16000);let sum=0,w=0;for(let j=Math.floor(a);j<z;j++){const f=Math.max(0,Math.min(j+1,z)-Math.max(j,a));sum+=samples[j]*f;w+=f}out[i]=Math.max(-1,Math.min(1,w?sum/w:0))}return out;
+}
+function wav16(samples){const b=new ArrayBuffer(44+samples.length*2),d=new DataView(b),tag=(i,s)=>[...s].forEach((v,j)=>d.setUint8(i+j,v.charCodeAt(0)));tag(0,'RIFF');d.setUint32(4,b.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,16000,true);d.setUint32(28,32000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);tag(36,'data');d.setUint32(40,samples.length*2,true);for(let i=0;i<samples.length;i++){const n=samples[i];d.setInt16(44+i*2,n<0?n*32768:n*32767,true)}return b}
+async function warmMulti(){if(multiSpeechModel)return multiSpeechModel;if(!multiSpeechLoading)multiSpeechLoading=(async()=>{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;return pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{device:'wasm',dtype:'q8',progress_callback:p=>{if($('#studio')&&$('#voiceEngine')?.value==='multilingual'&&Number.isFinite(p.progress))tell('تجهيز ملفات النطق: '+Math.round(p.progress)+'٪ من الملف الحالي.')}})})();try{multiSpeechModel=await multiSpeechLoading;return multiSpeechModel}finally{multiSpeechLoading=null}}
+function pickVoiceEngine(){const box=$('#voiceEngine');if(!box)return;const next=box.value;if(next==='multilingual'&&!multiSpeechModel&&!multiSpeechLoading&&!confirm('المحرّك المحلي متعدد اللغات يحمّل ملفات جديدة (حوالي 50 ميغا أو أكثر) أول مرة. تبغى تبدأ التحميل؟')){box.value=voiceEngine;return}if(next==='cloud'&&!cloudSpeechAvailable){box.value=voiceEngine;return}voiceEngine=next;showMode();if(next==='multilingual'){tell('نجهز المحرك متعدد اللغات…');const t=token;warmMulti().then(()=>{if(t===token&&voiceEngine===next&&!rec)tell('المحرك جاهز. ابدأ النطق.')}).catch(()=>{if(t===token&&voiceEngine===next){tell('ما قدرنا نحمل المحرك. اختر المحرك العادي أو حاول مرة ثانية.')}})}}
+function setVoiceEngineUI(){const el=$('#voiceEngine');if(!el)return;el.value=voiceEngine==='cloud'&&!cloudSpeechAvailable?'standard':voiceEngine;voiceEngine=el.value;$('#voiceEngine').onchange=pickVoiceEngine;const t=token;fetch('/language',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(x=>{cloudSpeechAvailable=x.cloud===true;if(t===token&&$('#voiceEngine'))$('#voiceCloudOption').disabled=!cloudSpeechAvailable}).catch(()=>{});}
+async function speakMulti(again=false){
+ if(rec||locked||!$('#studio'))return;stopAudio();nameRetryPrefix='';const reading=$('#nameReading');if(reading)reading.hidden=true;const cloud=voiceEngine==='cloud',box=$('#heard'),job=rec={},live=()=>rec===job,ctl=new AbortController();let stream,ctx,source,processor,timer,loading=false,chunks=[],count=0,voiced=0,lastVoice=0;
+ const release=()=>{try{processor?.disconnect();source?.disconnect()}catch{}stream?.getTracks().forEach(t=>t.stop());if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{})};
+ job.abort=()=>{if(!live())return;rec=null;clearTimeout(timer);ctl.abort();release();chunks=[]};
+ const fail=t=>{if(!live())return;job.abort();resetControls();tell(t);$('#record').textContent='جرّب مرّة ثانية'};
+ job.confirm=async()=>{if(!live()||loading)return;if(!ctx||!count||voiced<3)return fail('ما سمعت كلام واضح. قرّب من المايك وجرّب من جديد.');loading=true;clearTimeout(timer);$('#confirmVoice').disabled=true;$('#record').textContent='نراجع…';tell('نحوّل تسجيلك إلى كلمات…');const rate=ctx.sampleRate,pcm=new Float32Array(count);let n=0;for(const c of chunks){pcm.set(c,n);n+=c.length}chunks=[];release();const samples=pcm16(pcm,rate);
+ timer=setTimeout(()=>fail('تأخّر التعرّف. جرّب مرة ثانية أو اختر المحرّك العادي.'),cloud?30000:60000);
+ try{let text;if(cloud){const response=await fetch('/language',{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav16(samples),signal:ctl.signal,credentials:'same-origin'});if(!live())return;const out=await response.json().catch(()=>({}));if(!response.ok)return fail(response.status===429?'وصلت لحد التعرّف اليومي. استخدم خيار الجهاز.':response.status===401?'سجّل دخولك أول.':'خدمة النطق ما استجابت. جرّب خيار الجهاز.');text=out.text}else{const asr=await warmMulti();if(!live())return;const result=await asr(samples,{task:'transcribe'});text=result?.text}if(!live())return;const t=String(text||'').trim();if(!t)return fail('ما سمعنا كلام واضح. ما حسبناها خطأ.');box.textContent=displayWords(t);if(spoken(t)!==spoken(answer)&&!confident(t)){box.className='unclear';offerNameRetry(t);return fail('ما تأكدنا من كلامك. جرّب مرة ثانية؛ ما حسبناها غلط.')}job.abort();assess(t)}catch(e){if(live())fail('ما قدرنا نتعرف على التسجيل. جرّب مرة ثانية أو غيّر المحرك.')}};
+ for(const x of ['mic','refresh','record','local','voiceEngine'])if($('#'+x))$('#'+x).disabled=true;$('#confirmVoice').disabled=true;$('#cancelVoice').hidden=false;$('#nameRetry').hidden=true;box.textContent='';box.className='';
+ try{if(!cloud&&!multiSpeechModel){tell('نجهّز ملفات المحرّك المحلي أول…');await warmMulti();if(!live())return}tell('نجهّز المايك…');const AudioEngine=window.AudioContext||window.webkitAudioContext;ctx=new AudioEngine();await ctx.resume();if(!live()){release();return}const got=await navigator.mediaDevices.getUserMedia({audio:{...(selected?{deviceId:{exact:selected}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(!live()){got.getTracks().forEach(t=>t.stop());return}stream=got;source=ctx.createMediaStreamSource(stream);processor=ctx.createScriptProcessor(2048,1,1);const rate=ctx.sampleRate;
+ processor.onaudioprocess=e=>{if(!live()||loading)return;const v=e.inputBuffer.getChannelData(0),remain=Math.floor(rate*17)-count;if(remain<=0)return job.confirm();const copy=new Float32Array(v.subarray(0,remain));chunks.push(copy);count+=copy.length;let p=0;for(const x of copy)p+=x*x;if(Math.sqrt(p/copy.length)>.009){voiced++;lastVoice=count}if(count>=rate*17||(voiced>=3&&count-lastVoice>rate*1.3))job.confirm()};source.connect(processor);processor.connect(ctx.destination);$('#confirmVoice').disabled=false;$('#record').textContent='● أسمعك';tell(again?'كرّرها مرة ثانية.':'تكلّم الحين. بعد ما تخلص، اضغط تأكيد أو انتظر شوي. المحرك يعرض النص النهائي.');timer=setTimeout(()=>job.confirm(),17500);
+ }catch(e){if(live())fail(micError(e))}
+}
 
 const landscape=document.createElement('canvas')
 art(landscape,true)
