@@ -81,7 +81,9 @@ export async function onRequest({env,request:r,waitUntil}){
  if(!skills||typeof skills!=='object'||Array.isArray(skills)||Object.keys(skills).length>6||!Object.entries(skills).every(([k,v])=>/^[0-5]$/.test(k)&&Array.isArray(v)&&v.length<=8&&v.every(validScore)))return respond({},400)
  const grammar=state.grammar===undefined?(previous.grammar||{}):state.grammar
  if(!grammar||typeof grammar!=='object'||Array.isArray(grammar)||Object.keys(grammar).length>52||!Object.entries(grammar).every(([k,v])=>/^(0|[1-9]|[1-4][0-9]|5[01])$/.test(k)&&Number.isSafeInteger(v)&&v>=0&&v<=now+86400000))return respond({},400)
- const p=JSON.stringify({writing:history,vocab,skills,grammar,profile,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
+ if(state.foundationDone!==undefined&&typeof state.foundationDone!=='boolean')return respond({},400)
+ const foundationDone=state.foundationDone===undefined?(previous.foundationDone===true):state.foundationDone
+ const p=JSON.stringify({writing:history,vocab,skills,grammar,profile,foundationDone,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
  const result=await q("UPDATE users SET progress=?,rev=rev+1 WHERE name=? AND rev=? AND NOT EXISTS (SELECT 1 FROM trail_account_status b WHERE b.name=users.name AND b.blocked=1) AND EXISTS (SELECT 1 FROM sessions t WHERE t.name=users.name AND t.token=? AND t.expires>?)",p,u.name,rev,tok,now).run()
  return result.meta.changes?respond({rev:rev+1}):respond({},409)
  }
