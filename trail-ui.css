@@ -177,3 +177,6 @@ html[data-trail-theme=sketch] main:has(#auth) section article{max-width:100%!imp
  html[data-trail-theme=sketch] .theme-scene-art[data-theme-scene=sketch]{position:relative;inset:auto;width:min(100%,420px);height:clamp(135px,47vw,220px);margin:0 auto 12px}
 }
 @media(max-width:375px){html[data-trail-theme] .brand-mark{width:52px;height:52px}}
+
+/* Bring the approved watch mark closer to the bilingual wordmark. */
+html[data-trail-theme] header strong{gap:4px}html[data-trail-theme] .brand-mark{transform:translateX(3px)}@media(max-width:730px){html[data-trail-theme] header strong{gap:3px}html[data-trail-theme] .brand-mark{transform:translateX(2px)}}
