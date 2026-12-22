@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /support
+Disallow: /account
+Disallow: /language
+Disallow: /recover.html
+Disallow: /audio/
+Sitemap: https://trail-english.pages.dev/sitemap.xml
