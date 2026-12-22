@@ -13,11 +13,42 @@ export async function onRequest({env,request:r,waitUntil}){
  if(r.method!=='POST'||r.headers.get('Origin')!==url.origin||r.headers.get('Content-Type')!=='application/json')return respond({},403)
  const raw=await r.text()
  if(raw.length>16000)return respond({},413)
- const {action,user,secret,state,rev,owner}=JSON.parse(raw)
+ const {action,user,secret,state,rev,owner,remember,confirmDelete}=JSON.parse(raw)
  const now=Date.now(), db=env.DB, q=(sql,...args)=>db.prepare(sql).bind(...args)
- const tok=await digest((r.headers.get('Cookie')||'').match(/(?:^|; *)__Host-trail=([a-f0-9]{64})/)?.[1]||'')
+ const [active,...saved]=(r.headers.get('Cookie')?.match(/(?:^|; *)__Host-trail=([^;]+)/)?.[1]||'').split('.').slice(0,7)
+ const tok=await digest(active||'')
+ const pack=(current,others)=>[current||'-',...others].join('.')
  const send=u=>respond({name:u.display,s:u.progress?JSON.parse(u.progress):null,rev:u.rev})
- if(action==='logout'){await q('DELETE FROM sessions WHERE token=?',tok).run();return respond({},200,'clear')}
+ const session=key=>q('SELECT u.name,u.display FROM sessions t JOIN users u ON u.name=t.name WHERE t.token=? AND t.expires>?',key,now).first()
+ const list=async()=>{const items=[]
+ for(const rawToken of saved){
+ if(!/^[a-f0-9]{64}$/.test(rawToken))continue
+ const key=await digest(rawToken),u=await session(key)
+ if(u)items.push({...u,key,rawToken})
+ }
+ return items}
+ if(['accounts','switch','logout','logoutAll'].includes(action)){
+ const cur=await session(tok),items=await list()
+ if(action==='accounts')return respond({names:items.filter(x=>x.name!==cur?.name).map(x=>x.display)})
+ if((cur?.display||'')!==owner)return respond({},409)
+ if(action==='logoutAll'){
+ await db.batch([tok,...items.map(x=>x.key)].map(key=>q('DELETE FROM sessions WHERE token=?',key)))
+ return respond({},200,'clear')
+ }
+ const rest=items.filter(x=>x.name!==cur?.name)
+ if(action==='logout'){
+ await q('DELETE FROM sessions WHERE token=?',tok).run()
+ return respond({},200,rest.length?pack('',rest.map(x=>x.rawToken)):'clear')
+ }
+ const chosen=rest.find(x=>x.display===user)
+ if(user&&!chosen)return respond({},401)
+ const others=rest.filter(x=>x!==chosen).map(x=>x.rawToken)
+ if(cur&&remember===true){
+ if(others.length>=6)return respond({},422)
+ others.unshift(active)
+ }else if(cur)await q('DELETE FROM sessions WHERE token=?',tok).run()
+ return respond({},200,pack(chosen?.rawToken,others))
+ }
  if(action==='me'||action==='save'){
  const u=await q('SELECT u.display,u.progress,u.rev,u.name FROM sessions t JOIN users u ON t.name=u.name WHERE t.token=? AND t.expires>?',tok,now).first()
  if(!u)return respond({},401)
@@ -30,7 +61,7 @@ export async function onRequest({env,request:r,waitUntil}){
  const result=await q('UPDATE users SET progress=?,rev=rev+1 WHERE name=? AND rev=?',p,u.name,rev).run()
  return result.meta.changes?respond({rev:rev+1}):respond({},409)
  }
- if(!['login','register'].includes(action)||typeof user!=='string'||!/^[A-Za-z][A-Za-z0-9_]{1,23}$/.test(user)||typeof secret!=='string'||!/^[a-f0-9]{64}$/.test(secret))return respond({},400)
+ if(!['login','register','delete'].includes(action)||typeof user!=='string'||!/^[A-Za-z][A-Za-z0-9_]{1,23}$/.test(user)||typeof secret!=='string'||!/^[a-f0-9]{64}$/.test(secret))return respond({},400)
  const name=user.toLowerCase(),windowId=Math.floor(now/600000),ip=await digest(r.headers.get('CF-Connecting-IP')||'local')
  const limits=await db.batch([ip,'u:'+name].map(k=>q('INSERT INTO limits VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET v=v+1 RETURNING v',k+windowId,now+600000)))
  if(limits[0].results[0].v>35||limits[1].results[0].v>12)return respond({},429)
@@ -42,8 +73,19 @@ export async function onRequest({env,request:r,waitUntil}){
  if(!result.meta.changes)return respond({},409)
  u={display:user,rev:0}
  }else if(!u||!crypto.subtle.timingSafeEqual(encode(hash),encode(u.hash)))return respond({},401)
+ if(action==='delete'){
+ const cur=await session(tok)
+ if(confirmDelete!==true||!cur||cur.name!==name||cur.display!==owner)return respond({},403)
+ const others=(await list()).filter(x=>x.name!==name).map(x=>x.rawToken)
+ const deleted=await db.batch([q('DELETE FROM sessions WHERE name=? AND EXISTS (SELECT 1 FROM users WHERE name=? AND hash=?)',name,name,hash),q('DELETE FROM users WHERE name=? AND hash=?',name,hash)])
+ if(!deleted[1].meta.changes)return respond({},409)
+ return respond({},200,others.length?pack('',others):'clear')
+ }
  const token=random()
- await db.batch([q('DELETE FROM limits WHERE expires<?',now),q('DELETE FROM sessions WHERE expires<? OR token=?',now,tok),q('INSERT INTO sessions VALUES (?,?,?)',await digest(token),name,now+2592000000)])
- return respond({name:u.display,rev:u.rev,s:u.progress?JSON.parse(u.progress):null},200,token)
+ const parked=await list()
+ const others=parked.filter(x=>x.name!==name).map(x=>x.rawToken)
+
+ await db.batch([...parked.filter(x=>x.name===name).map(x=>q('DELETE FROM sessions WHERE token=?',x.key)),q('DELETE FROM limits WHERE expires<?',now),q('DELETE FROM sessions WHERE expires<? OR token=?',now,tok),q('INSERT INTO sessions VALUES (?,?,?)',await digest(token),name,now+2592000000)])
+ return respond({name:u.display,rev:u.rev,s:u.progress?JSON.parse(u.progress):null},200,pack(token,others))
  }catch{return respond({},500)}
 }

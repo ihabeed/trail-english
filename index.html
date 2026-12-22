@@ -3,46 +3,52 @@
 *{box-sizing:border-box}body{margin:0;background:#0e1222;color:#f6f7ff;font:16px/1.65 Tahoma,Arial,sans-serif}main,header{width:min(1100px,92%);margin:auto}header,nav,.row,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:92px}strong{font:900 24px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:7px}em,small,.active{color:#68efd1;font-style:normal}button,input{font:inherit;color:inherit;border:1px solid #303853;background:#1a2037;border-radius:14px;padding:12px 18px;font-weight:bold;cursor:pointer}button:hover,button:focus-visible,.selected{border-color:#65e7ce;color:#76ffda}button:active{transform:scale(.97)}nav button,.link{background:none;border:0;color:#aab4d0;padding:9px}nav .active{background:#203437}b{color:#ffd27a}.stats{direction:ltr;font:bold 15px Arial}.stats span{padding:10px 14px;background:#1b2035;border-radius:24px}section,.panel{border-radius:24px;overflow:hidden;border:1px solid #303650;background:#171d33}section{position:relative;isolation:isolate;background:#202340}canvas,section:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}section:after{content:'';background:linear-gradient(90deg,transparent 32%,#14193288 58%,#10152ce8)}article{padding:42px 5%;max-width:550px}h1{font-size:clamp(30px,4vw,48px);line-height:1.3;margin:12px 0}p{color:#c0c9e2;margin:8px 0 20px}small{font-weight:bold;font-size:14px}.primary{background:#6ce8c8;color:#0a2930;border:none;box-shadow:0 4px #29998a;padding:12px 28px}.primary:hover,.primary:focus-visible{background:#9effde;color:#13253a}h2{font-size:22px;margin:24px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{text-align:right;padding:20px;border-radius:18px}.card i{font:bold 18px Arial;background:#302e54;color:#c1adff;padding:11px;border-radius:12px}.card:nth-child(3n+1) i{background:#183b40;color:#70e7cf}.card:nth-child(3n) i{background:#41303b;color:#ffbf91}.card h2{margin:14px 0 0;font-size:19px}.muted,footer{color:#a5afcc;font-size:14px;font-weight:400}progress{width:100%;height:7px;display:block;margin-top:14px;border:0;border-radius:20px;overflow:hidden;background:#343c56}progress::-webkit-progress-bar{background:#343c56}progress::-webkit-progress-value{background:#6ae5c6}footer{text-align:center;padding:30px 0}.panel{max-width:710px;margin:16px auto;padding:clamp(16px,4vw,40px)}.panel button:not(.link),input{width:100%;margin:6px 0}.en,[lang=en]{direction:ltr;font-family:Arial;line-height:1.5;overflow-wrap:anywhere}.en{font-size:24px;background:#232b47;padding:18px;border-radius:14px;text-align:left;margin:16px 0}input{background:#10152a;cursor:text;font-size:18px}summary{cursor:pointer;color:#ffd18b;margin:15px 0}#feedback{color:#ffcb88;margin-top:10px}svg{width:40px}button:disabled{opacity:.55;cursor:default}
 @media(max-width:730px){header{flex-wrap:wrap;height:auto;padding:17px 0;gap:10px}nav{order:3;width:100%;gap:0}nav button{font-size:14px}strong{font-size:20px}.stats span{padding:8px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:14px 11px}.card h2{font-size:16px}article{padding:22px 20px 162px}section:after{background:linear-gradient(#14182ef5 10%,#17192d98 49%,transparent 75%)}canvas{top:auto;height:265px}h2{font-size:19px}.card .row{gap:3px}.card .muted{font-size:12px}article p{font-size:15px;margin-bottom:11px}.en{font-size:21px}}
 select{display:block;width:100%;background:#11172b;color:white;font:inherit;border:1px solid #394563;padding:13px;border-radius:12px;margin:7px 0 15px}label{display:block;margin:13px 0}main>.row{flex-wrap:wrap}main>.row button{padding:9px;font-size:14px}#sound,#notice{color:#ffce87}#auth{margin-top:12px;padding-top:8px}#auth h2{margin:7px 0}main:has(#auth) article{padding:18px}main:has(#auth) h1{font-size:25px}
+#auth .passline{display:flex;align-items:center;background:#10152a;border:1px solid #394563;border-radius:14px;direction:ltr;margin-top:6px}#auth .passline:focus-within{border-color:#70e7cf}#auth .passline input{margin:0;flex:1;min-width:0;outline:none;border:none;background:transparent;cursor:text;padding:12px}#auth .peek{width:auto;margin:0 4px;background:none;border:none;border-right:1px solid #394563;color:#70e7cf;border-radius:0;padding:9px 14px;min-width:78px}#auth .passbox label{margin:12px 0 0}#match,#passHelp{font-size:14px;margin:6px 0}#auth .primary{margin-top:15px}#auth h2{margin-top:14px}
+*{min-width:0}body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:anywhere}button,input,select{touch-action:manipulation}button{min-height:44px}button,.card,.panel{max-width:100%}input,select{font-size:16px}#auth{max-width:560px}.panel .choice{display:flex;align-items:center;gap:10px;text-align:right;cursor:pointer;min-height:44px}.panel .choice input{flex:0 0 23px;width:23px;height:23px;accent-color:#70e7cf;margin:0}.danger{color:#ffb8b6;background:#392130;border-color:#8d4556}.danger:hover{color:#fff;border-color:#ff9c9c}#saved h3{font-size:16px}#saved button{display:block;width:100%;margin:7px 0}#saved .link{font-size:14px}#auth .peek{flex-shrink:0;min-height:44px}#auth .passline input{width:0;flex:1 1 0%}footer{padding-inline:14px;padding-bottom:max(28px,env(safe-area-inset-bottom))}header{gap:8px;height:auto;padding:18px 0;flex-wrap:wrap}header:has(nav:empty){justify-content:center}nav:empty,.stats:empty{display:none}nav{gap:4px}.stats{flex-shrink:0}main>.row>small{max-width:100%}main>.row{gap:8px}#tiles button{max-width:calc(100% - 8px)}.row button{white-space:normal}input{scroll-margin-top:22px}#feedback{line-height:1.55}
+@media(max-width:930px){nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:7px 1px;font-size:15px}header{padding:12px 0}article{max-width:56%}}
+@media(max-width:730px){article{max-width:100%}main,header{width:calc(100% - 28px)}.stats{gap:5px}main:has(#auth) section{height:102px}main:has(#auth) canvas{height:100%}main:has(#auth) section:after{background:linear-gradient(90deg,#12152a33,#10152cdd)}main:has(#auth) h1{margin:2px 0;font-size:22px}.panel{padding:18px}.row button{padding-inline:8px}nav button{font-size:14px}#auth label{margin-block:9px}#auth .passbox label{margin-bottom:0}}
+@media(max-width:375px){strong{font-size:17px;gap:4px}strong svg{width:31px}.stats{font-size:13px}.stats span{padding:7px 5px}nav button{font-size:13px}nav{grid-template-columns:1fr 1.2fr 1fr .83fr;gap:1px}.grid{gap:7px}.card{padding:13px 8px}.card i{padding:8px;font-size:15px}.panel{padding:14px}main>.row{gap:4px}main>.row button{font-size:13px;padding-inline:6px}.panel .row{gap:6px}.panel .row button{font-size:15px}.en{font-size:19px}#auth .peek{min-width:65px;padding:8px}article{padding-inline:14px}}
+@media(max-height:500px) and (orientation:landscape){main:has(#auth) section{display:none}header{padding-block:6px}#auth{margin:4px auto}article{padding-top:14px}}
 </style>
 <header><strong dir=ltr><svg viewBox="0 0 42 38"><path fill="#65ebcd" d="M0 34L17 4l8 14 5-8 12 24H23l-6-11-6 11z"/><path fill="#0e1222" d="M11 22l6-11 6 11-6-4z"/></svg>Trail <em>English</em></strong><nav></nav><div class=stats></div></header><main></main><footer>Trail English　·　<span id=status>جارٍ التحميل</span></footer>
 <script>
 const levels=['A1','A2','B1','B2','C1','C2'],names=['مخيّم البداية','محطة القطار','مدينة الأضواء','استوديو البث','قمّة الابتكار','مجلس الرحّالة']
-const data=`أول لقاء|What's your name?|My name is …|اسمي …|name تعني اسم. عرّف بنفسك بعد My name is
-بلدك|Where are you from?|I'm from Saudi Arabia.|أنا من السعودية.|استخدم from قبل اسم البلد.
-البحث عن الخيمة|Where is the tent?|It's near the lake.|إنها قرب البحيرة.|near تعني بالقرب من.
-وقت العشاء|Are you hungry?|Yes, I'd like some bread.|نعم، أود بعض الخبز.|I'd like طريقة مهذبة للطلب.
-عند النار|Is it cold outside?|Yes, bring a jacket.|نعم، أحضر سترة.|bring تعني أحضر معك.
-موعد الرحيل|When do we leave?|We leave at six.|نغادر الساعة السادسة.|قبل الساعة نستخدم at.
-شباك التذاكر|How can I help you?|I'd like a ticket to Boston.|أود تذكرة إلى بوسطن.|to تحدد الوجهة.
-رحلة العودة|One way or round trip?|A round trip, please.|ذهاب وعودة من فضلك.|one way تعني ذهابًا فقط.
-مقعد شاغر|Is anyone sitting here?|No, you can sit here.|لا، يمكنك الجلوس هنا.|can تفيد الإذن هنا.
-على الرصيف|Which train should I take?|Take the train on track nine.|اركب القطار على المسار التاسع.|which للاختيار بين بدائل.
-الحقيبة|What did you lose?|I lost my black bag.|فقدت حقيبتي السوداء.|lost ماضي lose والصفة تسبق الاسم.
-تأخير مفاجئ|Why are we waiting?|The train is running late.|القطار متأخر عن موعده.|running late تعبير عن التأخر.
-فندق المدينة|Do you have a reservation?|I booked a room online yesterday.|حجزت غرفة عبر الإنترنت أمس.|yesterday تستدعي الماضي البسيط هنا.
-جولة مسائية|Have you ever been here before?|I've never visited this city before.|لم أزر هذه المدينة من قبل.|have مع التصريف الثالث لتجربة سابقة.
-مطعم محلي|What would you recommend?|If you like fish, try the salmon.|إذا كنت تحب السمك فجرّب السلمون.|بعد شرط حقيقي يمكنك تقديم نصيحة بفعل أمر.
-تغيير الخطة|What if it rains tomorrow?|We'll visit the museum instead.|سنزور المتحف بدلًا من ذلك.|instead تستبدل خطة بأخرى.
-في المترو|How did you miss your stop?|I was reading when the doors closed.|كنت أقرأ عندما أغلقت الأبواب.|was reading حدث مستمر قطعه حدث قصير.
-الطريق للبيت|Could you give me directions?|Go straight until you reach the bridge.|واصل السير حتى تصل إلى الجسر.|بعد until للمستقبل نستخدم المضارع هنا.
-تجهيز البث|Why is the stream lagging?|We might be using too much bandwidth.|قد نكون نستهلك سعة اتصال زائدة.|might be مع ing لاحتمال قائم الآن.
-صوت متقطع|Can everyone hear me clearly?|Your voice keeps cutting out.|صوتك ينقطع باستمرار.|keep مع ing يدل على التكرار.
-قرار سريع|Should we upgrade the camera?|I'd rather improve the lighting first.|أفضل تحسين الإضاءة أولًا.|بعد would rather يأتي الفعل مجردًا.
-لقطة ضائعة|Why didn't we save the clip?|If I'd known, I would've recorded it.|لو كنت أعلم لسجلته.|شرط ماضٍ لم يتحقق. I'd هنا تعني I had.
-ضيف الحلقة|Is the guest joining us tonight?|She said she'd be here by eight.|قالت إنها ستكون هنا بحلول الثامنة.|she'd هنا اختصار she would.
-تحليل المشاهدات|Did the shorter format work?|Although views fell, average watch time rose.|رغم انخفاض المشاهدات ارتفع متوسط وقت المشاهدة.|although تربط نتيجتين متعارضتين.
-عرض الفكرة|Why reconsider the design?|What matters most is how easily people can use it.|الأهم هو مدى سهولة استخدام الناس له.|بدء الجملة بـ What يبرز الفكرة الأساسية.
-موثوقية الشبكة|Can we rule out a hardware fault?|It's unlikely, but we can't dismiss it entirely.|هذا مستبعد لكن لا يمكن استبعاده تمامًا.|rule out تعني استبعاد الاحتمال.
-تجربة أولية|What did the pilot reveal?|Only then did we realize how costly delays were.|عندها فقط أدركنا مدى تكلفة التأخير.|بعد Only then نقدّم الفعل المساعد على الفاعل.
-مخاطر الإطلاق|What would justify a delay?|Were the tests to fail, we'd postpone the launch.|لو فشلت الاختبارات لأجّلنا الإطلاق.|Were في البداية بديل رسمي عن If في هذا الشرط.
-حدود الميزانية|Can we afford the expansion?|That depends on whether demand holds up.|يعتمد ذلك على استمرار قوة الطلب.|holds up تعني يظل قويًا في هذا السياق.
-توصية الفريق|What did the panel recommend?|They insisted that every change be documented.|أصرّوا على توثيق كل تغيير.|be بصيغته الأساسية بعد الإصرار على إجراء.
-بين السطور|Was the guide enthusiastic about the route?|To say he had reservations would be an understatement.|وصف موقفه بالتحفظ وحده يقلل من شدته.|understatement تعني قولًا أقل من حقيقة الأمر.
-روايتان|Do the two accounts contradict each other?|They differ in emphasis rather than in substance.|الاختلاف في مواضع التركيز أكثر منه في الجوهر.|in substance تشير إلى المضمون الأساسي.
-موقف متحفظ|Does the evidence settle the matter?|Compelling though it is, the evidence falls short of proof.|على الرغم من قوة الأدلة فهي لا ترقى إلى البرهان.|تقديم الصفة قبل though يفيد الإقرار مع التحفظ.
-مفارقة الرحلة|Did the shortcut save time?|Ironically, it was the shortcut that held us up.|للمفارقة كان الطريق المختصر هو ما أخّرنا.|it was ... that يحدد سبب التأخير بتوكيد.
-تسوية الخلاف|How did you resolve the dispute?|We conceded the point without relinquishing our broader claim.|سلّمنا بتلك النقطة دون التخلي عن مطلبنا الأوسع.|concede إقرار بجزئية و relinquish تخلٍّ عن شيء.
-آخر القمم|Was reaching the summit worth the trouble?|In hindsight, the detours proved far more rewarding than the climb itself.|بالنظر إلى الماضي كانت الطرق الجانبية أجدى بكثير من التسلق نفسه.|in hindsight حكم يتضح عند استرجاع الماضي.`.split('\n').map(x=>x.split('|'))
+const data=`أول لقاء|What's your name?|My name is …|اسمي …|كلمة name معناها اسم. قل My name is وبعدها اسمك.
+بلدك|Where are you from?|I'm from Saudi Arabia.|أنا من السعودية.|حطّ from قبل اسم بلدك.
+البحث عن الخيمة|Where is the tent?|It's near the lake.|هي قريبة من البحيرة.|كلمة near معناها قريب من.
+وقت العشاء|Are you hungry?|Yes, I'd like some bread.|إيه، أبغى شوي خبز.|إذا تبي تطلب شي بأدب، ابدأ بـ I'd like.
+عند النار|Is it cold outside?|Yes, bring a jacket.|إيه، جيب معك جاكيت.|كلمة bring هنا معناها جيب معك.
+موعد الرحيل|When do we leave?|We leave at six.|نطلع الساعة ستة.|قبل الوقت نقول at، مثل at six.
+شباك التذاكر|How can I help you?|I'd like a ticket to Boston.|أبغى تذكرة لبوسطن.|بعد to قل اسم المكان اللي بتروح له.
+رحلة العودة|One way or round trip?|A round trip, please.|رايح جاي، لو سمحت.|لو تبي ذهاب بس، قل one way.
+مقعد شاغر|Is anyone sitting here?|No, you can sit here.|لا، تقدر تجلس هنا.|كلمة can هنا معناها إنك تقدر تجلس والمكان فاضي.
+على الرصيف|Which train should I take?|Take the train on track nine.|اركب القطار اللي على المسار التاسع.|نستخدم which لما نختار من بين أكثر من شي.
+الحقيبة|What did you lose?|I lost my black bag.|ضيّعت شنطتي السوداء.|الماضي من lose هو lost. ولاحظ إن اللون يجي قبل اسم الشي بالإنجليزي.
+تأخير مفاجئ|Why are we waiting?|The train is running late.|القطار متأخّر عن موعده.|نقول running late إذا تأخّرنا عن الموعد.
+فندق المدينة|Do you have a reservation?|I booked a room online yesterday.|حجزت غرفة أمس عن طريق النت.|الحجز صار أمس وانتهى، عشان كذا استخدمنا الماضي البسيط.
+جولة مسائية|Have you ever been here before?|I've never visited this city before.|ما قد زرت هالمدينة.|إذا بتتكلم عن تجربة بحياتك، استخدم have مع التصريف الثالث.
+مطعم محلي|What would you recommend?|If you like fish, try the salmon.|إذا تحب السمك، جرّب السلمون.|بعد الشرط هنا تقدر تعطي نصيحة، مثل try the salmon.
+تغيير الخطة|What if it rains tomorrow?|We'll visit the museum instead.|بنروح للمتحف بدل كذا.|كلمة instead توضح وش بتسوي بدل خطتك الأولى.
+في المترو|How did you miss your stop?|I was reading when the doors closed.|كنت أقرأ يوم تقفّلت الأبواب.|كنت تقرأ وقت ما تقفّلت الأبواب، عشان كذا قلنا was reading.
+الطريق للبيت|Could you give me directions?|Go straight until you reach the bridge.|امشِ على طول لين توصل للجسر.|بعد until نقول you reach حتى لو تتكلم عن شي بيصير بعدين.
+تجهيز البث|Why is the stream lagging?|We might be using too much bandwidth.|يمكن نستهلك جزء كبير من سعة الاتصال.|نقول might be using إذا كنا نتوقع إن الشي قاعد يصير الحين.
+صوت متقطع|Can everyone hear me clearly?|Your voice keeps cutting out.|صوتك يقطّع كل شوي.|إذا الشي يتكرّر، استخدم keep وبعدها فعل ينتهي بـ ing.
+قرار سريع|Should we upgrade the camera?|I'd rather improve the lighting first.|أفضّل نضبط الإضاءة أول.|بعد would rather حطّ الفعل بصيغته الأساسية بدون to.
+لقطة ضائعة|Why didn't we save the clip?|If I'd known, I would've recorded it.|لو كنت أدري، كان سجّلته.|تتكلم عن شي ما صار في الماضي. هنا I'd اختصار لـ I had.
+ضيف الحلقة|Is the guest joining us tonight?|She said she'd be here by eight.|قالت إنها بتكون هنا الساعة ثمانية بالكثير.|هنا she'd اختصار لـ she would، وby eight يعني الساعة ثمانية أو قبلها.
+تحليل المشاهدات|Did the shorter format work?|Although views fell, average watch time rose.|مع إن المشاهدات قلّت، ارتفع متوسط وقت المشاهدة.|كلمة although معناها مع إن، وتربط فكرتين بينهم تعارض.
+عرض الفكرة|Why reconsider the design?|What matters most is how easily people can use it.|أهم شي هو كيف يقدر الناس يستخدمونه بسهولة.|لما تبدأ بـ What matters most، تلفت الانتباه لأهم نقطة.
+موثوقية الشبكة|Can we rule out a hardware fault?|It's unlikely, but we can't dismiss it entirely.|الاحتمال ضعيف، بس ما نقدر نستبعده تمامًا.|عبارة rule out معناها نستبعد احتمال معيّن.
+تجربة أولية|What did the pilot reveal?|Only then did we realize how costly delays were.|وقتها بس استوعبنا قد إيش التأخير كلّفنا.|بعد Only then قدّم الفعل المساعد على الفاعل، مثل did we realize.
+مخاطر الإطلاق|What would justify a delay?|Were the tests to fail, we'd postpone the launch.|لو فشلت الاختبارات، بنأجّل الإطلاق.|بداية الجملة بـ Were بدل If تعطي الشرط طابع رسمي.
+حدود الميزانية|Can we afford the expansion?|That depends on whether demand holds up.|يعتمد على إذا الطلب بيظل قوي.|عبارة holds up هنا معناها يستمر بنفس القوة.
+توصية الفريق|What did the panel recommend?|They insisted that every change be documented.|أصرّوا إننا نوثّق كل تغيير.|بعد insisted that بهالمعنى، نستخدم be بصيغتها الأساسية.
+بين السطور|Was the guide enthusiastic about the route?|To say he had reservations would be an understatement.|لو قلنا إن عنده تحفّظات، بنكون هوّنّا الموضوع كثير.|نقول understatement إذا الوصف ما يعطي الموضوع حقّه.
+روايتان|Do the two accounts contradict each other?|They differ in emphasis rather than in substance.|الفرق بينهم في وش يركّزون عليه أكثر من الفكرة نفسها.|عبارة in substance تشير لجوهر الموضوع.
+موقف متحفظ|Does the evidence settle the matter?|Compelling though it is, the evidence falls short of proof.|مع إن الأدلة قوية، ما تكفي لإثبات الموضوع.|لما تقول Compelling though it is، تعترف بقوة الدليل قبل ما توضّح تحفّظك.
+مفارقة الرحلة|Did the shortcut save time?|Ironically, it was the shortcut that held us up.|الغريب إن الطريق المختصر هو اللي أخّرنا.|صيغة it was ... that تشدّد على السبب اللي أخّرنا.
+تسوية الخلاف|How did you resolve the dispute?|We conceded the point without relinquishing our broader claim.|اتفقنا معهم على هالنقطة، بس ما تخلّينا عن مطلبنا الأساسي.|كلمة concede هنا معناها نقرّ بنقطة، وrelinquish معناها نتخلّى عن شي.
+آخر القمم|Was reaching the summit worth the trouble?|In hindsight, the detours proved far more rewarding than the climb itself.|الحين يوم أرجع أفكّر فيها، استفدت من الطرق الجانبية أكثر بكثير من الطلعة نفسها.|نقول in hindsight إذا اتضحت لنا الأمور بعد ما مرّ وقت.`.split('\n').map(x=>x.split('|'))
 const $=s=>document.querySelector(s),main=$('main'),day=()=>new Date().toLocaleDateString('sv-SE')
 const currentMission=()=>id
 let s={done:[],errors:[],daily:{},next:0},id,step,mode,rec,token=0,missed=false,level=0
@@ -59,7 +65,7 @@ function save(){
  queue=queue.then(async()=>{
  if(owner!==username)return
  try{const a=await api('save',{owner,state,rev:revision});revision=a.rev;unsaved=false;note('تم الحفظ في حساب '+owner)}
- catch(e){unsaved=true;note(e===409?'تغيّر التقدّم بجهاز آخر. حدّث الصفحة لجلبه.':e===401?'انتهت الجلسة. حدّث الصفحة للدخول.':'تعذّر الحفظ. تحقّق من الاتصال.')}
+ catch(e){unsaved=true;note(e===409?'تقدّمك تغيّر على جهاز ثاني. حدّث الصفحة عشان يطلع لك.':e===401?'انتهت جلستك. حدّث الصفحة وسجّل دخولك من جديد.':'ما قدرنا نحفظ. تأكّد من اتصالك.')}
  })
 }
 const countries='AW AF AO AI AX AL AD AE AR AM AS AQ TF AG AU AT AZ BI BE BJ BQ BF BD BG BH BS BA BL BY BZ BM BO BR BB BN BT BV BW CF CA CC CH CL CN CI CM CD CG CK CO KM CV CR CU CW CX KY CY CZ DE DJ DM DK DO DZ EC EG ER EH ES EE ET FI FJ FK FR FO FM GA GB GE GG GH GI GN GP GM GW GQ GR GD GL GT GF GU GY HK HM HN HR HT HU ID IM IN IO IE IR IQ IS IL IT JM JE JO JP KZ KE KG KH KI KN KR KW LA LB LR LY LC LI LK LS LT LU LV MO MF MA MC MD MG MV MX MH MK ML MT MM ME MN MP MZ MR MS MQ MU MW MY YT NA NC NE NF NG NI NU NL NO NP NR NZ OM PK PA PN PE PH PW PG PL PR KP PT PY PS PF QA RE RO RU RW SA SD SN SG GS SH SJ SB SL SV SM SO PM RS SS ST SR SK SI SE SZ SX SC SY TC TD TG TH TJ TK TM TL TO TT TN TR TV TW TZ UG UA UM UY US UZ VA VC VE VG VI VN VU WF WS YE ZA ZM ZW XK'.split(' '),arRegion=new Intl.DisplayNames(['ar'],{type:'region'}),enRegion=new Intl.DisplayNames(['en'],{type:'region'})
@@ -83,60 +89,160 @@ function personalize(){
  function add(j,k,title,q,a,ar,hint,clip,part){
  data[j]=[title,q,a,ar,hint];personal.push(j);profileAudio[j]=[k,clip,part]
  }
- if(p.age)add(36,'age','عمرك','How old are you?','I am '+numberWord(+p.age)+' years old.','عمري '+p.age+' سنة.','نستخدم I am للتعبير عن العمر. اكتب العدد بالحروف.',+p.age>=10&&+p.age<=40?p.age:null,numberWord(+p.age)+' years old')
+ if(p.age)add(36,'age','عمرك','How old are you?','I am '+numberWord(+p.age)+' years old.','عمري '+p.age+' سنة.','نستخدم I am للتعبير عن العمر. اكتب الرقم بالحروف.',+p.age>=10&&+p.age<=40?p.age:null,numberWord(+p.age)+' years old')
  if(p.city)add(37,'city','مدينتك','Where do you live?','I live in '+p.city+'.','أسكن في '+p.city+'.','نستخدم in مع المدن.',['mecca','makkah','jeddah','riyadh'].includes(p.city.toLowerCase())?'city-'+p.city.toLowerCase():null,p.city)
  if(Object.hasOwn(picks,p.hobby)){const [en,ar]=picks[p.hobby];add(38,'hobby','هوايتك','What do you do for fun?','I enjoy '+en+'.','أستمتع بـ'+ar+'.','بعد enjoy نستخدم فعلًا ينتهي بـ ing.',['gaming','reading','swimming','football'].includes(p.hobby)?'hobby-'+p.hobby:null,en)}
- if(p.food)add(39,'food','أكلتك المفضلة',"What's your favorite food?",'My favorite food is '+p.food+'.','أكلتي المفضلة هي '+p.food+'.','favorite تعني المفضّل.',['pizza','kabsa'].includes(p.food.toLowerCase())?'food-'+p.food.toLowerCase():null,p.food)
+ if(p.food)add(39,'food','أكلتك المفضلة',"What's your favorite food?",'My favorite food is '+p.food+'.','أكلتي المفضّلة '+p.food+'.','favorite تعني المفضّل.',['pizza','kabsa'].includes(p.food.toLowerCase())?'food-'+p.food.toLowerCase():null,p.food)
 }
 function editProfile(){
  const p=s.profile||{}
  const field=(key,label,ph)=>`<label>${label}<input dir=ltr name="${key}" maxlength=32 pattern="[A-Za-z][A-Za-z ']{0,31}" title="اكتبها بالحروف الإنجليزية" placeholder="${ph}" value="${p[key]||''}"></label>`
  set(`<form id=profile class=panel><small>حسابك · ${username}</small><h2>عرّفنا عليك</h2><p>كل الخانات اختيارية. اكتب الاسم والمدينة والأكلة بالإنجليزية عشان تتدرّب عليها. تنحفظ إجاباتك في حسابك وتقدر تمسح أي خانة وتحفظ.</p>
  ${field('name','اسمك في الدروس',firstName)}
- <label>من أي بلد أنت؟<select name=country><option value="">بدون تحديد</option>${countries.map(c=>`<option value="${c}" ${p.country===c?'selected':''}>${arRegion.of(c)} · ${enRegion.of(c)}</option>`).join('')}</select></label>
+ <label>أنت من وين؟<select name=country><option value="">بدون تحديد</option>${countries.map(c=>`<option value="${c}" ${p.country===c?'selected':''}>${arRegion.of(c)} · ${enRegion.of(c)}</option>`).join('')}</select></label>
  <label>كم عمرك؟<input type=number inputmode=numeric min=2 max=119 name=age placeholder="18" value="${p.age||''}"></label>
- ${field('city','في أي مدينة تسكن؟','Makkah')}
+ ${field('city','في أي مدينة ساكن؟','Makkah')}
  <label>وش هوايتك؟<select name=hobby><option value="">بدون تحديد</option>${Object.entries(picks).map(([k,v])=>`<option value="${k}" ${p.hobby===k?'selected':''}>${v[1]}</option>`).join('')}</select></label>
  ${field('food','وش أكلتك المفضلة؟','Kabsa')}
- <p class=muted>قد يستخدم جهازك خدمة النطق لقراءة الإجابات المخصّصة. استخدم اسمًا مستعارًا إذا تحب.</p><button class=primary>حفظ وتخصيص الأسئلة</button><button type=button class=link onclick="home()">الرجوع للمغامرات</button><div id=notice role=status></div></form>`)
+ <p class=muted>جهازك ممكن يستخدم خدمة النطق عشان يقرأ إجاباتك. إذا ودّك، استخدم اسم مستعار.</p><button class=primary>حفظ وتخصيص الأسئلة</button><button type=button class=link onclick="home()">الرجوع للمغامرات</button><div id=notice role=status></div></form>`)
  $('#profile').onsubmit=async e=>{
  e.preventDefault();const f=e.target,values=Object.fromEntries(new FormData(f))
  for(const key in values)values[key]=values[key].trim().replace(/ +/g,' ')
  if(values.age)values.age=String(Number(values.age))
  const old=s.profile;s.profile=values;personalize();f.querySelector('.primary').disabled=true
  save();await queue
- if(unsaved){s.profile=old;personalize();f.querySelector('.primary').disabled=false;$('#notice').textContent='تعذّر حفظ البيانات. حدّث الصفحة ثم أعد المحاولة.'}
+ if(unsaved){s.profile=old;personalize();f.querySelector('.primary').disabled=false;$('#notice').textContent='ما قدرنا نحفظ معلوماتك. حدّث الصفحة وجرّب مرّة ثانية.'}
  else if(f.isConnected)myQuestions()
  }
 }
 function myQuestions(){
- set(`<div class=panel><small>تدريب شخصي · ${firstName}</small><h2>أسئلة عنّي</h2><p>اختر سؤالًا وتدرّب على إجابتك بالاستماع والترتيب والكتابة والنطق. أضف معلومات أكثر لفتح أسئلة جديدة.</p>${btn('تعديل معلوماتي','editProfile()','primary')}${personal.map(j=>btn('<span lang=en>'+data[j][1]+'</span>','start('+j+',0,\'personal\')')).join('')}${btn('العودة للخريطة','home()','link')}</div>`)
+ set(`<div class=panel><small>تدريب شخصي · ${firstName}</small><h2>أسئلة عنّي</h2><p>اختر سؤال وتدرّب على إجابتك. كل ما تضيف معلومات أكثر، تطلع لك أسئلة جديدة.</p>${btn('تعديل معلوماتي','editProfile()','primary')}${personal.map(j=>btn('<span lang=en>'+data[j][1]+'</span>','start('+j+',0,\'personal\')')).join('')}${btn('رجوع للخريطة','home()','link')}</div>`)
 }
 
+async function passwordSecret(user,pass){
+ const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits'])
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('trail-english-v1:'+user.toLowerCase()),iterations:600000,hash:'SHA-256'},key,256)
+ const secret=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')
+ return secret
+}
+async function accountAction(action,user=''){
+ const remember=$('#remember')?.checked===true
+ await queue
+ if(unsaved&&!confirm('آخر تغييراتك ما انحفظت. تبي تكمل؟'))return
+ try{await api(action,{user,owner:username,remember});location.reload()}
+ catch(err){note(err===422?'وصلت لحد الحسابات المحفوظة. جرّب تبدّل بدون حفظ.':'ما قدرنا نكمّل. حدّث الصفحة وجرّب مرّة ثانية.')}
+}
+async function showAccounts(){
+ const div=$('#saved')
+ try{
+ const {names}=await api('accounts')
+ if(!div.isConnected)return
+ if(names.length){
+ div.innerHTML='<h3>حسابات محفوظة على هالجهاز</h3>'
+ for(const name of names){
+ const b=document.createElement('button')
+ b.type='button';b.textContent='دخول بحساب '+name;b.onclick=()=>accountAction('switch',name);div.appendChild(b)
+ }
+ const all=document.createElement('button');all.type='button';all.className='link';all.textContent='تسجيل خروج كل الحسابات من هالجهاز'
+ all.onclick=()=>accountAction('logoutAll');div.appendChild(all)
+ }
+ }catch{div.textContent='ما قدرنا نعرض الحسابات المحفوظة.'}
+}
+function manage(){
+ set(`<div class=panel><small>حسابي · ${username}</small><h2>حيّاك الله ${firstName}</h2>${btn('تعديل معلوماتي','editProfile()')}${btn('تبديل الحساب','switcher()')}${btn('تسجيل الخروج','logout()')}${btn('حذف الحساب','removeForm()','danger')}${btn('رجوع للخريطة','home()','link')}</div>`,-1)
+}
+function switcher(){
+ set(`<div class=panel><small>حسابك الحالي · ${username}</small><h2>تبديل الحساب</h2>
+ <label class=choice><input type=checkbox id=remember> تذكّر حسابي الحالي على هالجهاز</label>
+ <p>إذا فعّلت الخيار، أي شخص يستخدم هالمتصفح يقدر يدخل حسابك بدون كلمة مرور. خلّه مقفل إذا الجهاز مشترك.</p>
+ ${btn('دخول بحساب ثاني','accountAction(&quot;switch&quot;)','primary')}
+ <div id=saved></div>${btn('رجوع','manage()','link')}</div>`,-1)
+ showAccounts()
+}
+function removeForm(){
+ set(`<form class=panel id=auth novalidate><small>حسابي · ${username}</small><h2>حذف الحساب نهائيًا</h2><p>بينحذف حساب ${username} وكل معلوماتك وتقدّمك ونقاطك، وبتطلع من الحساب على كل أجهزتك. ما تقدر ترجعها بعد الحذف.</p>
+ <input type=hidden name=user value="${username}" autocomplete=username>
+ ${passwordField('pass','كلمة المرور',false)}<div id=passHelp></div>
+ <label class=choice><input type=checkbox id=sure> فاهم إن الحذف نهائي وأبي أحذف حسابي</label>
+ <div id=feedback role=alert></div><button class=danger disabled>حذف حسابي نهائيًا</button>
+ <button type=button class=link onclick="manage()">إلغاء</button></form>`,-1)
+ setupPasswords(false)
+ const f=$('#auth'),b=f.querySelector('.danger')
+ f.addEventListener('input',()=>b.disabled=!$('#sure').checked||f.pass.value.length<8)
+ f.onsubmit=async e=>{
+ e.preventDefault()
+ if(b.disabled||!$('#sure').checked||!confirm('متأكّد إنك تبي تحذف حساب '+username+' نهائيًا؟'))return
+ const pass=f.pass.value
+ f.querySelectorAll('button,input').forEach(x=>x.disabled=true)
+ try{await queue;await api('delete',{user:username,owner:username,secret:await passwordSecret(username,pass),confirmDelete:true});location.reload()}
+ catch(err){
+ f.querySelectorAll('button,input').forEach(x=>x.disabled=false)
+ f.pass.value='';b.disabled=true;$('#sure').checked=false
+ $('#feedback').textContent=err===401?'كلمة المرور غير صحيحة.':err===429?'جرّب بعد عشر دقايق.':'ما قدرنا نحذف الحساب. حدّث الصفحة وجرّب من جديد.'
+ }
+ }
+}
+
+function passwordField(key,label,create){
+ return `<div class="passbox"><label for="${key}">${label}</label><div class="passline">
+ <input id="${key}" name="${key}" required minlength="8" maxlength="128" type="password" dir="ltr" autocomplete="${create?'new-password':'current-password'}" spellcheck="false" autocapitalize="none" aria-describedby="${key==='repeatPass'?'match':'passHelp'}">
+ <button class="peek" type="button" aria-controls="${key}" aria-label="إظهار ${label}">إظهار</button></div></div>`
+}
+function setupPasswords(create){
+ const f=$('#auth')
+ f.querySelectorAll('.peek').forEach(b=>{
+ const input=document.getElementById(b.getAttribute('aria-controls'))
+ b.onmousedown=e=>e.preventDefault()
+ b.onclick=()=>{
+ const visible=input.type==='password'
+ const start=input.selectionStart,end=input.selectionEnd
+ input.type=visible?'text':'password'
+ input.setSelectionRange(start,end)
+ b.textContent=visible?'إخفاء':'إظهار'
+ b.setAttribute('aria-label',b.textContent+' '+input.labels[0].textContent)
+ }
+ })
+ f.oninput=()=>{
+ $('#feedback').textContent=''
+ if(create){
+ const same=f.pass.value===f.repeatPass.value
+ const filled=!!f.repeatPass.value
+ $('#match').textContent=filled?(same?'كلمة المرور متطابقة ✓':'كلمة المرور ما تطابق الأولى. تأكّد من الحروف والأرقام.'):'' 
+ $('#match').style.color=same?'#70e7cf':'#ffba94'
+ f.repeatPass.setAttribute('aria-invalid',String(filled&&!same))
+ }
+ }
+}
 function loginForm(create=false){
  $('nav').innerHTML=$('.stats').innerHTML=''
  note('حسابك خاص بموقع Trail English')
  main.innerHTML=`<section><canvas width=540 height=170></canvas><article><small>TRAIL ENGLISH</small><h1>رحلتك مع الإنجليزية</h1></article></section>
- <form class=panel id=auth><h2>${create?'إنشاء حساب':'تسجيل الدخول'}</h2>
+ <form class=panel id=auth novalidate><h2>${create?'إنشاء حساب':'تسجيل الدخول'}</h2>
  <label>اسم المستخدم<input required pattern="[A-Za-z][A-Za-z0-9_]{1,23}" name=user autocomplete=username dir=ltr autocapitalize=none spellcheck=false maxlength=24 placeholder="Ahmed"></label>
- <div class=muted>اكتب اسمك بالإنجليزية ليظهر في الدروس. ابدأ بحرف، ويمكن إضافة أرقام أو _ (2–24 خانة).</div>
- <label>كلمة المرور<input required minlength=8 maxlength=128 name=pass type=password dir=ltr autocomplete="${create?'new-password':'current-password'}"></label>
- <p class=muted>8 خانات على الأقل. احتفظ بها لعدم وجود استرجاع بالبريد.</p>
+ ${create?'<div class=muted>خلّه بين خانتين و24 خانة، وابدأ بحرف إنجليزي. تقدر تضيف أرقام أو شرطة سفلية (_).</div>':''}
+ ${passwordField('pass','كلمة المرور',create)}
+ <div class=muted id=passHelp>${create?'خلّها 8 خانات على الأقل واحفظها بمكان آمن. ما فيه استرجاع بالإيميل.':''}</div>
+ ${create?passwordField('repeatPass','تأكيد كلمة المرور',true)+'<div id=match role=status></div>':''}
  <div role=alert id=feedback></div><button class=primary>${create?'إنشاء حساب وبدء الرحلة':'دخول'}</button>
- <button type=button class=link onclick="loginForm(${!create})">${create?'لدي حساب · دخول':'مستخدم جديد؟ أنشئ حسابك'}</button></form>`
+ <button type=button class=link onclick="loginForm(${!create})">${create?'عندي حساب · تسجيل الدخول':'ما عندك حساب؟ سوّ حساب جديد'}</button><div id=saved></div></form>`
  art()
+ if(!create)showAccounts()
+ setupPasswords(create)
  $('#auth').onsubmit=async e=>{
  e.preventDefault();const form=e.target,user=form.user.value,pass=form.pass.value
+ const warn=(field,msg)=>{$('#feedback').textContent=msg;field.focus()}
+ if(!form.user.validity.valid)return warn(form.user,'اكتب اسم المستخدم من خانتين إلى 24، وابدأ بحرف إنجليزي.')
+ if(pass.length<8)return warn(form.pass,'اكتب كلمة مرور من 8 خانات على الأقل.')
+ if(create&&!form.repeatPass.value)return warn(form.repeatPass,'اكتب كلمة المرور مرّة ثانية عشان نتأكّد منها.')
+ if(create&&pass!==form.repeatPass.value){form.oninput();form.repeatPass.focus();return}
  form.querySelectorAll('button').forEach(b=>b.disabled=true)
  $('#feedback').textContent='لحظة…'
  try{
- const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits'])
- const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('trail-english-v1:'+user.toLowerCase()),iterations:600000,hash:'SHA-256'},key,256)
- const secret=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')
+ const secret=await passwordSecret(user,pass)
  enter(await api(create?'register':'login',{user,secret}));if(create)editProfile()
  }catch(err){
  form.querySelectorAll('button').forEach(b=>b.disabled=false)
- $('#feedback').textContent=({401:'الاسم أو كلمة المرور غير صحيحة',409:'هذا الاسم مستخدم، جرّب إضافة رقم',429:'محاولات كثيرة، حاول بعد عشر دقائق'})[err]||'تعذّر الاتصال بالحساب. حاول مرة ثانية.'
+ $('#feedback').textContent=({401:'تأكّد من اسم المستخدم وكلمة المرور.',409:'الاسم مأخوذ، جرّب تضيف له رقم.',429:'حاولت أكثر من مرّة. جرّب بعد عشر دقايق.'})[err]||'ما قدرنا نتصل بالموقع. جرّب مرّة ثانية.'
  }}
 }
 function enter(a){
@@ -147,15 +253,15 @@ function enter(a){
  }
 function offerImport(){
  try{if(!s.done.length&&localStorage.trail&&JSON.parse(localStorage.trail).done?.length){
- main.insertAdjacentHTML('afterbegin','<div class=panel id=old>فيه تقدّم سابق على هذا الجهاز. هل يخصك؟'+btn('نقله إلى حسابي','importOld()')+btn('تجاهل','document.getElementById(&quot;old&quot;).remove()')+'</div>')}}catch{}
+ main.insertAdjacentHTML('afterbegin','<div class=panel id=old>لقينا تقدّم سابق على هالجهاز. هالتقدّم لك؟'+btn('إيه، انقله لحسابي','importOld()')+btn('تجاهل','document.getElementById(&quot;old&quot;).remove()')+'</div>')}}catch{}
 }
 async function importOld(){const old=JSON.parse(localStorage.trail);s={...s,...old,profile:s.profile};save();await queue;if(!unsaved)localStorage.removeItem('trail');home()}
 async function logout(){
  stopAudio();await queue
- if(unsaved&&!confirm('لم يتم حفظ آخر تغييراتك. تسجيل الخروج؟'))return
- try{await api('logout');location.reload()}catch{note('تعذّر تسجيل الخروج، أعد المحاولة')}
+ if(unsaved&&!confirm('آخر تغييراتك ما انحفظت. تبي تسجّل خروج؟'))return
+ try{await api('logout',{owner:username});location.reload()}catch{note('ما قدرنا نسجّل خروجك، جرّب مرّة ثانية.')}
 }
-async function boot(){note('جارٍ فتح حسابك…');try{enter(await api('me'))}catch(e){if(e===401)loginForm();else main.innerHTML='<div class=panel>تعذّر فتح الحساب'+btn('إعادة المحاولة','boot()')+'</div>'}}
+async function boot(){note('جارٍ فتح حسابك…');try{enter(await api('me'))}catch(e){if(e===401)loginForm();else main.innerHTML='<div class=panel>ما قدرنا نفتح حسابك'+btn('إعادة المحاولة','boot()')+'</div>'}}
 function btn(label,act,cls=''){return `<button class="${cls}" onclick="${act}">${label}</button>`}
 function set(html,n=0){
  token++;if(rec){rec.abort();rec=null}stopAudio()
@@ -166,7 +272,7 @@ function set(html,n=0){
 const slots=l=>Array.from({length:6},(_,i)=>l*6+i),count=l=>slots(l).filter(i=>s.done.includes(i)).length,bar=(v,m)=>`<progress value="${v}" max="${m}"></progress>`
 function home(){
  let a=s.next,l=Math.floor(a/6)
- set(`<div class=row style="margin-bottom:12px"><small>أهلًا، <bdi>${firstName}</bdi></small>${btn('أسئلة عنّي','myQuestions()')}${btn('تسجيل الخروج','logout()','link')}</div><section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية يا '+firstName+'.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
+ set(`<div class=row style="margin-bottom:12px"><small>هلا، <bdi>${firstName}</bdi></small>${btn('أسئلة عنّي','myQuestions()')}${btn('حسابي','manage()','link')}</div><section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية يا '+firstName+'.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
  <div class=row><h2>خريطة الرحلة</h2><span class=muted>${s.done.length} من 36 مهمة</span></div><div class=grid>${names.map((x,i)=>btn(`<div class=row><i>${levels[i]}</i><span class=muted>${count(i)} / 6 مهام</span></div><h2>${x}　<span style="float:left">←</span></h2>${bar(count(i),6)}`,'world('+i+')','card')).join('')}</div>`)
  art();offerImport()
 }
@@ -194,10 +300,10 @@ function art(){
 }
 function world(l){set(`<div class=panel>${btn('→ الخريطة','home()','link')}<h2>${levels[l]} · ${names[l]}</h2>${slots(l).map((i,k)=>btn((s.done.includes(i)?'✓　':(k+1)+'　')+data[i][0]+(k===5?'　✦ تحدّي المرحلة':''),'start('+i+')')).join('')}</div>`)}
 const skills=['فهم الحوار','الاستماع','ترتيب الكلمات','الكتابة','النطق الأمريكي']
-function gym(l=level){level=l;set(`<div class=panel><h2>تدريب سريع</h2><p>اختر مستواك ومهارة لتتدرّب على موقف عشوائي.</p><div class=grid>${levels.map((x,i)=>btn(x,'gym('+i+')',l===i?'selected':'')).join('')}</div><h2>المهارة</h2>${skills.map((x,i)=>btn(x,'randomTask('+i+')')).join('')}</div>`,1)}
+function gym(l=level){level=l;set(`<div class=panel><h2>تدريب سريع</h2><p>اختر مستواك والمهارة اللي ودّك تتدرّب عليها، وبنعطيك موقف عشوائي.</p><div class=grid>${levels.map((x,i)=>btn(x,'gym('+i+')',l===i?'selected':'')).join('')}</div><h2>المهارة</h2>${skills.map((x,i)=>btn(x,'randomTask('+i+')')).join('')}</div>`,1)}
 function randomTask(k){start(level*6+Math.floor(Math.random()*6),k,'quick')}
-function review(){set(`<div class=panel><h2>دفتر الأخطاء</h2><p>${s.errors.length?'أكمل الموقف دون أخطاء لإزالته من الدفتر.':'ما عندك أخطاء للمراجعة حاليًا.'}</p>${s.errors.map(i=>btn(data[i][0],'start('+i+')')).join('')}<h2>عبارات تعلّمتها</h2>${s.done.map(i=>`<details><summary lang=en>${data[i][2]}</summary>${data[i][3]}${btn('استمع','say('+i+',2)')}</details>`).join('')||'أكمل مهمتك الأولى لتظهر هنا.'}</div>`,2)}
-function stats(){set(`<div class=panel><h2>هدف اليوم · 3 تدريبات</h2>${bar(s.daily[day()]||0,3)}<p>أنجزت ${s.daily[day()]||0} اليوم　·　أيام النشاط ${Object.keys(s.daily).length}</p><h2>${s.done.length*50} XP</h2>تكسب 50 نقطة عند إنهاء كل مهمة جديدة.${names.map((x,i)=>`<h3>${levels[i]} · ${x}　${count(i)}/6</h3>${bar(count(i),6)}`).join('')}<p>المستويات لتنظيم صعوبة التمارين، وإكمالها لا يعادل شهادة إتقان.</p></div>`,3)}
+function review(){set(`<div class=panel><h2>دفتر الأخطاء</h2><p>${s.errors.length?'جرّب الموقف مرّة ثانية. إذا جاوبت صح من أول مرّة، بنشيله من الدفتر.':'ما عندك أخطاء للمراجعة حاليًا.'}</p>${s.errors.map(i=>btn(data[i][0],'start('+i+')')).join('')}<h2>عبارات تعلّمتها</h2>${s.done.map(i=>`<details><summary lang=en>${data[i][2]}</summary>${data[i][3]}${btn('استمع','say('+i+',2)')}</details>`).join('')||'خلّص أول مهمة وبتلقى عباراتك هنا.'}</div>`,2)}
+function stats(){set(`<div class=panel><h2>هدف اليوم · 3 تدريبات</h2>${bar(s.daily[day()]||0,3)}<p>أنجزت ${s.daily[day()]||0} اليوم　·　أيام النشاط ${Object.keys(s.daily).length}</p><h2>${s.done.length*50} XP</h2>كل مهمة جديدة تخلّصها تعطيك 50 نقطة.${names.map((x,i)=>`<h3>${levels[i]} · ${x}　${count(i)}/6</h3>${bar(count(i),6)}`).join('')}<p>المستويات ترتّب لك التمارين حسب الصعوبة. إذا خلّصتها ما يعني إنك أخذت شهادة إتقان.</p></div>`,3)}
 let words,chosen,answer,locked
 const shuffle=a=>{for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function start(i,k=0,m='story'){id=i;mode=m;step=k;missed=false;if(m==='story'){s.next=i;save()}task()}
@@ -209,9 +315,9 @@ function task(){
  let col=k?3:2
  body=(k?'<h2>وش معنى الرد اللي تسمعه؟</h2>'+listen(2):'<p>اختر أنسب ردّ على السؤال.</p><div class=en>'+q+'</div>'+listen(1))+
  shuffle([id,...shuffle(slots(l).filter(i=>i!==id)).slice(0,2)]).map(i=>btn('<span lang="'+(k?'ar':'en')+'">'+data[i][col]+'</span>','check('+i+'===currentMission(),this)')).join('')
- }else if(k===2){words=shuffle(a.replace(/[.?!]$/,'').split(' '));chosen=[];body='<p>رتّب الردّ واضغط على الكلمة لإرجاعها.</p>'+ar+'<div id=tiles dir=ltr></div>'+btn('تحقّق','check(norm(chosen.map(i=>words[i]).join(\' \'))===norm(answer))','primary')}
+ }else if(k===2){words=shuffle(a.replace(/[.?!]$/,'').split(' '));chosen=[];body='<p>رتّب الكلمات. إذا تبي ترجع كلمة، اضغط عليها مرّة ثانية.</p>'+ar+'<div id=tiles dir=ltr></div>'+btn('تحقّق','check(norm(chosen.map(i=>words[i]).join(\' \'))===norm(answer))','primary')}
  else if(k===3)body='<p>اكتب الردّ اللي تعلّمته من الذاكرة.</p>'+ar+'<input dir=ltr lang=en autocomplete=off autocapitalize=off spellcheck=false placeholder="Type your reply…" id=reply onkeydown="if(event.key===\'Enter\')writeCheck()">'+btn('تحقّق','writeCheck()','primary')+listen(2)
- else body='<p>اسمع الجملة وقلّد إيقاعها. الميكروفون يقارن الكلمات وقد يرسل متصفحك الصوت لخدمة التعرّف لديه.</p><div class=en>'+a+'</div>'+listen(2)+btn('تحدّث الآن','speak()','primary')+'<div id=heard dir=ltr></div>'+btn('تدرّبت بنفسي · إنهاء','finish()','link')
+ else body='<p>اسمع الجملة وحاول تقولها بنفس الإيقاع. بنقارن الكلمات اللي سمعها المتصفح، وممكن يرسل صوتك لخدمة التعرّف على الكلام.</p><div class=en>'+a+'</div>'+listen(2)+btn('تكلّم الحين','speak()','primary')+'<div id=heard dir=ltr></div>'+btn('تدرّبت بنفسي · إنهاء','finish()','link')
  set(`<div class=panel><div class=row><small>${levels[l]} · ${title}</small>${btn('خروج ×',mode==='personal'?'myQuestions()':mode==='quick'?'gym()':'world('+l+')','link')}</div>${mode!=='quick'?bar(k+1,5):''}<h2>${skills[k]}</h2>${body}<div role=status id=feedback></div><details><summary>تلميح وشرح</summary>${hint}<div lang=en>${a}</div>${ar}</details></div>`,mode==='quick'?1:0)
  if(k===2)tiles()
  if(k!==2){player.preload='auto';player.src=fileFor(id,k===0?1:2)}
@@ -239,7 +345,7 @@ function say(i,n,rate=1,total=1){
  const next=()=>{if(uid!==playId)return;if(round<total){msg('دورك تردّد الجملة…');timer=setTimeout(run,1800)}else msg('')}
  function voice(t){
  if(uid!==playId)return
- const fail=()=>{if(uid===playId)(el||$('#status')).textContent='تعذّر النطق · '+t}
+ const fail=()=>{if(uid===playId)(el||$('#status')).textContent='ما اشتغل الصوت · '+t}
  try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9*rate;u.onend=next;u.onerror=fail;speechSynthesis.speak(u)}catch{fail()}
  }
  function run(){
@@ -260,17 +366,17 @@ function writeCheck(){let v=norm($('#reply').value);if(!v)return;check(v===norm(
 function check(ok,el){
  if(locked)return
  if(!ok){missed=true;if(id<36&&!s.errors.includes(id))s.errors.push(id);save();if(el)el.style.borderColor='#ec8c86';$('#feedback').textContent='حاول مرة ثانية. راجع التلميح إذا احتجت.';return}
- stopAudio();locked=true;$('.panel').innerHTML='<small>✓　أحسنت</small><div class=en>'+answer+'</div>'+data[id][3]+'<p>'+data[id][4]+'</p>'+btn('التالي　←',mode==='quick'||step===4?'finish()':'advance()','primary')
+ stopAudio();locked=true;$('.panel').innerHTML='<small>✓　كفو، صح عليك</small><div class=en>'+answer+'</div>'+data[id][3]+'<p>'+data[id][4]+'</p>'+btn('التالي　←',mode==='quick'||step===4?'finish()':'advance()','primary')
 }
 function speak(){
- let t=token,fail=()=>{if(t===token)$('#feedback').textContent='تعذّر التعرّف. تأكد من إذن الميكروفون أو تدرّب بنفسك.'}
- try{stopAudio();if(rec)rec.abort();let r=rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-US';r.onresult=e=>{if(t!==token||rec!==r)return;let v=e.results[0][0].transcript;$('#heard').textContent=v;check(norm(v.replace(/\b(\d{1,2}|1[01]\d)\b/g,x=>numberWord(+x)))===norm(answer))};r.onerror=()=>{if(rec===r&&!locked)fail()};r.onend=()=>{if(rec===r){rec=null;if($('#feedback')?.textContent==='أسمعك الآن…')fail()}};r.start();$('#feedback').textContent='أسمعك الآن…'}catch{fail()}}
+ let t=token,fail=()=>{if(t===token)$('#feedback').textContent='ما قدرنا نسمعك. تأكّد إنك سمحت باستخدام المايك أو تدرّب بنفسك.'}
+ try{stopAudio();if(rec)rec.abort();let r=rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-US';r.onresult=e=>{if(t!==token||rec!==r)return;let v=e.results[0][0].transcript;$('#heard').textContent=v;check(norm(v.replace(/\b(\d{1,2}|1[01]\d)\b/g,x=>numberWord(+x)))===norm(answer))};r.onerror=()=>{if(rec===r&&!locked)fail()};r.onend=()=>{if(rec===r){rec=null;if($('#feedback')?.textContent==='أسمعك الحين…')fail()}};r.start();$('#feedback').textContent='أسمعك الحين…'}catch{fail()}}
 function finish(){
  let fresh=!s.done.includes(id),quick=mode==='quick'
  s.daily[day()]=(s.daily[day()]||0)+1
- if(mode==='personal'){save();set('<div class=panel><small>أحسنت!</small><div class=en>'+answer+'</div>'+data[id][3]+btn('السؤال التالي','start('+personal[(personal.indexOf(id)+1)%personal.length]+',0,&quot;personal&quot;)','primary')+btn('أسئلة عنّي','myQuestions()')+'</div>');return}
+ if(mode==='personal'){save();set('<div class=panel><small>كفو، صح عليك!</small><div class=en>'+answer+'</div>'+data[id][3]+btn('السؤال التالي','start('+personal[(personal.indexOf(id)+1)%personal.length]+',0,&quot;personal&quot;)','primary')+btn('أسئلة عنّي','myQuestions()')+'</div>');return}
  if(!quick){if(fresh)s.done.push(id);if(!missed)s.errors=s.errors.filter(i=>i!==id);s.next=Array.from({length:36},(_,i)=>(i+id+1)%36).find(i=>!s.done.includes(i))??0}
- save();set('<div class=panel><small>✦　'+(!quick&&fresh?'50 XP +':'تم التدريب')+'</small><h1>أحسنت!</h1><div class=en>'+answer+'</div><p>'+data[id][3]+'</p>'+btn(quick?'تدريب آخر':'المهمة التالية',quick?'randomTask('+step+')':'start(s.next)','primary')+btn('الخريطة','home()','link')+'</div>',quick?1:0)
+ save();set('<div class=panel><small>✦　'+(!quick&&fresh?'50 XP +':'تم التدريب')+'</small><h1>كفو، صح عليك!</h1><div class=en>'+answer+'</div><p>'+data[id][3]+'</p>'+btn(quick?'تدريب ثاني':'المهمة التالية',quick?'randomTask('+step+')':'start(s.next)','primary')+btn('الخريطة','home()','link')+'</div>',quick?1:0)
 }
 boot()
 </script></html>
