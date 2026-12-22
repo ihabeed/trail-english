@@ -221,19 +221,19 @@
       0.789524
     ],
     "phonics-0": [
-      "wodencafe-voice-1",
-      0,
-      0.682667
+      "female-unified-09",
+      34.405,
+      1.22
     ],
     "phonics-1": [
-      "human-pronunciation-0",
-      63.412875,
-      1.061792
+      "female-unified-09",
+      15.66,
+      0.965
     ],
     "phonics-2": [
-      "wodencafe-voice-1",
-      20.288,
-      0.754667
+      "female-unified-09",
+      35.745,
+      1.22
     ],
     "phonics-3": [
       "foundation-split-v2",
@@ -241,14 +241,14 @@
       1.96
     ],
     "phonics-4": [
-      "human-pronunciation-0",
-      64.824667,
-      1.119833
+      "female-unified-09",
+      16.745,
+      1.32
     ],
     "phonics-5": [
-      "human-pronunciation-0",
-      66.2945,
-      1.003708
+      "female-unified-09",
+      18.185,
+      1.38
     ],
     "phonics-6": [
       "foundation-split-v2",
@@ -256,9 +256,9 @@
       1.985
     ],
     "phonics-7": [
-      "human-pronunciation-0",
-      67.648208,
-      1.235917
+      "female-unified-09",
+      19.685,
+      1.22
     ],
     "phonics-8": [
       "foundation-split-v2",
@@ -266,24 +266,24 @@
       2.035
     ],
     "phonics-9": [
-      "human-pronunciation-0",
-      40.790917,
-      0.992125
+      "female-unified-09",
+      21.025,
+      1.28
     ],
     "phonics-10": [
-      "human-pronunciation-0",
-      69.234125,
-      1.003708
+      "female-unified-09",
+      22.425,
+      1.28
     ],
     "phonics-11": [
-      "human-pronunciation-0",
-      70.587833,
-      1.026958
+      "female-unified-09",
+      23.825,
+      1.42
     ],
     "phonics-12": [
-      "human-pronunciation-0",
-      71.964792,
-      1.061792
+      "female-unified-09",
+      25.365,
+      1.42
     ],
     "phonics-13": [
       "foundation-split-v2",
@@ -296,14 +296,14 @@
       2.11
     ],
     "phonics-15": [
-      "human-pronunciation-0",
-      73.376583,
-      1.119833
+      "female-unified-09",
+      26.905,
+      1.5
     ],
     "phonics-16": [
-      "foundation-split-v2",
-      209.975,
-      1.835
+      "female-unified-09",
+      8.3,
+      1.28
     ],
     "phonics-17": [
       "foundation-split-v2",
@@ -311,9 +311,9 @@
       1.86
     ],
     "phonics-18": [
-      "human-pronunciation-0",
-      52.793917,
-      1.119833
+      "female-unified-10",
+      0,
+      1.22
     ],
     "phonics-19": [
       "foundation-split-v2",
@@ -321,9 +321,9 @@
       2.035
     ],
     "word-0": [
-      "wodencafe-voice-1",
-      10.906667,
-      0.893333
+      "vocab-a",
+      0,
+      1.3
     ],
     "example-0": [
       "female-af-heart-intros-v1",
@@ -331,9 +331,9 @@
       1.903333
     ],
     "word-1": [
-      "wodencafe-voice-1",
-      9.789333,
-      0.917333
+      "vocab-a",
+      3.831333,
+      1.342667
     ],
     "example-1": [
       "prosody-vocab",
@@ -361,9 +361,9 @@
       1.846667
     ],
     "word-4": [
-      "wodencafe-voice-1",
-      15.202667,
-      0.893333
+      "vocab-a",
+      15.111292,
+      1.278667
     ],
     "example-4": [
       "vocab-a",
@@ -371,9 +371,9 @@
       1.594667
     ],
     "word-5": [
-      "wodencafe-voice-1",
-      5.578667,
-      0.992
+      "vocab-a",
+      18.484625,
+      1.364
     ],
     "example-5": [
       "vocab-a",
@@ -381,9 +381,9 @@
       2.264667
     ],
     "word-6": [
-      "wodencafe-voice-1",
-      8.789333,
-      0.8
+      "vocab-a",
+      22.613292,
+      1.278667
     ],
     "example-6": [
       "vocab-a",
@@ -391,9 +391,9 @@
       1.691292
     ],
     "word-7": [
-      "wodencafe-voice-1",
-      12.802667,
-      0.901333
+      "vocab-a",
+      26.08325,
+      1.257333
     ],
     "example-7": [
       "vocab-a",
@@ -411,9 +411,9 @@
       1.711333
     ],
     "word-9": [
-      "human-pronunciation-0",
-      59.061458,
-      1.16625
+      "female-unified-09",
+      14.2,
+      1.34
     ],
     "example-9": [
       "vocab-a",
@@ -421,9 +421,9 @@
       1.678625
     ],
     "word-10": [
-      "wodencafe-voice-1",
-      6.770667,
-      0.730667
+      "vocab-a",
+      36.403875,
+      1.236
     ],
     "example-10": [
       "vocab-a",
@@ -471,9 +471,9 @@
       1.678625
     ],
     "word-15": [
-      "wodencafe-voice-1",
-      2.093333,
-      0.912
+      "vocab-a",
+      54.393125,
+      1.257333
     ],
     "example-15": [
       "vocab-a",
@@ -481,9 +481,9 @@
       1.772625
     ],
     "word-16": [
-      "wodencafe-voice-1",
-      16.296,
-      0.842667
+      "vocab-a",
+      57.923083,
+      1.214667
     ],
     "example-16": [
       "vocab-a",
@@ -491,9 +491,9 @@
       2.156625
     ],
     "word-17": [
-      "wodencafe-voice-1",
-      17.338667,
-      0.853333
+      "vocab-a",
+      61.794375,
+      1.321333
     ],
     "example-17": [
       "vocab-a",
@@ -501,9 +501,9 @@
       1.774
     ],
     "word-18": [
-      "wodencafe-voice-1",
-      12,
-      0.602667
+      "vocab-a",
+      65.389708,
+      1.086667
     ],
     "example-18": [
       "vocab-a",
@@ -561,9 +561,9 @@
       1.825333
     ],
     "word-24": [
-      "wodencafe-voice-1",
-      0.882667,
-      1.010667
+      "vocab-a",
+      88.088292,
+      1.385333
     ],
     "example-24": [
       "vocab-a",
@@ -611,9 +611,9 @@
       2.017333
     ],
     "word-29": [
-      "wodencafe-voice-1",
-      3.205333,
-      0.821333
+      "vocab-a",
+      107.083542,
+      1.236
     ],
     "example-29": [
       "vocab-a",
@@ -621,9 +621,9 @@
       1.762667
     ],
     "word-30": [
-      "wodencafe-voice-1",
-      4.226667,
-      1.152
+      "vocab-a",
+      110.582208,
+      1.470667
     ],
     "example-30": [
       "vocab-a",
@@ -631,9 +631,9 @@
       1.977292
     ],
     "word-31": [
-      "wodencafe-voice-1",
-      7.701333,
-      0.888
+      "vocab-a",
+      114.530167,
+      1.236
     ],
     "example-31": [
       "vocab-a",
@@ -651,9 +651,9 @@
       2.381333
     ],
     "word-33": [
-      "wodencafe-voice-1",
-      13.904,
-      1.098667
+      "vocab-a",
+      122.464833,
+      1.3
     ],
     "example-33": [
       "vocab-a",
@@ -1991,9 +1991,9 @@
       2.573333
     ],
     "extra-0": [
-      "clear-alternate",
-      18.73,
-      2.585
+      "female-unified-10",
+      1.34,
+      1.6
     ],
     "extra-1": [
       "extra-0",
@@ -2091,9 +2091,9 @@
       1.667333
     ],
     "extra-20": [
-      "wodencafe-voice-1",
-      12,
-      0.602667
+      "extra-0",
+      32.745208,
+      1.086667
     ],
     "extra-21": [
       "extra-0",
@@ -2131,14 +2131,14 @@
       1.72
     ],
     "extra-28": [
-      "wodencafe-voice-1",
-      20.288,
-      0.754667
+      "female-unified-09",
+      35.745,
+      1.22
     ],
     "extra-29": [
-      "clear-recheck",
-      0,
-      2.135
+      "female-unified-10",
+      3.06,
+      1.48
     ],
     "extra-30": [
       "extra-0",
@@ -2181,9 +2181,9 @@
       1.236
     ],
     "extra-38": [
-      "clear-recheck",
-      2.535,
-      2.235
+      "female-unified-10",
+      4.66,
+      1.42
     ],
     "extra-39": [
       "extra-0",
@@ -2206,9 +2206,9 @@
       1.065333
     ],
     "extra-43": [
-      "extra-0",
-      71.632417,
-      1.065333
+      "female-unified-09",
+      21.025,
+      1.28
     ],
     "extra-44": [
       "extra-0",
@@ -2286,9 +2286,9 @@
       1.065333
     ],
     "extra-59": [
-      "extra-0",
-      99.293042,
-      1.108
+      "female-unified-09",
+      12.8,
+      1.28
     ],
     "extra-60": [
       "extra-1",
@@ -2301,9 +2301,9 @@
       1.236
     ],
     "extra-62": [
-      "clear-recheck",
-      5.17,
-      2.16
+      "female-unified-10",
+      6.2,
+      1.5
     ],
     "extra-63": [
       "extra-1",
@@ -2421,9 +2421,9 @@
       2.124
     ],
     "extra-86": [
-      "clear-recheck",
-      10.34,
-      3.515
+      "female-unified-10",
+      7.82,
+      1.58
     ],
     "extra-87": [
       "extra-1",
@@ -2506,9 +2506,9 @@
       3.297333
     ],
     "extra-103": [
-      "clear-alternate",
-      16.32,
-      2.01
+      "female-unified-09",
+      29.865,
+      1.2
     ],
     "extra-104": [
       "extra-1",
@@ -2531,9 +2531,9 @@
       2.636
     ],
     "extra-108": [
-      "extra-1",
-      93.913167,
-      1.086667
+      "female-unified-09",
+      8.3,
+      1.28
     ],
     "extra-109": [
       "extra-1",
@@ -2651,9 +2651,9 @@
       1.193333
     ],
     "extra-132": [
-      "extra-2",
-      21.097958,
-      1.172
+      "female-unified-09",
+      5.58,
+      1.24
     ],
     "extra-133": [
       "extra-2",
@@ -2721,19 +2721,19 @@
       4.24
     ],
     "extra-146": [
-      "clear-alternate",
-      8.815,
-      2.085
+      "female-unified-09",
+      31.185,
+      1.42
     ],
     "extra-147": [
-      "clear-alternate",
-      11.3,
-      2.035
+      "female-unified-09",
+      32.725,
+      1.56
     ],
     "extra-148": [
-      "clear-alternate",
-      13.735,
-      2.185
+      "female-unified-10",
+      9.52,
+      1.44
     ],
     "extra-149": [
       "prosody-vocab",
@@ -2771,14 +2771,14 @@
       1.214667
     ],
     "extra-156": [
-      "extra-2",
-      67.118417,
-      1.129333
+      "female-unified-09",
+      6.94,
+      1.24
     ],
     "extra-157": [
-      "wodencafe-when-v1",
-      0,
-      1.049
+      "female-unified-10",
+      11.08,
+      1.22
     ],
     "extra-158": [
       "extra-2",
@@ -2806,9 +2806,9 @@
       4.44
     ],
     "extra-163": [
-      "clear-recheck",
-      7.73,
-      2.21
+      "female-unified-10",
+      12.42,
+      1.4
     ],
     "extra-164": [
       "extra-2",
@@ -3021,9 +3021,9 @@
       1.3
     ],
     "extra-206": [
-      "extra-3",
-      56.877917,
-      1.321333
+      "female-unified-09",
+      11.32,
+      1.36
     ],
     "extra-207": [
       "extra-3",
@@ -3091,9 +3091,9 @@
       2.316
     ],
     "extra-220": [
-      "extra-3",
-      93.353125,
-      1.449333
+      "female-unified-09",
+      9.7,
+      1.5
     ],
     "extra-221": [
       "extra-3",
@@ -3321,9 +3321,9 @@
       3.915
     ],
     "extra-266": [
-      "clear-alternate",
-      21.715,
-      2.66
+      "female-unified-10",
+      13.94,
+      1.82
     ],
     "extra-267": [
       "extra-4",
@@ -3351,9 +3351,9 @@
       1.62
     ],
     "extra-272": [
-      "clear-alternate",
-      24.775,
-      3.11
+      "female-unified-10",
+      15.88,
+      1.84
     ],
     "extra-273": [
       "extra-4",
@@ -4146,9 +4146,9 @@
       2.004
     ],
     "extra-431": [
-      "clear-alternate",
-      28.285,
-      2.96
+      "female-unified-10",
+      17.84,
+      1.74
     ],
     "extra-432": [
       "extra-tail-7",
@@ -4316,24 +4316,24 @@
       2.198
     ],
     "contrast-sit": [
-      "wodencafe-voice-1",
-      20.288,
-      0.754667
+      "female-unified-09",
+      35.745,
+      1.22
     ],
     "contrast-set": [
-      "wodencafe-voice-1",
-      19.312,
-      0.776
+      "female-unified-10",
+      19.7,
+      1.28
     ],
     "contrast-seat": [
-      "wodencafe-voice-1",
-      18.392,
-      0.72
+      "female-unified-10",
+      21.1,
+      1.3
     ],
     "contrast-cat": [
-      "wodencafe-voice-1",
-      0,
-      0.682667
+      "female-unified-09",
+      34.405,
+      1.22
     ],
     "contrast-hat": [
       "foundation-split-v2",
@@ -4341,19 +4341,19 @@
       1.835
     ],
     "contrast-bat": [
-      "human-pronunciation-0",
-      74.846417,
-      0.806375
+      "female-unified-10",
+      22.52,
+      1.2
     ],
     "contrast-bet": [
-      "clear-alternate",
-      6.705,
-      1.71
+      "female-unified-09",
+      28.525,
+      1.22
     ],
     "contrast-ship": [
-      "human-pronunciation-0",
-      69.234125,
-      1.003708
+      "female-unified-09",
+      22.425,
+      1.28
     ],
     "contrast-sheep": [
       "foundation-split-v2",
@@ -4899,6 +4899,1671 @@
       "clean-lesson-af-heart-4",
       35.809792,
       2.228
+    ],
+    "unified-voice-0": [
+      "female-unified-01",
+      0,
+      1.58
+    ],
+    "unified-voice-1": [
+      "female-unified-01",
+      1.7,
+      1.86
+    ],
+    "unified-voice-2": [
+      "female-unified-01",
+      3.68,
+      2.1
+    ],
+    "unified-voice-3": [
+      "female-unified-01",
+      5.9,
+      1.7
+    ],
+    "unified-voice-4": [
+      "female-unified-01",
+      7.72,
+      1.7
+    ],
+    "unified-voice-5": [
+      "female-unified-01",
+      9.54,
+      1.56
+    ],
+    "unified-voice-6": [
+      "female-unified-01",
+      11.22,
+      2.2
+    ],
+    "unified-voice-7": [
+      "female-unified-01",
+      13.54,
+      1.9
+    ],
+    "unified-voice-8": [
+      "female-unified-01",
+      15.56,
+      2.04
+    ],
+    "unified-voice-9": [
+      "female-unified-01",
+      17.72,
+      1.6
+    ],
+    "unified-voice-10": [
+      "female-unified-01",
+      19.44,
+      1.84
+    ],
+    "unified-voice-11": [
+      "female-unified-01",
+      21.4,
+      2.26
+    ],
+    "unified-voice-12": [
+      "female-unified-01",
+      23.78,
+      2.06
+    ],
+    "unified-voice-13": [
+      "female-unified-01",
+      25.96,
+      2.02
+    ],
+    "unified-voice-14": [
+      "female-unified-01",
+      28.1,
+      2
+    ],
+    "unified-voice-15": [
+      "female-unified-01",
+      30.22,
+      1.92
+    ],
+    "unified-voice-16": [
+      "female-unified-01",
+      32.26,
+      2.04
+    ],
+    "unified-voice-17": [
+      "female-unified-01",
+      34.42,
+      2.26
+    ],
+    "unified-voice-18": [
+      "female-unified-02",
+      0,
+      1.64
+    ],
+    "unified-voice-19": [
+      "female-unified-02",
+      1.76,
+      2.08
+    ],
+    "unified-voice-20": [
+      "female-unified-02",
+      3.96,
+      1.72
+    ],
+    "unified-voice-21": [
+      "female-unified-02",
+      5.8,
+      2.06
+    ],
+    "unified-voice-22": [
+      "female-unified-02",
+      7.98,
+      2.56
+    ],
+    "unified-voice-23": [
+      "female-unified-02",
+      10.66,
+      2.2
+    ],
+    "unified-voice-24": [
+      "female-unified-02",
+      12.98,
+      2.54
+    ],
+    "unified-voice-25": [
+      "female-unified-02",
+      15.64,
+      1.86
+    ],
+    "unified-voice-26": [
+      "female-unified-02",
+      17.62,
+      2.02
+    ],
+    "unified-voice-27": [
+      "female-unified-02",
+      19.76,
+      2.24
+    ],
+    "unified-voice-28": [
+      "female-unified-02",
+      22.12,
+      1.98
+    ],
+    "unified-voice-29": [
+      "female-unified-02",
+      24.22,
+      2.4
+    ],
+    "unified-voice-30": [
+      "female-unified-02",
+      26.74,
+      2.1
+    ],
+    "unified-voice-31": [
+      "female-unified-02",
+      28.96,
+      2.6
+    ],
+    "unified-voice-32": [
+      "female-unified-02",
+      31.68,
+      2.04
+    ],
+    "unified-voice-33": [
+      "female-unified-02",
+      33.84,
+      2.48
+    ],
+    "unified-voice-34": [
+      "female-unified-03",
+      0,
+      2.24
+    ],
+    "unified-voice-35": [
+      "female-unified-03",
+      2.36,
+      2.16
+    ],
+    "unified-voice-36": [
+      "female-unified-03",
+      4.64,
+      2.04
+    ],
+    "unified-voice-37": [
+      "female-unified-03",
+      6.8,
+      2.6
+    ],
+    "unified-voice-38": [
+      "female-unified-03",
+      9.52,
+      2.04
+    ],
+    "unified-voice-39": [
+      "female-unified-03",
+      11.68,
+      2.72
+    ],
+    "unified-voice-40": [
+      "female-unified-03",
+      14.52,
+      2.38
+    ],
+    "unified-voice-41": [
+      "female-unified-03",
+      17.02,
+      2.24
+    ],
+    "unified-voice-42": [
+      "female-unified-03",
+      19.38,
+      2.12
+    ],
+    "unified-voice-43": [
+      "female-unified-03",
+      21.62,
+      3.28
+    ],
+    "unified-voice-44": [
+      "female-unified-03",
+      25.02,
+      2.18
+    ],
+    "unified-voice-45": [
+      "female-unified-03",
+      27.32,
+      3.64
+    ],
+    "unified-voice-46": [
+      "female-unified-03",
+      31.08,
+      2.28
+    ],
+    "unified-voice-47": [
+      "female-unified-03",
+      33.48,
+      3.48
+    ],
+    "unified-voice-48": [
+      "female-unified-04",
+      0,
+      2.02
+    ],
+    "unified-voice-49": [
+      "female-unified-04",
+      2.14,
+      3.66
+    ],
+    "unified-voice-50": [
+      "female-unified-04",
+      5.92,
+      2.18
+    ],
+    "unified-voice-51": [
+      "female-unified-04",
+      8.22,
+      3.16
+    ],
+    "unified-voice-52": [
+      "female-unified-04",
+      11.5,
+      2.22
+    ],
+    "unified-voice-53": [
+      "female-unified-04",
+      13.84,
+      2.76
+    ],
+    "unified-voice-54": [
+      "female-unified-04",
+      16.72,
+      2.14
+    ],
+    "unified-voice-55": [
+      "female-unified-04",
+      18.98,
+      3.34
+    ],
+    "unified-voice-56": [
+      "female-unified-04",
+      22.44,
+      2.92
+    ],
+    "unified-voice-57": [
+      "female-unified-04",
+      25.48,
+      3.8
+    ],
+    "unified-voice-58": [
+      "female-unified-04",
+      29.4,
+      2.86
+    ],
+    "unified-voice-59": [
+      "female-unified-04",
+      32.38,
+      3.36
+    ],
+    "unified-voice-60": [
+      "female-unified-05",
+      0,
+      2.28
+    ],
+    "unified-voice-61": [
+      "female-unified-05",
+      2.4,
+      3.62
+    ],
+    "unified-voice-62": [
+      "female-unified-05",
+      6.14,
+      2.18
+    ],
+    "unified-voice-63": [
+      "female-unified-05",
+      8.44,
+      3.44
+    ],
+    "unified-voice-64": [
+      "female-unified-05",
+      12,
+      2.34
+    ],
+    "unified-voice-65": [
+      "female-unified-05",
+      14.46,
+      4
+    ],
+    "unified-voice-66": [
+      "female-unified-05",
+      18.58,
+      2.6
+    ],
+    "unified-voice-67": [
+      "female-unified-05",
+      21.3,
+      4.78
+    ],
+    "unified-voice-68": [
+      "female-unified-05",
+      26.2,
+      1.8
+    ],
+    "unified-voice-69": [
+      "female-unified-05",
+      28.12,
+      1.98
+    ],
+    "unified-voice-70": [
+      "female-unified-05",
+      30.22,
+      1.78
+    ],
+    "unified-voice-71": [
+      "female-unified-05",
+      32.12,
+      1.86
+    ],
+    "unified-voice-72": [
+      "female-unified-05",
+      34.1,
+      1.86
+    ],
+    "unified-voice-73": [
+      "female-unified-05",
+      36.08,
+      1.76
+    ],
+    "unified-voice-74": [
+      "female-unified-06",
+      0,
+      1.88
+    ],
+    "unified-voice-75": [
+      "female-unified-06",
+      2,
+      1.8
+    ],
+    "unified-voice-76": [
+      "female-unified-06",
+      3.92,
+      1.84
+    ],
+    "unified-voice-77": [
+      "female-unified-06",
+      5.88,
+      1.92
+    ],
+    "unified-voice-78": [
+      "female-unified-06",
+      7.92,
+      1.8
+    ],
+    "unified-voice-79": [
+      "female-unified-06",
+      9.84,
+      2.56
+    ],
+    "unified-voice-80": [
+      "female-unified-06",
+      12.52,
+      1.72
+    ],
+    "unified-voice-81": [
+      "female-unified-06",
+      14.36,
+      1.7
+    ],
+    "unified-voice-82": [
+      "female-unified-06",
+      16.18,
+      1.64
+    ],
+    "unified-voice-83": [
+      "female-unified-06",
+      17.94,
+      1.72
+    ],
+    "unified-voice-84": [
+      "female-unified-06",
+      19.78,
+      1.64
+    ],
+    "unified-voice-85": [
+      "female-unified-06",
+      21.54,
+      1.66
+    ],
+    "unified-voice-86": [
+      "female-unified-06",
+      23.32,
+      1.74
+    ],
+    "unified-voice-87": [
+      "female-unified-06",
+      25.18,
+      1.64
+    ],
+    "unified-voice-88": [
+      "female-unified-06",
+      26.94,
+      1.88
+    ],
+    "unified-voice-89": [
+      "female-unified-06",
+      28.94,
+      1.76
+    ],
+    "unified-voice-90": [
+      "female-unified-06",
+      30.82,
+      1.76
+    ],
+    "unified-voice-91": [
+      "female-unified-06",
+      32.7,
+      1.78
+    ],
+    "unified-voice-92": [
+      "female-unified-06",
+      34.6,
+      2.14
+    ],
+    "unified-voice-93": [
+      "female-unified-07",
+      0,
+      2.14
+    ],
+    "unified-voice-94": [
+      "female-unified-07",
+      2.26,
+      1.7
+    ],
+    "unified-voice-95": [
+      "female-unified-07",
+      4.08,
+      1.56
+    ],
+    "unified-voice-96": [
+      "female-unified-07",
+      5.76,
+      1.92
+    ],
+    "unified-voice-97": [
+      "female-unified-07",
+      7.8,
+      2.08
+    ],
+    "unified-voice-98": [
+      "female-unified-07",
+      10,
+      1.96
+    ],
+    "unified-voice-99": [
+      "female-unified-07",
+      12.08,
+      2.1
+    ],
+    "unified-voice-100": [
+      "female-unified-07",
+      14.3,
+      2.06
+    ],
+    "unified-voice-101": [
+      "female-unified-07",
+      16.48,
+      2.04
+    ],
+    "unified-voice-102": [
+      "female-unified-07",
+      18.64,
+      2.04
+    ],
+    "unified-voice-103": [
+      "female-unified-07",
+      20.8,
+      2.14
+    ],
+    "unified-voice-104": [
+      "female-unified-07",
+      23.06,
+      2
+    ],
+    "unified-voice-105": [
+      "female-unified-07",
+      25.18,
+      1.94
+    ],
+    "unified-voice-106": [
+      "female-unified-07",
+      27.24,
+      2.16
+    ],
+    "unified-voice-107": [
+      "female-unified-07",
+      29.52,
+      2.08
+    ],
+    "unified-voice-108": [
+      "female-unified-07",
+      31.72,
+      2.14
+    ],
+    "unified-voice-109": [
+      "female-unified-07",
+      33.98,
+      2.22
+    ],
+    "unified-voice-110": [
+      "female-unified-08",
+      0,
+      2.22
+    ],
+    "unified-voice-111": [
+      "female-unified-08",
+      2.34,
+      2.24
+    ],
+    "unified-voice-112": [
+      "female-unified-08",
+      4.7,
+      2.26
+    ],
+    "unified-voice-113": [
+      "female-unified-08",
+      7.08,
+      2.22
+    ],
+    "unified-voice-114": [
+      "female-unified-08",
+      9.42,
+      2.24
+    ],
+    "unified-voice-115": [
+      "female-unified-08",
+      11.78,
+      1.96
+    ],
+    "unified-voice-116": [
+      "female-unified-08",
+      13.86,
+      2.22
+    ],
+    "unified-voice-117": [
+      "female-unified-08",
+      16.2,
+      2.2
+    ],
+    "unified-voice-118": [
+      "female-unified-08",
+      18.52,
+      2.22
+    ],
+    "unified-voice-119": [
+      "female-unified-08",
+      20.86,
+      2.24
+    ],
+    "unified-voice-120": [
+      "female-unified-08",
+      23.22,
+      2.26
+    ],
+    "unified-voice-121": [
+      "female-unified-08",
+      25.6,
+      2.26
+    ],
+    "unified-voice-122": [
+      "female-unified-08",
+      27.98,
+      2.3
+    ],
+    "unified-voice-123": [
+      "female-unified-08",
+      30.4,
+      2.22
+    ],
+    "unified-voice-124": [
+      "female-unified-08",
+      32.74,
+      2.3
+    ],
+    "unified-voice-125": [
+      "female-unified-08",
+      35.16,
+      2
+    ],
+    "unified-voice-126": [
+      "female-unified-09",
+      0,
+      1.74
+    ],
+    "unified-voice-127": [
+      "female-unified-09",
+      1.86,
+      1.72
+    ],
+    "unified-voice-128": [
+      "female-unified-09",
+      3.7,
+      1.76
+    ],
+    "unified-voice-129": [
+      "female-unified-09",
+      5.58,
+      1.24
+    ],
+    "unified-voice-130": [
+      "female-unified-09",
+      6.94,
+      1.24
+    ],
+    "unified-voice-131": [
+      "female-unified-09",
+      8.3,
+      1.28
+    ],
+    "unified-voice-132": [
+      "female-unified-09",
+      9.7,
+      1.5
+    ],
+    "unified-voice-133": [
+      "female-unified-09",
+      11.32,
+      1.36
+    ],
+    "unified-voice-134": [
+      "female-unified-09",
+      12.8,
+      1.28
+    ],
+    "unified-voice-135": [
+      "female-unified-09",
+      14.2,
+      1.34
+    ],
+    "unified-voice-136": [
+      "female-unified-09",
+      15.66,
+      0.965
+    ],
+    "unified-voice-137": [
+      "female-unified-09",
+      16.745,
+      1.32
+    ],
+    "unified-voice-138": [
+      "female-unified-09",
+      18.185,
+      1.38
+    ],
+    "unified-voice-139": [
+      "female-unified-09",
+      19.685,
+      1.22
+    ],
+    "unified-voice-140": [
+      "female-unified-09",
+      21.025,
+      1.28
+    ],
+    "unified-voice-141": [
+      "female-unified-09",
+      22.425,
+      1.28
+    ],
+    "unified-voice-142": [
+      "female-unified-09",
+      23.825,
+      1.42
+    ],
+    "unified-voice-143": [
+      "female-unified-09",
+      25.365,
+      1.42
+    ],
+    "unified-voice-144": [
+      "female-unified-09",
+      26.905,
+      1.5
+    ],
+    "unified-voice-145": [
+      "female-unified-09",
+      28.525,
+      1.22
+    ],
+    "unified-voice-146": [
+      "female-unified-09",
+      29.865,
+      1.2
+    ],
+    "unified-voice-147": [
+      "female-unified-09",
+      31.185,
+      1.42
+    ],
+    "unified-voice-148": [
+      "female-unified-09",
+      32.725,
+      1.56
+    ],
+    "unified-voice-149": [
+      "female-unified-09",
+      34.405,
+      1.22
+    ],
+    "unified-voice-150": [
+      "female-unified-09",
+      35.745,
+      1.22
+    ],
+    "unified-voice-151": [
+      "female-unified-10",
+      0,
+      1.22
+    ],
+    "unified-voice-152": [
+      "female-unified-10",
+      1.34,
+      1.6
+    ],
+    "unified-voice-153": [
+      "female-unified-10",
+      3.06,
+      1.48
+    ],
+    "unified-voice-154": [
+      "female-unified-10",
+      4.66,
+      1.42
+    ],
+    "unified-voice-155": [
+      "female-unified-10",
+      6.2,
+      1.5
+    ],
+    "unified-voice-156": [
+      "female-unified-10",
+      7.82,
+      1.58
+    ],
+    "unified-voice-157": [
+      "female-unified-10",
+      9.52,
+      1.44
+    ],
+    "unified-voice-158": [
+      "female-unified-10",
+      11.08,
+      1.22
+    ],
+    "unified-voice-159": [
+      "female-unified-10",
+      12.42,
+      1.4
+    ],
+    "unified-voice-160": [
+      "female-unified-10",
+      13.94,
+      1.82
+    ],
+    "unified-voice-161": [
+      "female-unified-10",
+      15.88,
+      1.84
+    ],
+    "unified-voice-162": [
+      "female-unified-10",
+      17.84,
+      1.74
+    ],
+    "unified-voice-163": [
+      "female-unified-10",
+      19.7,
+      1.28
+    ],
+    "unified-voice-164": [
+      "female-unified-10",
+      21.1,
+      1.3
+    ],
+    "unified-voice-165": [
+      "female-unified-10",
+      22.52,
+      1.2
+    ],
+    "unified-voice-166": [
+      "female-unified-10",
+      23.84,
+      1.37
+    ],
+    "unified-voice-167": [
+      "female-unified-10",
+      25.33,
+      1.62
+    ],
+    "unified-voice-168": [
+      "female-unified-10",
+      27.07,
+      1.2
+    ],
+    "unified-voice-169": [
+      "female-unified-10",
+      28.39,
+      1.38
+    ],
+    "unified-voice-170": [
+      "female-unified-10",
+      29.89,
+      1.38
+    ],
+    "unified-voice-171": [
+      "female-unified-10",
+      31.39,
+      1.38
+    ],
+    "unified-voice-172": [
+      "female-unified-10",
+      32.89,
+      1.44
+    ],
+    "unified-voice-173": [
+      "female-unified-10",
+      34.45,
+      1.17
+    ],
+    "unified-voice-174": [
+      "female-unified-10",
+      35.74,
+      1.52
+    ],
+    "unified-voice-175": [
+      "female-unified-11",
+      0,
+      1.36
+    ],
+    "unified-voice-176": [
+      "female-unified-11",
+      1.48,
+      1.4
+    ],
+    "unified-voice-177": [
+      "female-unified-11",
+      3,
+      1.44
+    ],
+    "unified-voice-178": [
+      "female-unified-11",
+      4.56,
+      1.595
+    ],
+    "unified-voice-179": [
+      "female-unified-11",
+      6.275,
+      1.48
+    ],
+    "unified-voice-180": [
+      "female-unified-11",
+      7.875,
+      1.4
+    ],
+    "unified-voice-181": [
+      "female-unified-11",
+      9.395,
+      1.4
+    ],
+    "unified-voice-182": [
+      "female-unified-11",
+      10.915,
+      1.54
+    ],
+    "unified-voice-183": [
+      "female-unified-11",
+      12.575,
+      1.48
+    ],
+    "unified-voice-184": [
+      "female-unified-11",
+      14.175,
+      1.52
+    ],
+    "unified-voice-185": [
+      "female-unified-11",
+      15.815,
+      1.2
+    ],
+    "unified-voice-186": [
+      "female-unified-11",
+      17.135,
+      1.645
+    ],
+    "unified-voice-187": [
+      "female-unified-11",
+      18.9,
+      1.32
+    ],
+    "unified-voice-188": [
+      "female-unified-11",
+      20.34,
+      1.58
+    ],
+    "unified-voice-189": [
+      "female-unified-11",
+      22.04,
+      1.42
+    ],
+    "unified-voice-190": [
+      "female-unified-11",
+      23.58,
+      1.6
+    ],
+    "unified-voice-191": [
+      "female-unified-11",
+      25.3,
+      1.4
+    ],
+    "unified-voice-192": [
+      "female-unified-11",
+      26.82,
+      1.3
+    ],
+    "unified-voice-193": [
+      "female-unified-11",
+      28.24,
+      1.54
+    ],
+    "unified-voice-194": [
+      "female-unified-11",
+      29.9,
+      1.56
+    ],
+    "unified-voice-195": [
+      "female-unified-11",
+      31.58,
+      1.54
+    ],
+    "unified-voice-196": [
+      "female-unified-11",
+      33.24,
+      1.4
+    ],
+    "unified-voice-197": [
+      "female-unified-11",
+      34.76,
+      1.22
+    ],
+    "unified-voice-198": [
+      "female-unified-11",
+      36.1,
+      1.48
+    ],
+    "unified-voice-199": [
+      "female-unified-12",
+      0,
+      1.64
+    ],
+    "unified-voice-200": [
+      "female-unified-12",
+      1.76,
+      1.48
+    ],
+    "unified-voice-201": [
+      "female-unified-12",
+      3.36,
+      1.62
+    ],
+    "unified-voice-202": [
+      "female-unified-12",
+      5.1,
+      1.62
+    ],
+    "unified-voice-203": [
+      "female-unified-12",
+      6.84,
+      1.48
+    ],
+    "unified-voice-204": [
+      "female-unified-12",
+      8.44,
+      1.54
+    ],
+    "unified-voice-205": [
+      "female-unified-12",
+      10.1,
+      1.68
+    ],
+    "unified-voice-206": [
+      "female-unified-12",
+      11.9,
+      1.28
+    ],
+    "unified-voice-207": [
+      "female-unified-12",
+      13.3,
+      1.5
+    ],
+    "unified-voice-208": [
+      "female-unified-12",
+      14.92,
+      1.5
+    ],
+    "unified-voice-209": [
+      "female-unified-12",
+      16.54,
+      1.62
+    ],
+    "unified-voice-210": [
+      "female-unified-12",
+      18.28,
+      1.54
+    ],
+    "unified-voice-211": [
+      "female-unified-12",
+      19.94,
+      1.68
+    ],
+    "unified-voice-212": [
+      "female-unified-12",
+      21.74,
+      1.48
+    ],
+    "unified-voice-213": [
+      "female-unified-12",
+      23.34,
+      1.42
+    ],
+    "unified-voice-214": [
+      "female-unified-12",
+      24.88,
+      1.4
+    ],
+    "unified-voice-215": [
+      "female-unified-12",
+      26.4,
+      1.64
+    ],
+    "unified-voice-216": [
+      "female-unified-12",
+      28.16,
+      1.62
+    ],
+    "unified-voice-217": [
+      "female-unified-12",
+      29.9,
+      1.38
+    ],
+    "unified-voice-218": [
+      "female-unified-12",
+      31.4,
+      1.64
+    ],
+    "unified-voice-219": [
+      "female-unified-12",
+      33.16,
+      1.5
+    ],
+    "unified-voice-220": [
+      "female-unified-12",
+      34.78,
+      1.5
+    ],
+    "unified-voice-221": [
+      "female-unified-13",
+      0,
+      1.72
+    ],
+    "unified-voice-222": [
+      "female-unified-13",
+      1.84,
+      0.985
+    ],
+    "unified-voice-223": [
+      "female-unified-13",
+      2.945,
+      1.64
+    ],
+    "unified-voice-224": [
+      "female-unified-13",
+      4.705,
+      1.42
+    ],
+    "unified-voice-225": [
+      "female-unified-13",
+      6.245,
+      1.44
+    ],
+    "unified-voice-226": [
+      "female-unified-13",
+      7.805,
+      1.32
+    ],
+    "unified-voice-227": [
+      "female-unified-13",
+      9.245,
+      1.48
+    ],
+    "unified-voice-228": [
+      "female-unified-13",
+      10.845,
+      1.2
+    ],
+    "unified-voice-229": [
+      "female-unified-13",
+      12.165,
+      1.76
+    ],
+    "unified-voice-230": [
+      "female-unified-13",
+      14.045,
+      1.5
+    ],
+    "unified-voice-231": [
+      "female-unified-13",
+      15.665,
+      1.6
+    ],
+    "unified-voice-232": [
+      "female-unified-13",
+      17.385,
+      1.52
+    ],
+    "unified-voice-233": [
+      "female-unified-13",
+      19.025,
+      1.68
+    ],
+    "unified-voice-234": [
+      "female-unified-13",
+      20.825,
+      1.4
+    ],
+    "unified-voice-235": [
+      "female-unified-13",
+      22.345,
+      1.74
+    ],
+    "unified-voice-236": [
+      "female-unified-13",
+      24.205,
+      1.54
+    ],
+    "unified-voice-237": [
+      "female-unified-13",
+      25.865,
+      1.4
+    ],
+    "unified-voice-238": [
+      "female-unified-13",
+      27.385,
+      1.58
+    ],
+    "unified-voice-239": [
+      "female-unified-13",
+      29.085,
+      1.46
+    ],
+    "unified-voice-240": [
+      "female-unified-13",
+      30.665,
+      1.38
+    ],
+    "unified-voice-241": [
+      "female-unified-13",
+      32.165,
+      1.5
+    ],
+    "unified-voice-242": [
+      "female-unified-13",
+      33.785,
+      1.34
+    ],
+    "unified-voice-243": [
+      "female-unified-13",
+      35.245,
+      1.72
+    ],
+    "unified-voice-244": [
+      "female-unified-14",
+      0,
+      1.46
+    ],
+    "unified-voice-245": [
+      "female-unified-14",
+      1.58,
+      1.42
+    ],
+    "unified-voice-246": [
+      "female-unified-14",
+      3.12,
+      1.58
+    ],
+    "unified-voice-247": [
+      "female-unified-14",
+      4.82,
+      1.47
+    ],
+    "unified-voice-248": [
+      "female-unified-14",
+      6.41,
+      1.38
+    ],
+    "unified-voice-249": [
+      "female-unified-14",
+      7.91,
+      1.48
+    ],
+    "unified-voice-250": [
+      "female-unified-14",
+      9.51,
+      1.42
+    ],
+    "unified-voice-251": [
+      "female-unified-14",
+      11.05,
+      1.52
+    ],
+    "unified-voice-252": [
+      "female-unified-14",
+      12.69,
+      1.4
+    ],
+    "unified-voice-253": [
+      "female-unified-14",
+      14.21,
+      1.44
+    ],
+    "unified-voice-254": [
+      "female-unified-14",
+      15.77,
+      1.52
+    ],
+    "unified-voice-255": [
+      "female-unified-14",
+      17.41,
+      1.48
+    ],
+    "unified-voice-256": [
+      "female-unified-14",
+      19.01,
+      1.52
+    ],
+    "unified-voice-257": [
+      "female-unified-14",
+      20.65,
+      1.52
+    ],
+    "unified-voice-258": [
+      "female-unified-14",
+      22.29,
+      1.56
+    ],
+    "unified-voice-259": [
+      "female-unified-14",
+      23.97,
+      1.54
+    ],
+    "unified-voice-260": [
+      "female-unified-14",
+      25.63,
+      1.94
+    ],
+    "unified-voice-261": [
+      "female-unified-14",
+      27.69,
+      2.02
+    ],
+    "unified-voice-262": [
+      "female-unified-14",
+      29.83,
+      1.48
+    ],
+    "unified-voice-263": [
+      "female-unified-14",
+      31.43,
+      1.64
+    ],
+    "unified-voice-264": [
+      "female-unified-14",
+      33.19,
+      1.48
+    ],
+    "unified-voice-265": [
+      "female-unified-14",
+      34.79,
+      1.76
+    ],
+    "unified-voice-266": [
+      "female-unified-15",
+      0,
+      1.42
+    ],
+    "unified-voice-267": [
+      "female-unified-15",
+      1.54,
+      1.88
+    ],
+    "unified-voice-268": [
+      "female-unified-15",
+      3.54,
+      1.34
+    ],
+    "unified-voice-269": [
+      "female-unified-15",
+      5,
+      1.8
+    ],
+    "unified-voice-270": [
+      "female-unified-15",
+      6.92,
+      1.5
+    ],
+    "unified-voice-271": [
+      "female-unified-15",
+      8.54,
+      1.76
+    ],
+    "unified-voice-272": [
+      "female-unified-15",
+      10.42,
+      1.6
+    ],
+    "unified-voice-273": [
+      "female-unified-15",
+      12.14,
+      1.78
+    ],
+    "unified-voice-274": [
+      "female-unified-15",
+      14.04,
+      1.38
+    ],
+    "unified-voice-275": [
+      "female-unified-15",
+      15.54,
+      1.48
+    ],
+    "unified-voice-276": [
+      "female-unified-15",
+      17.14,
+      1.7
+    ],
+    "unified-voice-277": [
+      "female-unified-15",
+      18.96,
+      1.7
+    ],
+    "unified-voice-278": [
+      "female-unified-15",
+      20.78,
+      1.28
+    ],
+    "unified-voice-279": [
+      "female-unified-15",
+      22.18,
+      2.38
+    ],
+    "unified-voice-280": [
+      "female-unified-15",
+      24.68,
+      1.5
+    ],
+    "unified-voice-281": [
+      "female-unified-15",
+      26.3,
+      1.48
+    ],
+    "unified-voice-282": [
+      "female-unified-15",
+      27.9,
+      1.36
+    ],
+    "unified-voice-283": [
+      "female-unified-15",
+      29.38,
+      1.56
+    ],
+    "unified-voice-284": [
+      "female-unified-15",
+      31.06,
+      1.58
+    ],
+    "unified-voice-285": [
+      "female-unified-15",
+      32.76,
+      2.08
+    ],
+    "unified-voice-286": [
+      "female-unified-15",
+      34.96,
+      1.8
+    ],
+    "unified-voice-287": [
+      "female-unified-16",
+      0,
+      1.42
+    ],
+    "unified-voice-288": [
+      "female-unified-16",
+      1.54,
+      1.84
+    ],
+    "unified-voice-289": [
+      "female-unified-16",
+      3.5,
+      1.7
+    ],
+    "unified-voice-290": [
+      "female-unified-16",
+      5.32,
+      1.4
+    ],
+    "unified-voice-291": [
+      "female-unified-16",
+      6.84,
+      1.56
+    ],
+    "unified-voice-292": [
+      "female-unified-16",
+      8.52,
+      1.64
+    ],
+    "unified-voice-293": [
+      "female-unified-16",
+      10.28,
+      1.62
+    ],
+    "unified-voice-294": [
+      "female-unified-16",
+      12.02,
+      1.32
+    ],
+    "unified-voice-295": [
+      "female-unified-16",
+      13.46,
+      1.76
+    ],
+    "unified-voice-296": [
+      "female-unified-16",
+      15.34,
+      2.1
+    ],
+    "unified-voice-297": [
+      "female-unified-16",
+      17.56,
+      1.6
+    ],
+    "unified-voice-298": [
+      "female-unified-16",
+      19.28,
+      1.76
+    ],
+    "unified-voice-299": [
+      "female-unified-16",
+      21.16,
+      1.8
+    ],
+    "unified-voice-300": [
+      "female-unified-16",
+      23.08,
+      2.26
+    ],
+    "unified-voice-301": [
+      "female-unified-16",
+      25.46,
+      1.52
+    ],
+    "unified-voice-302": [
+      "female-unified-16",
+      27.1,
+      1.96
+    ],
+    "unified-voice-303": [
+      "female-unified-16",
+      29.18,
+      2.1
+    ],
+    "unified-voice-304": [
+      "female-unified-16",
+      31.4,
+      1.76
+    ],
+    "unified-voice-305": [
+      "female-unified-16",
+      33.28,
+      2.04
+    ],
+    "unified-voice-306": [
+      "female-unified-16",
+      35.44,
+      1.5
+    ],
+    "unified-voice-307": [
+      "female-unified-17",
+      0,
+      1.62
+    ],
+    "unified-voice-308": [
+      "female-unified-17",
+      1.74,
+      1.48
+    ],
+    "unified-voice-309": [
+      "female-unified-17",
+      3.34,
+      1.64
+    ],
+    "unified-voice-310": [
+      "female-unified-17",
+      5.1,
+      1.7
+    ],
+    "unified-voice-311": [
+      "female-unified-17",
+      6.92,
+      1.64
+    ],
+    "unified-voice-312": [
+      "female-unified-17",
+      8.68,
+      1.84
+    ],
+    "unified-voice-313": [
+      "female-unified-17",
+      10.64,
+      1.54
+    ],
+    "unified-voice-314": [
+      "female-unified-17",
+      12.3,
+      1.45
+    ],
+    "unified-voice-315": [
+      "female-unified-17",
+      13.87,
+      1.64
+    ],
+    "unified-voice-316": [
+      "female-unified-17",
+      15.63,
+      1.58
+    ],
+    "unified-voice-317": [
+      "female-unified-17",
+      17.33,
+      1.58
+    ],
+    "unified-voice-318": [
+      "female-unified-17",
+      19.03,
+      1.82
+    ],
+    "unified-voice-319": [
+      "female-unified-17",
+      20.97,
+      1.6
+    ],
+    "unified-voice-320": [
+      "female-unified-17",
+      22.69,
+      1.8
+    ],
+    "unified-voice-321": [
+      "female-unified-17",
+      24.61,
+      1.62
+    ],
+    "unified-voice-322": [
+      "female-unified-17",
+      26.35,
+      1.96
+    ],
+    "unified-voice-323": [
+      "female-unified-17",
+      28.43,
+      1.32
+    ],
+    "unified-voice-324": [
+      "female-unified-17",
+      29.87,
+      1.6
+    ],
+    "unified-voice-325": [
+      "female-unified-17",
+      31.59,
+      1.68
+    ],
+    "unified-voice-326": [
+      "female-unified-17",
+      33.39,
+      1.94
+    ],
+    "unified-voice-327": [
+      "female-unified-17",
+      35.45,
+      1.6
+    ],
+    "unified-voice-328": [
+      "female-unified-18",
+      0,
+      1.64
+    ],
+    "unified-voice-329": [
+      "female-unified-18",
+      1.76,
+      1.54
+    ],
+    "unified-voice-330": [
+      "female-unified-18",
+      3.42,
+      1.4
+    ],
+    "unified-voice-331": [
+      "female-unified-18",
+      4.94,
+      1.82
+    ],
+    "unified-voice-332": [
+      "female-unified-18",
+      6.88,
+      1.84
     ]
   },
   "groups": {
@@ -5093,6 +6758,168 @@
       "model": "Kokoro-82M v1.0",
       "license": "Apache-2.0",
       "note": "Explicit /ɪt ɪz/ phonemes, .85x generation speed, untrimmed ending with silence."
+    },
+    "female-unified-01": {
+      "duration": 36.8,
+      "bytes": 295148,
+      "sha256": "4e7adbce96b5e22f4f2d953962e1159355dbc6bf80e7841546d5bbe7c988906f",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-02": {
+      "duration": 36.44,
+      "bytes": 292268,
+      "sha256": "580bbab5efc53f45fed941adcc836d07cc2a10697ce8b98326c50ae787840c8e",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-03": {
+      "duration": 37.08,
+      "bytes": 297260,
+      "sha256": "c74e0399d5cbeeeb873c03138efde11ce1eb4016d861b25e8a6c02dab4265396",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-04": {
+      "duration": 35.86,
+      "bytes": 287660,
+      "sha256": "9238da1aa970f2e5eff448a0e5b3ebf4caff24df2514cd283345a42d82aaca53",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-05": {
+      "duration": 37.96,
+      "bytes": 304364,
+      "sha256": "e60aefc34e46c8cd0ffd64db3c7a389f4748282f17dacef5d271e6371de39a89",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-06": {
+      "duration": 36.86,
+      "bytes": 295532,
+      "sha256": "bde5c956847a1ec29018db744fd06715adcac596d74dc8d5765a5c804b36a2e9",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-07": {
+      "duration": 36.32,
+      "bytes": 291308,
+      "sha256": "4dcb328f8361afb01dbf407253c5e2f6746ea2ae9feff918369a8e36a0ef887f",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-08": {
+      "duration": 37.28,
+      "bytes": 298988,
+      "sha256": "eb0fb6e33df312ed3536b6382150c48f2cc0b1a33574ecf8e8690019cb545ac0",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-09": {
+      "duration": 37.085,
+      "bytes": 297452,
+      "sha256": "00e7f83acb0f288e57db1c8f97f1d3239d2270ceb81fd993d54045aa1c651b07",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-10": {
+      "duration": 37.38,
+      "bytes": 299756,
+      "sha256": "792e1e31a479d80bd8972c0d16cd05c6ea210142ccc35a2aba7f3f24664928c8",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-11": {
+      "duration": 37.7,
+      "bytes": 302252,
+      "sha256": "b0e80a25f2cdb7843a38aecdd15a31485c46bae523baa392c89520e7b271baa3",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-12": {
+      "duration": 36.4,
+      "bytes": 291884,
+      "sha256": "d145d7be701deb3502dd452471ccd3a44b47bf4628fb470565cdea0e3617f666",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-13": {
+      "duration": 37.085,
+      "bytes": 297452,
+      "sha256": "561adb12c2d0558a848ca7c8f89f5f778a554c0f7d68d8710515969a713eed33",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-14": {
+      "duration": 36.67,
+      "bytes": 293996,
+      "sha256": "a97abd8789d3d6f0ca7bd58ca0d3ec9914bab8d3cca2045471666342905d26cb",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-15": {
+      "duration": 36.88,
+      "bytes": 295724,
+      "sha256": "dcfbbc6d7e575c7824e10c3acd457fd90dbb83a9693d9e2a95e7d7c3d67df4d5",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-16": {
+      "duration": 37.06,
+      "bytes": 297260,
+      "sha256": "370da7ae66dacf348b0b7741cd61f2de581006c4def0b4ff7c7a939f8d577824",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-17": {
+      "duration": 37.17,
+      "bytes": 298028,
+      "sha256": "5d1e001c2c4667f4ff0b69f3de79560e397c49885479c2f3c5db60a0b640cff0",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
+    },
+    "female-unified-18": {
+      "duration": 8.84,
+      "bytes": 71468,
+      "sha256": "fda0efe2b3e0b55e7cfc4ca1bd166c7b8265bb72c111571cc8797c84d5482ade",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full preserved speech boundaries, locally rendered, same approved American female voice"
     }
   },
   "lookup": {
@@ -5633,37 +7460,10 @@
   "model": "Kokoro-82M v1.0",
   "voice": "af_heart",
   "model_license": "Apache-2.0",
-  "notes": "Approved human names A–Zed, screened and processed; R uses Wodencafe's rhotic are. All 26 alphabet word examples Wodencafe, including Zoos. Existing other study recordings preserved.",
+  "notes": "All fixed curriculum words and phrases outside the A–Z letter names and their 26 example words use Kokoro-82M v1.0 American female af_heart. The approved alphabet names and Wodencafe examples remain unchanged. Arbitrary user-generated texts can still use dynamic speech.",
   "human_sources": "audio-credits.html",
-  "human_count": 50,
+  "human_count": 52,
   "external_recordings": {
-    "word-2": "https://upload.wikimedia.org/wikipedia/commons/a/ac/LL-Q1860_%28eng%29-Wodencafe-please.wav",
-    "word-8": "https://upload.wikimedia.org/wikipedia/commons/a/a1/LL-Q1860_%28eng%29-Wodencafe-room.wav",
-    "word-9": "https://upload.wikimedia.org/wikipedia/commons/3/35/LL-Q1860_%28eng%29-Wodencafe-water.wav",
-    "word-11": "https://upload.wikimedia.org/wikipedia/commons/1/1c/LL-Q1860_%28eng%29-Wodencafe-work.wav",
-    "word-12": "https://upload.wikimedia.org/wikipedia/commons/2/2e/LL-Q1860_%28eng%29-Wodencafe-school.wav",
-    "word-13": "https://upload.wikimedia.org/wikipedia/commons/9/90/LL-Q1860_%28eng%29-Wodencafe-today.wav",
-    "word-14": "https://upload.wikimedia.org/wikipedia/commons/a/aa/LL-Q1860_%28eng%29-Wodencafe-tomorrow.wav",
-    "word-19": "https://upload.wikimedia.org/wikipedia/commons/d/d2/LL-Q1860_%28eng%29-Wodencafe-understand.wav",
-    "word-34": "https://upload.wikimedia.org/wikipedia/commons/f/f7/LL-Q1860_%28eng%29-Wodencafe-invite.wav",
-    "word-35": "https://upload.wikimedia.org/wikipedia/commons/c/c1/LL-Q1860_%28eng%29-Wodencafe-prefer.wav",
-    "word-38": "https://upload.wikimedia.org/wikipedia/commons/5/57/LL-Q1860_%28eng%29-Wodencafe-return.wav",
-    "word-39": "https://upload.wikimedia.org/wikipedia/commons/c/c4/LL-Q1860_%28eng%29-Wodencafe-weather.wav",
-    "word-41": "https://upload.wikimedia.org/wikipedia/commons/3/39/LL-Q1860_%28eng%29-Wodencafe-although.wav",
-    "word-42": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q1860_%28eng%29-Wodencafe-avoid.wav",
-    "word-48": "https://upload.wikimedia.org/wikipedia/commons/6/6e/LL-Q1860_%28eng%29-Wodencafe-experience.wav",
-    "word-51": "https://upload.wikimedia.org/wikipedia/commons/6/66/LL-Q1860_%28eng%29-Wodencafe-manage.wav",
-    "word-52": "https://upload.wikimedia.org/wikipedia/commons/e/ea/LL-Q1860_%28eng%29-Wodencafe-opportunity.wav",
-    "word-55": "https://upload.wikimedia.org/wikipedia/commons/3/36/LL-Q1860_%28eng%29-Wodencafe-prepare.wav",
-    "word-62": "https://upload.wikimedia.org/wikipedia/commons/8/8a/LL-Q1860_%28eng%29-Wodencafe-challenge.wav",
-    "word-68": "https://upload.wikimedia.org/wikipedia/commons/8/8d/LL-Q1860_%28eng%29-Wodencafe-estimate.wav",
-    "word-70": "https://upload.wikimedia.org/wikipedia/commons/e/e4/LL-Q1860_%28eng%29-Wodencafe-evidence.wav",
-    "word-71": "https://upload.wikimedia.org/wikipedia/commons/3/37/LL-Q1860_%28eng%29-Wodencafe-flexible.wav",
-    "word-77": "https://upload.wikimedia.org/wikipedia/commons/d/d8/LL-Q1860_%28eng%29-Wodencafe-relevant.wav",
-    "word-84": "https://upload.wikimedia.org/wikipedia/commons/a/ae/LL-Q1860_%28eng%29-Wodencafe-constraint.wav",
-    "word-89": "https://upload.wikimedia.org/wikipedia/commons/3/38/LL-Q1860_%28eng%29-Wodencafe-discrepancy.wav",
-    "word-94": "https://upload.wikimedia.org/wikipedia/commons/9/91/LL-Q1860_%28eng%29-Wodencafe-inevitable.wav",
-    "word-104": "https://upload.wikimedia.org/wikipedia/commons/a/a2/LL-Q1860_%28eng%29-Wodencafe-contradictory.wav",
     "letter-example-1": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q1860_%28eng%29-Wodencafe-book.wav",
     "letter-example-3": "https://upload.wikimedia.org/wikipedia/commons/2/28/LL-Q1860_%28eng%29-Wodencafe-dog.wav",
     "letter-example-4": "https://upload.wikimedia.org/wikipedia/commons/4/45/LL-Q1860_%28eng%29-Wodencafe-egg.wav",
@@ -5680,106 +7480,6 @@
     "letter-example-22": "https://upload.wikimedia.org/wikipedia/commons/3/35/LL-Q1860_%28eng%29-Wodencafe-water.wav",
     "letter-example-23": "https://upload.wikimedia.org/wikipedia/commons/1/10/LL-Q1860_%28eng%29-Wodencafe-box.wav",
     "letter-example-24": "https://upload.wikimedia.org/wikipedia/commons/5/58/LL-Q1860_%28eng%29-Wodencafe-yellow.wav",
-    "phonics-1": "https://upload.wikimedia.org/wikipedia/commons/a/a6/LL-Q1860_%28eng%29-Wodencafe-bed.wav",
-    "phonics-3": "https://upload.wikimedia.org/wikipedia/commons/c/c8/LL-Q1860_%28eng%29-Wodencafe-hot.wav",
-    "phonics-4": "https://upload.wikimedia.org/wikipedia/commons/5/5a/LL-Q1860_%28eng%29-Wodencafe-cup.wav",
-    "phonics-5": "https://upload.wikimedia.org/wikipedia/commons/d/d2/LL-Q1860_%28eng%29-Wodencafe-cake.wav",
-    "phonics-6": "https://upload.wikimedia.org/wikipedia/commons/0/01/LL-Q1860_%28eng%29-Wodencafe-bike.wav",
-    "phonics-7": "https://upload.wikimedia.org/wikipedia/commons/3/3a/LL-Q1860_%28eng%29-Wodencafe-see.wav",
-    "phonics-8": "https://upload.wikimedia.org/wikipedia/commons/1/1d/LL-Q1860_%28eng%29-Wodencafe-moon.wav",
-    "phonics-9": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q1860_%28eng%29-Wodencafe-book.wav",
-    "phonics-10": "https://upload.wikimedia.org/wikipedia/commons/7/7c/LL-Q1860_%28eng%29-Wodencafe-ship.wav",
-    "phonics-11": "https://upload.wikimedia.org/wikipedia/commons/4/42/LL-Q1860_%28eng%29-Wodencafe-chair.wav",
-    "phonics-12": "https://upload.wikimedia.org/wikipedia/commons/d/dd/LL-Q1860_%28eng%29-Wodencafe-think.wav",
-    "phonics-13": "https://upload.wikimedia.org/wikipedia/commons/5/50/LL-Q1860_%28eng%29-Wodencafe-this.wav",
-    "phonics-14": "https://upload.wikimedia.org/wikipedia/commons/4/42/LL-Q1860_%28eng%29-Wodencafe-sing.wav",
-    "phonics-15": "https://upload.wikimedia.org/wikipedia/commons/b/b2/LL-Q1860_%28eng%29-Wodencafe-phone.wav",
-    "phonics-16": "https://upload.wikimedia.org/wikipedia/commons/2/23/LL-Q1860_%28eng%29-Wodencafe-what.wav",
-    "phonics-17": "https://upload.wikimedia.org/wikipedia/commons/8/86/LL-Q1860_%28eng%29-Wodencafe-red.wav",
-    "phonics-19": "https://upload.wikimedia.org/wikipedia/commons/9/92/LL-Q1860_%28eng%29-Wodencafe-van.wav",
-    "contrast-hat": "https://upload.wikimedia.org/wikipedia/commons/9/9e/LL-Q1860_%28eng%29-Wodencafe-hat.wav",
-    "contrast-bet": "https://upload.wikimedia.org/wikipedia/commons/a/af/LL-Q1860_%28eng%29-Wodencafe-bet.wav",
-    "contrast-ship": "https://upload.wikimedia.org/wikipedia/commons/7/7c/LL-Q1860_%28eng%29-Wodencafe-ship.wav",
-    "contrast-full": "https://upload.wikimedia.org/wikipedia/commons/b/bf/LL-Q1860_%28eng%29-Wodencafe-full.wav",
-    "contrast-fool": "https://upload.wikimedia.org/wikipedia/commons/2/20/LL-Q1860_%28eng%29-Wodencafe-fool.wav",
-    "extra-1": "https://upload.wikimedia.org/wikipedia/commons/a/ad/LL-Q1860_%28eng%29-Wodencafe-am.wav",
-    "extra-2": "https://upload.wikimedia.org/wikipedia/commons/d/d2/LL-Q1860_%28eng%29-Wodencafe-is.wav",
-    "extra-3": "https://upload.wikimedia.org/wikipedia/commons/f/f4/LL-Q1860_%28eng%29-Wodencafe-are.wav",
-    "extra-6": "https://upload.wikimedia.org/wikipedia/commons/1/1d/LL-Q1860_%28eng%29-Wodencafe-an.wav",
-    "extra-8": "https://upload.wikimedia.org/wikipedia/commons/4/4c/LL-Q1860_%28eng%29-Wodencafe-any.wav",
-    "extra-10": "https://upload.wikimedia.org/wikipedia/commons/2/29/LL-Q1860_%28eng%29-Wodencafe-some.wav",
-    "extra-16": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q1860_%28eng%29-Wodencafe-leave.wav",
-    "extra-17": "https://upload.wikimedia.org/wikipedia/commons/6/6b/LL-Q1860_%28eng%29-Wodencafe-leaves.wav",
-    "extra-18": "https://upload.wikimedia.org/wikipedia/commons/c/c8/LL-Q1860_%28eng%29-Wodencafe-left.wav",
-    "extra-22": "https://upload.wikimedia.org/wikipedia/commons/a/a1/LL-Q1860_%28eng%29-Wodencafe-helping.wav",
-    "extra-24": "https://upload.wikimedia.org/wikipedia/commons/b/bd/LL-Q1860_%28eng%29-Wodencafe-tickets.wav",
-    "extra-25": "https://upload.wikimedia.org/wikipedia/commons/3/36/LL-Q1860_%28eng%29-Wodencafe-ticket.wav",
-    "extra-32": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LL-Q1860_%28eng%29-Wodencafe-take.wav",
-    "extra-33": "https://upload.wikimedia.org/wikipedia/commons/4/4a/LL-Q1860_%28eng%29-Wodencafe-takes.wav",
-    "extra-36": "https://upload.wikimedia.org/wikipedia/commons/4/4f/LL-Q1860_%28eng%29-Wodencafe-lose.wav",
-    "extra-37": "https://upload.wikimedia.org/wikipedia/commons/b/b5/LL-Q1860_%28eng%29-Wodencafe-lost.wav",
-    "extra-40": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q1860_%28eng%29-Wodencafe-do.wav",
-    "extra-43": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q1860_%28eng%29-Wodencafe-book.wav",
-    "extra-46": "https://upload.wikimedia.org/wikipedia/commons/3/39/LL-Q1860_%28eng%29-Wodencafe-been.wav",
-    "extra-47": "https://upload.wikimedia.org/wikipedia/commons/e/e9/LL-Q1860_%28eng%29-Wodencafe-be.wav",
-    "extra-48": "https://upload.wikimedia.org/wikipedia/commons/a/a2/LL-Q1860_%28eng%29-Wodencafe-was.wav",
-    "extra-50": "https://upload.wikimedia.org/wikipedia/commons/2/2d/LL-Q1860_%28eng%29-Wodencafe-like.wav",
-    "extra-52": "https://upload.wikimedia.org/wikipedia/commons/7/7e/LL-Q1860_%28eng%29-Wodencafe-liked.wav",
-    "extra-54": "https://upload.wikimedia.org/wikipedia/commons/5/5d/LL-Q1860_%28eng%29-Wodencafe-visit.wav",
-    "extra-58": "https://upload.wikimedia.org/wikipedia/commons/1/16/LL-Q1860_%28eng%29-Wodencafe-were.wav",
-    "extra-59": "https://upload.wikimedia.org/wikipedia/commons/a/ae/LL-Q1860_%28eng%29-Wodencafe-did.wav",
-    "extra-61": "https://upload.wikimedia.org/wikipedia/commons/a/ad/LL-Q1860_%28eng%29-Wodencafe-reach.wav",
-    "extra-65": "https://upload.wikimedia.org/wikipedia/commons/9/96/LL-Q1860_%28eng%29-Wodencafe-being.wav",
-    "extra-67": "https://upload.wikimedia.org/wikipedia/commons/7/7a/LL-Q1860_%28eng%29-Wodencafe-making.wav",
-    "extra-69": "https://upload.wikimedia.org/wikipedia/commons/6/66/LL-Q1860_%28eng%29-Wodencafe-make.wav",
-    "extra-72": "https://upload.wikimedia.org/wikipedia/commons/4/43/LL-Q1860_%28eng%29-Wodencafe-leaving.wav",
-    "extra-74": "https://upload.wikimedia.org/wikipedia/commons/5/5d/LL-Q1860_%28eng%29-Wodencafe-called.wav",
-    "extra-75": "https://upload.wikimedia.org/wikipedia/commons/4/44/LL-Q1860_%28eng%29-Wodencafe-call.wav",
-    "extra-76": "https://upload.wikimedia.org/wikipedia/commons/7/72/LL-Q1860_%28eng%29-Wodencafe-calling.wav",
-    "extra-78": "https://upload.wikimedia.org/wikipedia/commons/f/ff/LL-Q1860_%28eng%29-Wodencafe-would.wav",
-    "extra-82": "https://upload.wikimedia.org/wikipedia/commons/3/39/LL-Q1860_%28eng%29-Wodencafe-although.wav",
-    "extra-93": "https://upload.wikimedia.org/wikipedia/commons/9/99/LL-Q1860_%28eng%29-Wodencafe-had.wav",
-    "extra-95": "https://upload.wikimedia.org/wikipedia/commons/b/b3/LL-Q1860_%28eng%29-Wodencafe-does.wav",
-    "extra-97": "https://upload.wikimedia.org/wikipedia/commons/c/c7/LL-Q1860_%28eng%29-Wodencafe-changed.wav",
-    "extra-98": "https://upload.wikimedia.org/wikipedia/commons/0/0c/LL-Q1860_%28eng%29-Wodencafe-change.wav",
-    "extra-103": "https://upload.wikimedia.org/wikipedia/commons/9/9d/LL-Q1860_%28eng%29-Wodencafe-than.wav",
-    "extra-104": "https://upload.wikimedia.org/wikipedia/commons/8/8a/LL-Q1860_%28eng%29-Wodencafe-then.wav",
-    "extra-105": "https://upload.wikimedia.org/wikipedia/commons/a/a7/LL-Q1860_%28eng%29-Wodencafe-that.wav",
-    "extra-108": "https://upload.wikimedia.org/wikipedia/commons/2/23/LL-Q1860_%28eng%29-Wodencafe-what.wav",
-    "extra-109": "https://upload.wikimedia.org/wikipedia/commons/3/34/LL-Q1860_%28eng%29-Wodencafe-whose.wav",
-    "extra-111": "https://upload.wikimedia.org/wikipedia/commons/b/bf/LL-Q1860_%28eng%29-Wodencafe-saying.wav",
-    "extra-112": "https://upload.wikimedia.org/wikipedia/commons/6/69/LL-Q1860_%28eng%29-Wodencafe-say.wav",
-    "extra-115": "https://upload.wikimedia.org/wikipedia/commons/f/f2/LL-Q1860_%28eng%29-Wodencafe-more.wav",
-    "extra-116": "https://upload.wikimedia.org/wikipedia/commons/0/00/LL-Q1860_%28eng%29-Wodencafe-most.wav",
-    "extra-117": "https://upload.wikimedia.org/wikipedia/commons/e/e9/LL-Q1860_%28eng%29-Wodencafe-much.wav",
-    "extra-119": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q1860_%28eng%29-Wodencafe-has.wav",
-    "extra-123": "https://upload.wikimedia.org/wikipedia/commons/4/4f/LL-Q1860_%28eng%29-Wodencafe-living.wav",
-    "extra-125": "https://upload.wikimedia.org/wikipedia/commons/e/e4/LL-Q1860_%28eng%29-Wodencafe-playing.wav",
-    "extra-127": "https://upload.wikimedia.org/wikipedia/commons/0/0b/LL-Q1860_%28eng%29-Wodencafe-play.wav",
-    "extra-130": "https://upload.wikimedia.org/wikipedia/commons/1/10/LL-Q1860_%28eng%29-Wodencafe-me.wav",
-    "extra-131": "https://upload.wikimedia.org/wikipedia/commons/1/14/LL-Q1860_%28eng%29-Wodencafe-i.wav",
-    "extra-132": "https://upload.wikimedia.org/wikipedia/commons/e/ee/LL-Q1860_%28eng%29-Wodencafe-my.wav",
-    "extra-134": "https://upload.wikimedia.org/wikipedia/commons/3/37/LL-Q1860_%28eng%29-Wodencafe-many.wav",
-    "extra-135": "https://upload.wikimedia.org/wikipedia/commons/6/6b/LL-Q1860_%28eng%29-Wodencafe-little.wav",
-    "extra-142": "https://upload.wikimedia.org/wikipedia/commons/7/7d/LL-Q1860_%28eng%29-Wodencafe-for.wav",
-    "extra-143": "https://upload.wikimedia.org/wikipedia/commons/1/14/LL-Q1860_%28eng%29-Wodencafe-since.wav",
-    "extra-144": "https://upload.wikimedia.org/wikipedia/commons/8/8a/LL-Q1860_%28eng%29-Wodencafe-at.wav",
-    "extra-146": "https://upload.wikimedia.org/wikipedia/commons/1/1f/LL-Q1860_%28eng%29-Wodencafe-finished.wav",
-    "extra-147": "https://upload.wikimedia.org/wikipedia/commons/6/67/LL-Q1860_%28eng%29-Wodencafe-finish.wav",
-    "extra-152": "https://upload.wikimedia.org/wikipedia/commons/b/b9/LL-Q1860_%28eng%29-Wodencafe-clean.wav",
-    "extra-155": "https://upload.wikimedia.org/wikipedia/commons/b/b0/LL-Q1860_%28eng%29-Wodencafe-who.wav",
-    "extra-156": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q1860_%28eng%29-Wodencafe-where.wav",
-    "extra-159": "https://upload.wikimedia.org/wikipedia/commons/a/af/LL-Q1860_%28eng%29-Wodencafe-missed.wav",
-    "extra-160": "https://upload.wikimedia.org/wikipedia/commons/5/54/LL-Q1860_%28eng%29-Wodencafe-miss.wav",
-    "extra-161": "https://upload.wikimedia.org/wikipedia/commons/d/d6/LL-Q1860_%28eng%29-Wodencafe-missing.wav",
-    "extra-166": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q1860_%28eng%29-Wodencafe-standing.wav",
-    "extra-167": "https://upload.wikimedia.org/wikipedia/commons/6/69/LL-Q1860_%28eng%29-Wodencafe-stand.wav",
-    "extra-204": "https://upload.wikimedia.org/wikipedia/commons/a/aa/LL-Q1860_%28eng%29-Wodencafe-tomorrow.wav",
-    "extra-205": "https://upload.wikimedia.org/wikipedia/commons/9/90/LL-Q1860_%28eng%29-Wodencafe-today.wav",
-    "extra-206": "https://upload.wikimedia.org/wikipedia/commons/f/f8/LL-Q1860_%28eng%29-Wodencafe-tonight.wav",
-    "extra-220": "https://upload.wikimedia.org/wikipedia/commons/1/15/LL-Q1860_%28eng%29-Wodencafe-yesterday.wav",
-    "extra-228": "https://upload.wikimedia.org/wikipedia/commons/e/ef/LL-Q1860_%28eng%29-Wodencafe-friday.wav",
-    "extra-230": "https://upload.wikimedia.org/wikipedia/commons/a/ad/LL-Q1860_%28eng%29-Wodencafe-saturday.wav",
     "letter-example-0": "https://upload.wikimedia.org/wikipedia/commons/b/bb/LL-Q1860_%28eng%29-Wodencafe-apples.wav",
     "letter-example-6": "https://upload.wikimedia.org/wikipedia/commons/b/b7/LL-Q1860_%28eng%29-Wodencafe-game.wav",
     "letter-example-9": "https://upload.wikimedia.org/wikipedia/commons/0/0d/LL-Q1860_%28eng%29-Wodencafe-job.wav",
