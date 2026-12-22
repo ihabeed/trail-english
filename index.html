@@ -1800,6 +1800,20 @@ const studyExtraLookup={"I ___ Ahmed.":"extra-0","am":"extra-1","is":"extra-2","
 let sentencePlayer=null,sentenceTimer=null,sentenceUrl=null,sentenceRequest=null,sentenceSequence=0
 function stopSentenceAudio(){sentenceSequence++;if(sentenceTimer){clearInterval(sentenceTimer);sentenceTimer=null}sentenceRequest?.abort();sentenceRequest=null;try{sentencePlayer?.pause()}catch{}sentencePlayer=null;if(sentenceUrl){URL.revokeObjectURL(sentenceUrl);sentenceUrl=null}}
 const sentenceNorm=t=>String(t??'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim()
+
+// Remove visible teaching notation before any recording lookup, cloud TTS, or device speech.
+// Keep normal English punctuation, word-internal apostrophes and hyphens.
+function lessonSpeechText(input){
+ return sentenceNorm(input)
+   .replace(/\s*(?:[=＝≠≈→⇒↔⇔]|[+＋]|\/|\\|\|)\s*/g, ', ')
+   .replace(/_{1,}/g, ', ')
+   .replace(/[\u2022\u25AA\u25CF\u2713\u2717\[\]{}<>*]/g, ' ')
+   .replace(/\s+([,.?!;:])/g,'$1')
+   .replace(/(?:,\s*){2,}/g,', ')
+   .replace(/,\s*([.!?;:])/g,'$1')
+   .replace(/^[\s,;:]+|[\s,;:]+$/g,'')
+   .replace(/\s+/g,' ').trim()
+}
 function staticSentence(text){const q=sentenceNorm(text);if(q===sentenceNorm('My name is Sara.'))return {path:'audio/grace-my-name-is-sara.mp3'};for(let i=0;i<data.length;i++){if(!data[i]||sentenceNorm(data[i][1])!==q)continue;const path=fileFor(i,1);if(path&&!path.endsWith('name-.mp3')&&!path.endsWith('p-from.mp3')&&!path.endsWith('-a.mp3'))return {path}}const fromExtra=studyExtraLookup[q]||studyExtraLookup[text];if(fromExtra)return {key:fromExtra};for(let i=0;i<grammarUnits.length;i++){const a=grammarUnits[i].examples.split(' / ');for(let j=0;j<a.length;j++)if(sentenceNorm(a[j].split(' = ')[0])===q)return {key:'grammar-'+i+'-'+j}}
  for(let j=0;j<TrailVocab.words.length;j++){const w=TrailVocab.words[j];if(sentenceNorm(w.en)===q)return {key:'word-'+j};if(sentenceNorm(w.ex)===q)return {key:'example-'+j}}
  for(let i=0;i<trailSkillPacks.length;i++)if(sentenceNorm(trailSkillPacks[i].audio)===q)return {key:'listening-'+i,slow:'listening-slow-'+i}
@@ -1814,7 +1828,7 @@ function playDeviceQuotaVoice(text,rate,show,seq){if(seq!==sentenceSequence)retu
  const voices=window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)),voice=voices.find(v=>/^en-US$/i.test(v.lang))||voices[0];if(!voice)throw Error('no local English voice');const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=rate;u.onstart=()=>{if(seq===sentenceSequence)show('صوت الجهاز (الحد السحابي انتهى)؛ قد تختلف اللهجة.')};u.onend=()=>{if(seq===sentenceSequence)show('انتهى صوت الجهاز البديل.')};u.onerror=()=>{if(seq===sentenceSequence)show('ما قدر الجهاز يشغّل الصوت. جرّب مرة ثانية.')};
  show('نستخدم صوت الجهاز مؤقتًا؛ قد تختلف اللهجة.');window.speechSynthesis.speak(u)
  }catch{if(seq===sentenceSequence)show('الحد السحابي انتهى ولا يوجد صوت جهاز مدعوم. التسجيلات الثابتة ما زالت متاحة.')}}
-async function listenSentence(text,rate,show){stopAudio();cancelSpeech();const seq=sentenceSequence;show('جارٍ تجهيز الصوت…');const fixed=staticSentence(text);
+async function listenSentence(text,rate,show){stopAudio();cancelSpeech();text=lessonSpeechText(text);if(!/[A-Za-z]/.test(text)){show('لا توجد كلمات إنجليزية للاستماع.');return}const seq=sentenceSequence;show('جارٍ تجهيز الصوت…');const fixed=staticSentence(text);
  if(fixed?.path){return playSentenceMedia(fixed.path,rate,show)}
  if(fixed?.key&&(rate===1||humanWordRemote[fixed.key])){return playRecorded([fixed.key],rate,{onStart:()=>show(rate<.95?'استمع ببطء…':'استمع للتسجيل.'),onFallback:()=>show('التسجيل البشري غير متاح؛ استمع للمقطع البديل.'),onEnd:()=>show('انتهى المقطع.'),onError:()=>show('تعذر تشغيل التسجيل.')})}
  try{if(fixed?.key){const [group,start,duration]=studyAudioManifest[rate<1&&fixed.slow?fixed.slow:fixed.key];const effectiveRate=rate<1&&fixed.slow ? .78 : rate;const r=await fetch('audio/study-'+group+'.b64',{cache:'force-cache'});if(!r.ok)throw Error('missing');const t=atob((await r.text()).trim()),b=Uint8Array.from(t,x=>x.charCodeAt(0));if(seq!==sentenceSequence)return;sentenceUrl=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));return playSentenceMedia(sentenceUrl,effectiveRate,show,{start,duration})}
