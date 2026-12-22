@@ -112,7 +112,8 @@ export async function onRequest({env,request:r,waitUntil}){
  if(!result.meta.changes)return respond({},409)
  u={display:user,rev:0,salt,hash}
  }else if(!u||!crypto.subtle.timingSafeEqual(encode(hash),encode(u.hash)))return respond({},401)
- if(await q('SELECT 1 AS yes FROM trail_account_status WHERE name=? AND blocked=1',name).first())return respond({},403)
+ const accountBan=await q('SELECT br.reason FROM trail_account_status s LEFT JOIN trail_account_ban_reasons br ON br.name=s.name WHERE s.name=? AND s.blocked=1',name).first()
+ if(accountBan)return respond({reason:'account_banned',banReason:accountBan.reason||'مخالفة سياسة استخدام الموقع.',revokedSession:false},403)
  if(action==='delete'){
  if(await ownerEntry(name))return respond({},403)
  const cur=await session(tok)

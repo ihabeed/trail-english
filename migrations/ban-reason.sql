@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS trail_account_ban_reasons(name TEXT PRIMARY KEY REFERENCES users(name) ON DELETE CASCADE,reason TEXT NOT NULL CHECK(length(reason) BETWEEN 1 AND 240),updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS trail_banned_sessions(token TEXT PRIMARY KEY,name TEXT NOT NULL REFERENCES users(name) ON DELETE CASCADE,expires INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS trail_banned_sessions_account ON trail_banned_sessions(name,expires);

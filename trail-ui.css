@@ -180,3 +180,16 @@ html[data-trail-theme=sketch] main:has(#auth) section article{max-width:100%!imp
 
 /* Bring the approved watch mark closer to the bilingual wordmark. */
 html[data-trail-theme] header strong{gap:4px}html[data-trail-theme] .brand-mark{transform:translateX(3px)}@media(max-width:730px){html[data-trail-theme] header strong{gap:3px}html[data-trail-theme] .brand-mark{transform:translateX(2px)}}
+
+/* Keep listen help distinct from the selectable meaning answers. */
+html[data-trail-theme] .panel .vocab-game-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;margin:14px 0 7px;text-align:left;direction:ltr;min-height:80px;overflow:visible}
+html[data-trail-theme] .vocab-game-word{flex:1 1 auto;min-width:0;font-size:clamp(22px,4vw,30px);font-weight:700;font-family:Arial,sans-serif;overflow-wrap:anywhere}
+html[data-trail-theme] .panel .vocab-game-card .vocab-game-listen{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-width:0;max-width:48%;padding:8px 12px;margin:0;border-radius:15px;font-family:var(--trail-ui-font);font-size:14px;line-height:1.45;direction:rtl;min-height:42px}
+html[data-trail-theme] .vocab-game-choices{display:grid;gap:10px;margin-top:14px}
+html[data-trail-theme] .vocab-game-choices[hidden],html[data-trail-theme] .vocab-game-hint[hidden]{display:none!important}
+html[data-trail-theme] .panel .vocab-game-choices button{margin:0;width:100%;min-height:52px;text-align:center}
+html[data-trail-theme] :is(.vocab-game-hint,.vocab-game-choices>p){margin-block:5px}
+html[data-trail-theme=modern] .vocab-game-card .vocab-game-listen{border-color:#a7ed4866;color:#a7ed48;background:#282828}
+html[data-trail-theme=sketch] .vocab-game-card .vocab-game-listen{border-color:#9c9589;color:#e4dfd4}
+html[data-trail-theme=camp] .vocab-game-card .vocab-game-listen{border-color:#ad7954;color:#f6c28d}
+@media(max-width:480px){html[data-trail-theme] .panel .vocab-game-card{gap:8px;padding:11px;min-height:66px}html[data-trail-theme] .panel .vocab-game-card .vocab-game-listen{font-size:12px;padding:7px 9px;max-width:48%;min-height:39px}html[data-trail-theme] .vocab-game-word{font-size:clamp(20px,5vw,25px)}}
