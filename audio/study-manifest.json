@@ -4531,9 +4531,9 @@
       2.435
     ],
     "letter-example-25": [
-      "human-pronunciation-0",
-      61.873375,
-      1.1895
+      "wodencafe-zoos-v1",
+      0,
+      0.984
     ]
   },
   "groups": {
@@ -4654,6 +4654,15 @@
       "license": "CC BY-SA 3.0 (Obsweant); CC0 (Wodencafe)",
       "source": "https://commons.wikimedia.org/wiki/File:Alphabet.oga",
       "r_source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-are.wav"
+    },
+    "wodencafe-zoos-v1": {
+      "duration": 1.032,
+      "bytes": 12716,
+      "sha256": "0de76886950dececeef00060b44ac3ed10d4d7e003603b6ddb48dd2901c84a2e",
+      "voice": "Wodencafe",
+      "model": "Human recording",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-zoos.wav"
     }
   },
   "lookup": {
@@ -5126,7 +5135,7 @@
   "model": "Kokoro-82M v1.0",
   "voice": "af_heart",
   "model_license": "Apache-2.0",
-  "notes": "Approved human names A–Zed, screened and processed; R uses Wodencafe's rhotic are. 25 word examples Wodencafe; Zebra uses a separate licensed recording. Existing other study recordings preserved.",
+  "notes": "Approved human names A–Zed, screened and processed; R uses Wodencafe's rhotic are. All 26 alphabet word examples Wodencafe, including Zoos. Existing other study recordings preserved.",
   "human_sources": "audio-credits.html",
   "human_count": 50,
   "external_recordings": {
