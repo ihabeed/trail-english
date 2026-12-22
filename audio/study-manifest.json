@@ -326,9 +326,9 @@
       0.893333
     ],
     "example-0": [
-      "wodencafe-voice-1",
-      21.242667,
-      2.446
+      "female-af-heart-intros-v1",
+      8.96725,
+      1.903333
     ],
     "word-1": [
       "wodencafe-voice-1",
@@ -2051,9 +2051,9 @@
       1.964625
     ],
     "extra-12": [
-      "extra-0",
-      19.708542,
-      1.364
+      "af-heart-itis-v1",
+      0,
+      1.34
     ],
     "extra-13": [
       "extra-0",
@@ -2776,9 +2776,9 @@
       1.129333
     ],
     "extra-157": [
-      "extra-2",
-      68.49775,
-      1.108
+      "wodencafe-when-v1",
+      0,
+      1.049
     ],
     "extra-158": [
       "extra-2",
@@ -4534,6 +4534,371 @@
       "wodencafe-zoos-v1",
       0,
       0.984
+    ],
+    "female-name-sara": [
+      "female-af-heart-intros-v1",
+      0,
+      1.584667
+    ],
+    "female-name-nora": [
+      "female-af-heart-intros-v1",
+      1.704667,
+      1.679958
+    ],
+    "female-name-maha": [
+      "female-af-heart-intros-v1",
+      3.504625,
+      1.69
+    ],
+    "female-name-reem": [
+      "female-af-heart-intros-v1",
+      5.314625,
+      1.711333
+    ],
+    "female-name-lama": [
+      "female-af-heart-intros-v1",
+      7.145958,
+      1.701292
+    ],
+    "clean-lesson-0": [
+      "clean-lesson-af-heart-1",
+      0,
+      1.470667
+    ],
+    "clean-lesson-1": [
+      "clean-lesson-af-heart-1",
+      1.600667,
+      1.678667
+    ],
+    "clean-lesson-2": [
+      "clean-lesson-af-heart-1",
+      3.409333,
+      1.364
+    ],
+    "clean-lesson-3": [
+      "clean-lesson-af-heart-1",
+      4.903333,
+      1.449333
+    ],
+    "clean-lesson-4": [
+      "clean-lesson-af-heart-1",
+      6.482667,
+      1.449333
+    ],
+    "clean-lesson-5": [
+      "clean-lesson-af-heart-1",
+      8.062,
+      1.470667
+    ],
+    "clean-lesson-6": [
+      "clean-lesson-af-heart-1",
+      9.662667,
+      1.406667
+    ],
+    "clean-lesson-7": [
+      "clean-lesson-af-heart-1",
+      11.199333,
+      1.304667
+    ],
+    "clean-lesson-8": [
+      "clean-lesson-af-heart-1",
+      12.634,
+      1.67
+    ],
+    "clean-lesson-9": [
+      "clean-lesson-af-heart-1",
+      14.434,
+      1.449333
+    ],
+    "clean-lesson-10": [
+      "clean-lesson-af-heart-1",
+      16.013333,
+      1.678667
+    ],
+    "clean-lesson-11": [
+      "clean-lesson-af-heart-1",
+      17.822,
+      1.449333
+    ],
+    "clean-lesson-12": [
+      "clean-lesson-af-heart-1",
+      19.401333,
+      1.492
+    ],
+    "clean-lesson-13": [
+      "clean-lesson-af-heart-1",
+      21.023333,
+      1.470667
+    ],
+    "clean-lesson-14": [
+      "clean-lesson-af-heart-1",
+      22.624,
+      1.406667
+    ],
+    "clean-lesson-15": [
+      "clean-lesson-af-heart-1",
+      24.160667,
+      1.641333
+    ],
+    "clean-lesson-16": [
+      "clean-lesson-af-heart-1",
+      25.932,
+      1.426625
+    ],
+    "clean-lesson-17": [
+      "clean-lesson-af-heart-2",
+      0,
+      1.436667
+    ],
+    "clean-lesson-18": [
+      "clean-lesson-af-heart-2",
+      1.566667,
+      1.601958
+    ],
+    "clean-lesson-19": [
+      "clean-lesson-af-heart-2",
+      3.298625,
+      1.529292
+    ],
+    "clean-lesson-20": [
+      "clean-lesson-af-heart-2",
+      4.957917,
+      1.543333
+    ],
+    "clean-lesson-21": [
+      "clean-lesson-af-heart-2",
+      6.63125,
+      1.406667
+    ],
+    "clean-lesson-22": [
+      "clean-lesson-af-heart-2",
+      8.167917,
+      1.362625
+    ],
+    "clean-lesson-23": [
+      "clean-lesson-af-heart-2",
+      9.660542,
+      1.426625
+    ],
+    "clean-lesson-24": [
+      "clean-lesson-af-heart-2",
+      11.217167,
+      1.458
+    ],
+    "clean-lesson-25": [
+      "clean-lesson-af-heart-2",
+      12.805167,
+      1.708625
+    ],
+    "clean-lesson-26": [
+      "clean-lesson-af-heart-2",
+      14.643792,
+      1.509333
+    ],
+    "clean-lesson-27": [
+      "clean-lesson-af-heart-2",
+      16.283125,
+      1.634667
+    ],
+    "clean-lesson-28": [
+      "clean-lesson-af-heart-2",
+      18.047792,
+      2.069958
+    ],
+    "clean-lesson-29": [
+      "clean-lesson-af-heart-2",
+      20.24775,
+      1.646
+    ],
+    "clean-lesson-30": [
+      "clean-lesson-af-heart-2",
+      22.02375,
+      2.227958
+    ],
+    "clean-lesson-31": [
+      "clean-lesson-af-heart-2",
+      24.381708,
+      1.804
+    ],
+    "clean-lesson-32": [
+      "clean-lesson-af-heart-2",
+      26.315708,
+      2.152667
+    ],
+    "clean-lesson-33": [
+      "clean-lesson-af-heart-2",
+      28.598375,
+      2.241958
+    ],
+    "clean-lesson-34": [
+      "clean-lesson-af-heart-3",
+      0,
+      1.624667
+    ],
+    "clean-lesson-35": [
+      "clean-lesson-af-heart-3",
+      1.754667,
+      1.782667
+    ],
+    "clean-lesson-36": [
+      "clean-lesson-af-heart-3",
+      3.667333,
+      1.530667
+    ],
+    "clean-lesson-37": [
+      "clean-lesson-af-heart-3",
+      5.328,
+      2.238
+    ],
+    "clean-lesson-38": [
+      "clean-lesson-af-heart-3",
+      7.696,
+      2.199292
+    ],
+    "clean-lesson-39": [
+      "clean-lesson-af-heart-3",
+      10.025292,
+      2.102667
+    ],
+    "clean-lesson-40": [
+      "clean-lesson-af-heart-3",
+      12.257958,
+      1.771333
+    ],
+    "clean-lesson-41": [
+      "clean-lesson-af-heart-3",
+      14.159292,
+      1.477958
+    ],
+    "clean-lesson-42": [
+      "clean-lesson-af-heart-3",
+      15.76725,
+      2.11
+    ],
+    "clean-lesson-43": [
+      "clean-lesson-af-heart-3",
+      18.00725,
+      2.177958
+    ],
+    "clean-lesson-44": [
+      "clean-lesson-af-heart-3",
+      20.315208,
+      1.923333
+    ],
+    "clean-lesson-45": [
+      "clean-lesson-af-heart-3",
+      22.368542,
+      2.006
+    ],
+    "clean-lesson-46": [
+      "clean-lesson-af-heart-3",
+      24.504542,
+      2.582
+    ],
+    "clean-lesson-47": [
+      "clean-lesson-af-heart-3",
+      27.216542,
+      2.859292
+    ],
+    "clean-lesson-48": [
+      "clean-lesson-af-heart-3",
+      30.205833,
+      2.162667
+    ],
+    "clean-lesson-49": [
+      "clean-lesson-af-heart-3",
+      32.4985,
+      2.336
+    ],
+    "clean-lesson-50": [
+      "clean-lesson-af-heart-3",
+      34.9645,
+      2.054667
+    ],
+    "clean-lesson-51": [
+      "clean-lesson-af-heart-4",
+      0,
+      2.569333
+    ],
+    "clean-lesson-52": [
+      "clean-lesson-af-heart-4",
+      2.699333,
+      2.035958
+    ],
+    "clean-lesson-53": [
+      "clean-lesson-af-heart-4",
+      4.865292,
+      1.351333
+    ],
+    "clean-lesson-54": [
+      "clean-lesson-af-heart-4",
+      6.346625,
+      1.836625
+    ],
+    "clean-lesson-55": [
+      "clean-lesson-af-heart-4",
+      8.31325,
+      2.047333
+    ],
+    "clean-lesson-56": [
+      "clean-lesson-af-heart-4",
+      10.490583,
+      1.469292
+    ],
+    "clean-lesson-57": [
+      "clean-lesson-af-heart-4",
+      12.089875,
+      1.741333
+    ],
+    "clean-lesson-58": [
+      "clean-lesson-af-heart-4",
+      13.961208,
+      2.236625
+    ],
+    "clean-lesson-59": [
+      "clean-lesson-af-heart-4",
+      16.327833,
+      2.086
+    ],
+    "clean-lesson-60": [
+      "clean-lesson-af-heart-4",
+      18.543833,
+      2.365958
+    ],
+    "clean-lesson-61": [
+      "clean-lesson-af-heart-4",
+      21.039792,
+      2.575333
+    ],
+    "clean-lesson-62": [
+      "clean-lesson-af-heart-4",
+      23.745125,
+      2.401333
+    ],
+    "clean-lesson-63": [
+      "clean-lesson-af-heart-4",
+      26.276458,
+      2.108667
+    ],
+    "clean-lesson-64": [
+      "clean-lesson-af-heart-4",
+      28.515125,
+      2.289333
+    ],
+    "clean-lesson-65": [
+      "clean-lesson-af-heart-4",
+      30.934458,
+      2.033333
+    ],
+    "clean-lesson-66": [
+      "clean-lesson-af-heart-4",
+      33.097792,
+      2.582
+    ],
+    "clean-lesson-67": [
+      "clean-lesson-af-heart-4",
+      35.809792,
+      2.228
     ]
   },
   "groups": {
@@ -4663,6 +5028,71 @@
       "model": "Human recording",
       "license": "CC0",
       "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-zoos.wav"
+    },
+    "wodencafe-when-v1": {
+      "duration": 1.104,
+      "bytes": 13580,
+      "sha256": "e8c3861369c5acf4bd333e4a8249864655199ed961e5ad5680a5adedd70a8b11",
+      "voice": "Wodencafe",
+      "model": "Human recording",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Wodencafe-when.wav",
+      "note": "Full source; gentle tail lift and added 220ms silence."
+    },
+    "female-af-heart-intros-v1": {
+      "duration": 11.04,
+      "bytes": 132812,
+      "sha256": "4044e9554631947a5d31719b96fd2a08a33858885e07fa77b0e47c34f7540a40",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "source": "https://github.com/thewh1teagle/kokoro-onnx",
+      "note": "Full model output with .1 s initial and .22 s trailing silence; approved female voice."
+    },
+    "clean-lesson-af-heart-1": {
+      "duration": 27.478625,
+      "bytes": 220460,
+      "sha256": "db596fa01ead1052905d66ae84a4d0aed335684bb2684c1e26d90563f6ca07b6",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full output, educational symbols removed before synthesis; leading and trailing silent margins"
+    },
+    "clean-lesson-af-heart-2": {
+      "duration": 30.960333333333335,
+      "bytes": 248492,
+      "sha256": "f9dbaac49d7e3279473e8a676be634150da2c61a419560aec9551f5d3e9cc053",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full output, educational symbols removed before synthesis; leading and trailing silent margins"
+    },
+    "clean-lesson-af-heart-3": {
+      "duration": 37.13916666666667,
+      "bytes": 297836,
+      "sha256": "c8f31533985f4fca55568c514695861862367a791ae11f24cad44c7217b2402e",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full output, educational symbols removed before synthesis; leading and trailing silent margins"
+    },
+    "clean-lesson-af-heart-4": {
+      "duration": 38.15779166666667,
+      "bytes": 305900,
+      "sha256": "3cf33f9c2e5fe2f8c25c49156181e0d289636295784f18809917959b63c379c6",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Full output, educational symbols removed before synthesis; leading and trailing silent margins"
+    },
+    "af-heart-itis-v1": {
+      "duration": 1.392,
+      "bytes": 17036,
+      "sha256": "bc1ae98cb6821fa0e15d54120ae5b24c40703df2b4a9364c09ada59c27816127",
+      "voice": "af_heart",
+      "model": "Kokoro-82M v1.0",
+      "license": "Apache-2.0",
+      "note": "Explicit /ɪt ɪz/ phonemes, .85x generation speed, untrimmed ending with silence."
     }
   },
   "lookup": {
@@ -5130,7 +5560,75 @@
     "Which principle guides compromise?": "extra-461",
     "Balance objectives against actual burdens with transparent criteria.": "extra-462",
     "Choose the powerful group's preference.": "extra-463",
-    "Avoid measuring burdens.": "extra-464"
+    "Avoid measuring burdens.": "extra-464",
+    "What's, what is": "clean-lesson-0",
+    "I'm, I am": "clean-lesson-1",
+    "It's, it is": "clean-lesson-2",
+    "I'd, I would": "clean-lesson-3",
+    "I've, I have": "clean-lesson-4",
+    "We'll, we will": "clean-lesson-5",
+    "We're, we are": "clean-lesson-6",
+    "I'll, I will": "clean-lesson-7",
+    "didn't, did not": "clean-lesson-8",
+    "I'd, I had": "clean-lesson-9",
+    "would've, would have": "clean-lesson-10",
+    "she'd, she would": "clean-lesson-11",
+    "can't, cannot": "clean-lesson-12",
+    "we'd, we would": "clean-lesson-13",
+    "she's, she is": "clean-lesson-14",
+    "it's, it is, it has": "clean-lesson-15",
+    "I, Ahmed.": "clean-lesson-16",
+    "Where, you from?": "clean-lesson-17",
+    "I see, apple.": "clean-lesson-18",
+    "I'd like, bread.": "clean-lesson-19",
+    "cold outside.": "clean-lesson-20",
+    "When does he?": "clean-lesson-21",
+    "Could you, me?": "clean-lesson-22",
+    "Two, please.": "clean-lesson-23",
+    "You can, here.": "clean-lesson-24",
+    "Which train should I?": "clean-lesson-25",
+    "Did you, your bag?": "clean-lesson-26",
+    "They, waiting now.": "clean-lesson-27",
+    "Yesterday, I, a room.": "clean-lesson-28",
+    "She has never, here.": "clean-lesson-29",
+    "If you, fish, try this meal.": "clean-lesson-30",
+    "We will, the museum.": "clean-lesson-31",
+    "I, reading when you called.": "clean-lesson-32",
+    "Go straight until you, the bridge.": "clean-lesson-33",
+    "It might, raining.": "clean-lesson-34",
+    "He keeps, mistakes.": "clean-lesson-35",
+    "I'd rather, now.": "clean-lesson-36",
+    "If I had known, I would have.": "clean-lesson-37",
+    "She said she, arrive later.": "clean-lesson-38",
+    "she was tired, she finished.": "clean-lesson-39",
+    "What I need, a break.": "clean-lesson-40",
+    "We can't, it.": "clean-lesson-41",
+    "Only then, we realize.": "clean-lesson-42",
+    "Were she to arrive, we, begin.": "clean-lesson-43",
+    "I wonder whether she, ready.": "clean-lesson-44",
+    "They demanded that it be.": "clean-lesson-45",
+    "To say it was easy, be misleading.": "clean-lesson-46",
+    "He focused on quality rather, quantity.": "clean-lesson-47",
+    "Difficult though it, we finished.": "clean-lesson-48",
+    "It was the shortcut, delayed us.": "clean-lesson-49",
+    "He left without, goodbye.": "clean-lesson-50",
+    "It was far, useful than expected.": "clean-lesson-51",
+    "She, eighteen years old.": "clean-lesson-52",
+    "Where does he?": "clean-lesson-53",
+    "I enjoy, football.": "clean-lesson-54",
+    "My favorite food, rice.": "clean-lesson-55",
+    "Sara helps.": "clean-lesson-56",
+    "How, books are there?": "clean-lesson-57",
+    "This hotel is, than that one.": "clean-lesson-58",
+    "When I arrived, she had.": "clean-lesson-59",
+    "I have been studying, two hours.": "clean-lesson-60",
+    "By tomorrow, I will have, the book.": "clean-lesson-61",
+    "If I had time, I, travel.": "clean-lesson-62",
+    "The room was, yesterday.": "clean-lesson-63",
+    "The person, helped was kind.": "clean-lesson-64",
+    "She might have, the message.": "clean-lesson-65",
+    "If I had slept, I, feel better now.": "clean-lesson-66",
+    "People, outside were waiting.": "clean-lesson-67"
   },
   "model": "Kokoro-82M v1.0",
   "voice": "af_heart",
@@ -5271,7 +5769,6 @@
     "extra-152": "https://upload.wikimedia.org/wikipedia/commons/b/b9/LL-Q1860_%28eng%29-Wodencafe-clean.wav",
     "extra-155": "https://upload.wikimedia.org/wikipedia/commons/b/b0/LL-Q1860_%28eng%29-Wodencafe-who.wav",
     "extra-156": "https://upload.wikimedia.org/wikipedia/commons/8/8f/LL-Q1860_%28eng%29-Wodencafe-where.wav",
-    "extra-157": "https://upload.wikimedia.org/wikipedia/commons/9/9c/LL-Q1860_%28eng%29-Wodencafe-when.wav",
     "extra-159": "https://upload.wikimedia.org/wikipedia/commons/a/af/LL-Q1860_%28eng%29-Wodencafe-missed.wav",
     "extra-160": "https://upload.wikimedia.org/wikipedia/commons/5/54/LL-Q1860_%28eng%29-Wodencafe-miss.wav",
     "extra-161": "https://upload.wikimedia.org/wikipedia/commons/d/d6/LL-Q1860_%28eng%29-Wodencafe-missing.wav",
