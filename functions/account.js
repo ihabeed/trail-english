@@ -12,7 +12,7 @@ export async function onRequest({env,request:r,waitUntil}){
  const url=new URL(r.url)
  if(r.method!=='POST'||r.headers.get('Origin')!==url.origin||r.headers.get('Content-Type')!=='application/json')return respond({},403)
  const raw=await r.text()
- if(raw.length>16000)return respond({},413)
+ if(raw.length>50000)return respond({},413)
  const {action,user,secret,state,rev,owner,remember,confirmDelete}=JSON.parse(raw)
  const now=Date.now(), db=env.DB, q=(sql,...args)=>db.prepare(sql).bind(...args)
  const [active,...saved]=(r.headers.get('Cookie')?.match(/(?:^|; *)__Host-trail=([^;]+)/)?.[1]||'').split('.').slice(0,7)
@@ -57,7 +57,11 @@ export async function onRequest({env,request:r,waitUntil}){
  if(owner!==u.display||!state||!valid(state.next)||![state.errors,state.done].every(a=>Array.isArray(a)&&a.length<=36&&a.every(valid))||!state.daily||!Object.entries(state.daily).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isSafeInteger(v)&&v>=0))return respond({},400)
  const profile=state.profile||{}
  if(typeof profile!=='object'||Array.isArray(profile)||!Object.entries(profile).every(([k,v])=>typeof v==='string'&&['name','city','food','age','hobby','country'].includes(k)&&(!v||(k==='age'?/^\d{1,3}$/.test(v)&&+v>=2&&+v<=119:k==='country'?/^[A-Z]{2}$/.test(v):/^[A-Za-z][A-Za-z ']{0,31}$/.test(v)))))return respond({},400)
- const p=JSON.stringify({profile,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
+ const writing=state.writing===undefined?(JSON.parse(u.progress||'{}').writing||[]):state.writing
+ const validAttempt=x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<40&&typeof x.ok==='boolean'&&Number.isSafeInteger(x.time)&&x.time>=0&&x.time<=8640000000000000&&[x.raw,x.form,x.model].every(v=>typeof v==='string'&&v.length>0&&v.length<=180)
+ if(!Array.isArray(writing)||writing.length>40||!writing.every(validAttempt))return respond({},400)
+ const history=writing.map(({i,ok,time,raw,form,model})=>({i,ok,time,raw,form,model}))
+ const p=JSON.stringify({writing:history,profile,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
  const result=await q('UPDATE users SET progress=?,rev=rev+1 WHERE name=? AND rev=?',p,u.name,rev).run()
  return result.meta.changes?respond({rev:rev+1}):respond({},409)
  }

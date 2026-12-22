@@ -50,6 +50,7 @@ html{background-color:#16152a;color-scheme:dark;overscroll-behavior-y:none}body{
 #heard{border:1px solid #524860;min-height:60px;font-variant-ligatures:none}
 #heard:empty:before{content:'كلامك بيظهر هنا'}
 #heard.unclear{border-color:#ad8a6c;color:#e3d3bf}
+#reply[aria-invalid=true]{border-color:#ff8b98}.entry{border-bottom:1px solid #55445e;padding:2px 0 12px}.entry summary{color:#fff1df}.entry time{display:block;font-size:13px;color:#b8b2d1}.retry{color:#ffb1b9}.good{color:#ffdc9b}.diff{color:#fff3e5;padding:10px 12px;background:#111426;border-radius:10px;font-size:19px;text-align:left;overflow-wrap:anywhere;margin:6px 0 12px}.diff mark{color:#ffb9b9;background:#582d43;border-radius:4px;padding:2px;text-decoration:underline}.correction{color:#ffdfc8}.correction ul{padding-inline-start:20px}.correction li{margin:6px 0}.correction bdi{color:#fff;font-weight:bold}.yourAnswer{margin:14px 0}.entry[open]{padding-inline:4px}.entry>div[lang=en]{margin:9px 0}
 </style>
 <header><strong dir=ltr><svg viewBox="0 0 42 38"><path fill="#ffca9f" d="M0 34L17 4l8 14 5-8 12 24H23l-6-11-6 11z"/><path fill="#0e1222" d="M11 22l6-11 6 11-6-4z"/></svg>Trail <em>English</em></strong><nav></nav><div class=stats></div></header><main></main><footer>Trail English　·　<span id=status>جارٍ التحميل</span></footer>
 <script>
@@ -96,7 +97,7 @@ let s={done:[],errors:[],daily:{},next:0},id,step,mode,rec,token=0,missed=false,
 let username='',revision=0,queue=Promise.resolve(),unsaved=false
 const note=t=>$('#status').textContent=t
 async function api(action,extra={}){
- const r=await fetch('/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),keepalive:true})
+ const r=await fetch('/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),keepalive:action!=='save'||new Blob([JSON.stringify(extra)]).size<60000})
  if(!r.ok)throw r.status
  return r.json()
 }
@@ -344,7 +345,206 @@ function world(l){set(`<div class=panel>${btn('→ الخريطة','home()','lin
 const skills=['فهم الحوار','الاستماع','ترتيب الكلمات','الكتابة','النطق الأمريكي']
 function gym(l=level){level=l;set(`<div class=panel><h2>تدريب سريع</h2><p>اختر مستواك والمهارة اللي ودّك تتدرّب عليها، وبنعطيك موقف عشوائي.</p><div class=grid>${levels.map((x,i)=>btn(x,'gym('+i+')',l===i?'selected':'')).join('')}</div><h2>المهارة</h2>${skills.map((x,i)=>btn(x,'randomTask('+i+')')).join('')}</div>`,1)}
 function randomTask(k){start(level*6+Math.floor(Math.random()*6),k,'quick')}
-function review(){set(`<div class=panel><h2>دفتر الأخطاء</h2><p>${s.errors.length?'جرّب الموقف مرّة ثانية. إذا جاوبت صح من أول مرّة، بنشيله من الدفتر.':'ما عندك أخطاء للمراجعة حاليًا.'}</p>${s.errors.map(i=>btn(data[i][0],'start('+i+')')).join('')}<h2>عبارات تعلّمتها</h2>${s.done.map(i=>`<details><summary lang=en>${data[i][2]}</summary>${data[i][3]}${btn('استمع','say('+i+',2)')}</details>`).join('')||'خلّص أول مهمة وبتلقى عباراتك هنا.'}</div>`,2)}
+const replies=`I am @|My name's @|You can call me @|People call me @|Hi, my name is @|Hello, my name is @|Hi, I'm @|Hello, I'm @
+I come from @|I am originally from @|I'm from @|I'm originally from @|I originally come from @|I'm from @, actually
+The tent is near the lake|The tent's near the lake|It's close to the lake|The tent is close to the lake|It is by the lake|The tent is by the lake|It's next to the lake
+Yes, I would like some bread|Yes, I'd like bread|I'd like some bread, please|I would like some bread|Yes, I want some bread|Yes, can I have some bread please|Yes, could I have some bread
+Yes, bring a jacket with you|Yes, take a jacket|Yes, you should bring a jacket|Yes, please bring a jacket|Yes, it's cold, bring a jacket|Yes, bring a coat
+We are leaving at six|We'll leave at six|We leave at six o'clock|We depart at six|We head out at six|We're leaving at six o'clock
+I would like a ticket to Boston please|Can I get a ticket to Boston|A ticket to Boston please|I want a ticket to Boston|Could I have a ticket to Boston|Can I have a ticket to Boston please
+A round-trip ticket, please|Round trip, please|I'd like a round trip|I'd like a round-trip ticket, please|A return ticket please|A round trip
+No, you may sit here|No, feel free to sit here|No, go ahead and sit here|No, you can take this seat|No, the seat is free|No, it's free
+Take the train on platform nine|You should take the train on track nine|You can take the train on track nine|Take the train from track nine
+I have lost my black bag|My black bag is missing|I lost my black backpack|I lost my black handbag
+The train is late|The train is delayed|Our train is running late|Our train is late|The train has been delayed
+Yesterday I booked a room online|I reserved a room online yesterday|I booked a room on the internet yesterday|I booked a room yesterday online|Yes, I booked a room online yesterday
+I've never been to this city before|I have never visited this city|I've never been here before|I haven't visited this city before|I have not been here before|This is my first time here
+Try the salmon if you like fish|If you like fish, you should try the salmon|If you enjoy fish, try the salmon|I recommend the salmon if you like fish
+We will go to the museum instead|We'll go to the museum instead|We can visit the museum instead|We're going to visit the museum instead|Instead, we'll visit the museum
+When the doors closed, I was reading|I was reading as the doors closed|I was reading when the doors shut
+Walk straight until you reach the bridge|Go straight ahead until you reach the bridge|Keep going straight until you get to the bridge|Go straight until you get to the bridge|Walk straight ahead until you reach the bridge
+We may be using too much bandwidth|Maybe we're using too much bandwidth|We could be using too much bandwidth|We might be consuming too much bandwidth
+Your voice keeps breaking up|You keep cutting out|Your voice is cutting out|Your audio keeps cutting out|Your voice keeps dropping out
+I would prefer to improve the lighting first|I'd prefer to improve the lighting first|I prefer to improve the lighting first|I'd rather fix the lighting first
+If I had known, I would have recorded it|I would have recorded it if I had known|Had I known, I would've recorded it|I'd have recorded it if I'd known
+She said she would be here by eight|She told us she'd be here by eight|She said she'd arrive by eight|She said she would be here by eight o'clock
+Although views dropped, average watch time increased|Even though views fell, average watch time rose|Average watch time rose although views fell|Views fell but average watch time rose
+What matters most is how easy it is to use|The most important thing is how easily people can use it|What matters most is how easy it is for people to use
+It is unlikely but we cannot rule it out entirely|It's unlikely but we can't completely dismiss it|It's unlikely but we can't rule it out completely
+Only then did we realize how expensive the delays were|It was only then that we realized how costly delays were|We only realized then how costly the delays were
+If the tests failed, we'd postpone the launch|If the tests were to fail, we would postpone the launch|We'd postpone the launch if the tests failed
+It depends on whether demand holds up|That depends on whether demand remains strong|It depends on whether demand stays strong
+They insisted that every change should be documented|They insisted on documenting every change|They insisted that all changes be documented
+It would be an understatement to say he had reservations|Saying he had reservations would be an understatement
+They differ in emphasis more than in substance|They differ in emphasis, not substance|The difference is in emphasis rather than substance
+Although the evidence is compelling, it falls short of proof|The evidence is compelling but falls short of proof|Though compelling, the evidence falls short of proof
+Ironically, the shortcut delayed us|Ironically, the shortcut was what held us up|Ironically, the shortcut held us up
+We conceded the point without giving up our broader claim|We conceded that point but maintained our broader claim
+Looking back, the detours proved far more rewarding than the climb itself|In retrospect, the detours were far more rewarding than the climb itself
+I am @|I'm @ years old|My age is @
+I reside in @|I am living in @|I currently live in @|I live in the city of @
+I like @|I love @|My hobby is @|I enjoy @ for fun|I like @ for fun
+I like @ the most|I like @ best|@ is my favorite food|My favorite dish is @|My favourite food is @`.split('\n').map(line=>line.split('|'))
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const enText=t=>'<bdi lang=en>'+escapeText(t)+'</bdi>'
+function forms(i){
+ const p=s.profile||{},model=data[i][2],vars={0:firstName,1:model.slice(9,-1),36:p.age?numberWord(+p.age):'',37:p.city,38:picks[p.hobby]?.[0],39:p.food}
+ const choices=[model,...replies[i].map(x=>x.replaceAll('@',vars[i]||''))]
+ if(i===0)choices.push('My name is '+firstName+', nice to meet you','It is '+firstName,'This is '+firstName,'I go by '+firstName)
+ if(i===1){
+ const country=vars[1]
+ const extras={'Saudi Arabia':['the Kingdom of Saudi Arabia','KSA','the KSA'], 'the United States':['the USA','the US','the United States of America','America'],'the United Kingdom':['the UK'],'the United Arab Emirates':['the UAE']}
+ for(const name of extras[country]||[])choices.push("I'm from "+name,'I come from '+name)
+ if(country==='Saudi Arabia')choices.push("I'm Saudi","I'm Saudi Arabian","I'm a Saudi","I'm a Saudi Arabian")
+ }
+ if(i===1||i===0){
+ for(const phrase of [...choices]){
+ if(!/^(hi|hello)\b/i.test(phrase))choices.push('Hi, '+phrase,'Hello, '+phrase)
+ }
+ }
+ if(i===37&&/^(mecca|makkah)$/i.test(p.city))choices.push('I live in Makkah','I live in Mecca')
+ if(i===38){
+ const acts={gaming:'play video games',reading:'read',swimming:'swim',football:'play soccer',travel:'travel',coding:'code',drawing:'draw',music:'listen to music',cooking:'cook'}
+ const act=acts[p.hobby]
+ if(act)choices.push('I like to '+act,'I love to '+act,'I '+act+' for fun','I '+act)
+ if(p.hobby==='gaming')choices.push('I enjoy playing video games','I like playing video games')
+ if(p.hobby==='football')choices.push('I like playing football','I play football','I enjoy playing football')
+ }
+ return [...new Set(choices)]
+}
+function tokens(text){
+ return text.normalize('NFKC').replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632)).match(/[\p{L}\p{N}]+(?:['’‘`ʼ][\p{L}\p{N}]+)*/gu)||[]
+}
+function cleanWord(x){return x.normalize('NFD').replace(/[\u0300-\u036f'’‘`ʼ]/g,'').toLowerCase()}
+const expansions={im:'i am',ive:'i have',youre:'you are',theyre:'they are',itll:'it will',youll:'you will',ill:'i will',weve:'we have',wouldve:'would have',cant:'cannot',havent:'have not',isnt:'is not',dont:'do not',couldnt:'could not',favourite:'favorite',realised:'realized'}
+function canonical(text,i){
+ const raw=tokens(text),list=[]
+ for(let n=0;n<raw.length;n++){
+ const key=cleanWord(raw[n])
+ let term=Object.hasOwn(expansions,key)?expansions[key]:key
+ 
+ if(key==='i'&&cleanWord(raw[n+1]||'')==='m'){term='i am';n++}
+ if(key==='id')term=cleanWord(raw[n+1]||'')==='known'?'i had':'i would'
+ if(key==='its'&&[2,4,8,25].includes(i))term='it is'
+ if(key==='names'&&i===0&&cleanWord(raw[n-1]||'')==='my')term='name is'
+ if(key==='trains'&&i===11)term='train is'
+ if(key==='tents'&&i===2)term='tent is'
+ if(key==='were'&&['leaving','going','using'].includes(cleanWord(raw[n+1]||''))&&/['’]/.test(raw[n]))term='we are'
+ if(key==='well'&&i===15)term='we will'
+ if(key==='wed'&&i===27)term='we would'
+ if(key==='shed'&&i===22)term='she would'
+ if(/^\d{1,3}$/.test(key)&&+key<120)term=numberWord(+key).replaceAll('-',' ')
+ if(i===0&&/^(ahmad|ahmed)$/.test(key))term='ahmed'
+ list.push(...term.split(' '))
+ }
+ return list
+}
+function compareWords(a,b){
+ const d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0))
+ for(let j=b.length;j>=0;j--)d[a.length][j]=b.length-j
+ for(let x=a.length-1;x>=0;x--){
+ d[x][b.length]=a.length-x
+ for(let y=b.length-1;y>=0;y--){
+ d[x][y]=a[x]===b[y]?d[x+1][y+1]:1+Math.min(d[x+1][y],d[x][y+1],d[x+1][y+1])
+ if(x+1<a.length&&y+1<b.length&&a[x]===b[y+1]&&a[x+1]===b[y])d[x][y]=Math.min(d[x][y],1+d[x+2][y+2])
+ }}
+ let x=0,y=0,ops=[]
+ while(x<a.length||y<b.length){
+ if(a[x]===b[y]){x++;y++;continue}
+ if(x+1<a.length&&y+1<b.length&&a[x]===b[y+1]&&a[x+1]===b[y]&&d[x][y]===1+d[x+2][y+2]){ops.push({kind:'swap',x,y});x+=2;y+=2}
+ else if(y<b.length&&d[x][y]===1+d[x][y+1]){ops.push({kind:'missing',x,y});y++}
+ else if(x<a.length&&d[x][y]===1+d[x+1][y]){ops.push({kind:'extra',x,y});x++}
+ else{ops.push({kind:'change',x,y});x++;y++}
+ }
+ return {score:d[0][0],ops}
+}
+function grade(raw,i){
+ const typed=canonical(raw,i),options=forms(i)
+ let best={score:Infinity}
+ for(const form of options){
+ const expected=canonical(form,i)
+ const result=compareWords(typed,expected)
+ const cost=result.score+(i===1&&/\bKSA\b/.test(form)&&!typed.includes('ksa')&&result.score>0?1.1:0)
+ if(cost<(best.cost??Infinity))best={...result,cost,typed,expected,form}
+ if(!result.score)break
+ }
+ return best
+}
+function explainDiff(raw,form,i){
+ const typed=canonical(raw,i),expected=canonical(form,i),{ops}=compareWords(typed,expected)
+ const spelling=new Map([...tokens(raw),...tokens(form)].map(w=>[cleanWord(w),w]))
+ const show=w=>w==='i'?'I':spelling.get(w)||w
+ const a=typed.map(show),b=expected.map(show)
+ if(!ops.length)return ''
+ const bad=new Set(),lines=[]
+ for(const {kind,x,y} of ops){
+ if(kind!=='missing')bad.add(x)
+ const place=x===0?'بداية الجملة':'بعد '+enText(a[x-1])
+ if(kind==='missing')lines.push('ناقصك '+enText(b[y])+' '+(x===0?'في ':'')+place+'.')
+ if(kind==='extra')lines.push('الكلمة رقم '+(x+1)+' زائدة. احذف '+enText(a[x])+'.')
+ if(kind==='swap'){bad.add(x+1);lines.push('بدّل ترتيب الكلمتين '+enText(a[x]+' '+a[x+1])+' إلى '+enText(b[y]+' '+b[y+1])+'.')}
+ if(kind==='change')lines.push('الكلمة رقم '+(x+1)+' كتبتها '+enText(a[x])+'، جرّب '+enText(b[y])+' مكانها.')
+ }
+ let tip=''
+ if(i===1&&ops.some(o=>o.kind!=='extra'&&expected[o.y]==='from'))tip='لما تقول من وين أنت، حطّ from قبل اسم البلد. كلمة in تدل على مكانك.'
+ else if(ops.some(o=>expected[o.y]==='am'&&expected[o.y-1]==='i'))tip='مع I نستخدم am، وتقدر تختصرها وتكتب I’m.'
+ else if(i===0&&ops.some(o=>expected[o.y]==='is'))tip='كلمة name مفردة، عشان كذا نستخدم is معها.'
+ else if(i===37&&ops.some(o=>expected[o.y]==='in'))tip='قبل اسم المدينة اللي تسكن فيها نستخدم in.'
+ const label=ops.length>3?'صياغتك بعيدة عن الأمثلة اللي نعرفها. قارنها بأقرب مثال.':'قارن الكلمات بعد فك الاختصارات'
+ return '<div class=correction><small>'+label+'</small><div class=diff lang=en>'+a.map((w,j)=>bad.has(j)?'<mark>'+escapeText(w)+'</mark>':escapeText(w)).join(' ')+'</div><ul>'+lines.slice(0,4).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(tip?'<p>'+tip+'</p>':'')+'<small>صياغة مقترحة</small><div class=diff lang=en>'+escapeText(form)+'</div></div>'
+}
+function rememberWriting(raw,form,ok){
+ const log=(s.writing??=[])
+ const last=log[0]
+ if(!last||last.i!==id||last.raw!==raw||last.model!==answer||last.ok!==ok){
+ log.unshift({i:id,raw,form,model:answer,ok,time:Date.now()})
+ log.length=Math.min(40,log.length)
+ }
+ save()
+}
+function clearWritingError(){$('#reply').removeAttribute('aria-invalid');$('#feedback').textContent=''}
+function writeCheck(){
+ const field=$('#reply')
+ if(locked||!field)return
+ const raw=field.value.trim(),fb=$('#feedback')
+ if(!tokens(raw).length){fb.textContent='اكتب إجابتك بالإنجليزي أول.';field.focus();return}
+ const {score,form}=grade(raw,id)
+ if(score){
+ missed=true
+ if(id<36&&!s.errors.includes(id))s.errors.push(id)
+ rememberWriting(raw,form,false)
+ field.setAttribute('aria-invalid','true')
+ fb.innerHTML=explainDiff(raw,form,id)
+ fb.scrollIntoView({block:'nearest'})
+ return
+ }
+ rememberWriting(raw,form,true)
+ check(true)
+ const model=$('.panel .en')
+ model.insertAdjacentHTML('beforebegin','<div class=yourAnswer><small>إجابتك المقبولة</small><div class=diff lang=en>'+escapeText(raw)+'</div></div><small>جواب الدرس</small>')
+ if(/^im\b/i.test(raw))model.insertAdjacentHTML('afterend','<p>فهمنا قصدك وقبلناها. في الكتابة القياسية نكتب <bdi lang=en>I’m</bdi> بفاصلة علوية، أو <bdi lang=en>I am</bdi> كاملة. الاثنين نفس المعنى.</p>')
+}
+let historyFilter='all'
+function review(filter='all'){
+ historyFilter=filter
+ const log=s.writing||[],visible=log.filter(x=>filter==='all'||(filter==='ok')===x.ok)
+ const html=visible.map(x=>{
+ const current=data[x.i],canRetry=current&&current[2]===x.model
+ return `<details class=entry><summary><span class="${x.ok?'good':'retry'}">${x.ok?'✓ صح':'راجعها'}</span>　${escapeText(current?.[0]||'تدريب شخصي')}<time>${new Date(x.time).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'short',timeStyle:'short'})}</time></summary>
+ ${current?'<div lang=en>'+escapeText(current[1])+'</div>':''}
+ <small>إجابتك وقتها</small><div class=diff lang=en>${escapeText(x.raw)}</div>
+ ${x.ok?'':explainDiff(x.raw,x.form,x.i)}
+ <small>جواب الدرس وقتها</small><div class=diff lang=en>${escapeText(x.model)}</div>
+ ${canRetry?btn('جرّب الكتابة مرّة ثانية','retryWriting('+x.i+')'):'تغيّرت معلوماتك من وقت هالمحاولة.'}</details>`
+ }).join('')
+ set(`<div class=panel><h2>سجلّ الكتابة</h2><p>آخر 40 محاولة في حسابك. افتح أي محاولة عشان تشوف إجابتك وتقارنها بجواب الدرس.</p>
+ <div class=row>${['الكل','للمراجعة','الصح'].map((label,j)=>btn(label,'reviewBy('+j+')',filter===['all','bad','ok'][j]?'selected':'')).join('')}</div>
+ ${html||'<p>ما فيه محاولات هنا للحين.</p>'}
+ <h2>دفتر الأخطاء</h2><p>${s.errors.length?'جرّب الموقف مرّة ثانية. إذا جاوبت صح من أول مرّة، بنشيله من الدفتر وتبقى محاولتك بالسجلّ.':'ما عندك مهام للمراجعة حاليًا.'}</p>${s.errors.map(i=>btn(data[i][0],'start('+i+')')).join('')}
+ <h2>عبارات تعلّمتها</h2>${s.done.map(i=>`<details><summary lang=en>${data[i][2]}</summary>${data[i][3]}${btn('استمع','say('+i+',2)')}</details>`).join('')||'خلّص أول مهمة وبتلقى عباراتك هنا.'}</div>`,2)
+}
+function reviewBy(j){review(['all','bad','ok'][j])}
+function retryWriting(i){start(i,3,'writingReview')}
 function stats(){set(`<div class=panel><h2>هدف اليوم · 3 تدريبات</h2>${bar(s.daily[day()]||0,3)}<p>أنجزت ${s.daily[day()]||0} اليوم　·　أيام النشاط ${Object.keys(s.daily).length}</p><h2>${s.done.length*50} XP</h2>كل مهمة جديدة تخلّصها تعطيك 50 نقطة.${names.map((x,i)=>`<h3>${levels[i]} · ${x}　${count(i)}/6</h3>${bar(count(i),6)}`).join('')}<p>المستويات ترتّب لك التمارين حسب الصعوبة. إذا خلّصتها ما يعني إنك أخذت شهادة إتقان.</p></div>`,3)}
 let words,chosen,answer,locked
 const shuffle=a=>{for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
@@ -620,9 +820,9 @@ function task(){
  body=(k?'<h2>وش معنى الرد اللي تسمعه؟</h2>'+listen(2):'<p>اختر أنسب ردّ على السؤال.</p><div class=en>'+q+'</div>'+listen(1))+
  shuffle([id,...shuffle(slots(l).filter(i=>i!==id)).slice(0,2)]).map(i=>btn('<span lang="'+(k?'ar':'en')+'">'+data[i][col]+'</span>','check('+i+'===currentMission(),this)')).join('')
  }else if(k===2){words=shuffle(a.replace(/[.?!]$/,'').split(' '));chosen=[];body='<p>رتّب الكلمات. إذا تبي ترجع كلمة، اضغط عليها مرّة ثانية.</p>'+ar+'<div id=tiles dir=ltr></div>'+btn('تحقّق','check(norm(chosen.map(i=>words[i]).join(\' \'))===norm(answer))','primary')}
- else if(k===3)body='<p>اكتب الردّ اللي تعلّمته من الذاكرة.</p>'+ar+'<input dir=ltr lang=en autocomplete=off autocapitalize=off spellcheck=false placeholder="Type your reply…" id=reply onkeydown="if(event.key===\'Enter\')writeCheck()">'+btn('تحقّق','writeCheck()','primary')+listen(2)
+ else if(k===3)body='<p>اكتب الرد بالإنجليزي. تقدر تستخدم اختصار أو صياغة ثانية بنفس المعنى.</p><div lang=en>'+escapeText(q)+'</div>'+ar+'<input dir=ltr lang=en autocomplete=off autocapitalize=off spellcheck=false placeholder="Type your reply…" maxlength=180 aria-label="إجابتك بالإنجليزي" aria-describedby="feedback" oninput="clearWritingError()" id=reply onkeydown="if(!event.isComposing&&event.key===\'Enter\')writeCheck()">'+btn('تحقّق','writeCheck()','primary')+listen(2)
  else body=speechUI(a)
- set(`<div class=panel><div class=row><small>${levels[l]} · ${title}</small>${btn('خروج ×',mode==='personal'?'myQuestions()':mode==='quick'?'gym()':'world('+l+')','link')}</div>${mode!=='quick'?bar(k+1,5):''}<h2>${skills[k]}</h2>${body}<div role=status id=feedback></div>${explain(id)}</div>`,mode==='quick'?1:0)
+ set(`<div class=panel><div class=row><small>${levels[l]} · ${title}</small>${btn('خروج ×',mode==='writingReview'?'review(historyFilter)':mode==='personal'?'myQuestions()':mode==='quick'?'gym()':'world('+l+')','link')}</div>${mode!=='quick'&&mode!=='writingReview'?bar(k+1,5):''}<h2>${skills[k]}</h2>${body}<div role=status id=feedback></div>${explain(id)}</div>`,mode==='quick'?1:0)
  if(k===2)tiles();if(k===4)prepareSpeech()
  if(k!==2){player.preload='auto';player.src=fileFor(id,k===0?1:2)}
 }
@@ -666,11 +866,10 @@ function say(i,n,rate=1,total=1){
  run()
 }
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9_ ]/g,' ').trim().replace(/ +/g,' ')
-function writeCheck(){let v=norm($('#reply').value);if(!v)return;check(v===norm(answer));if(!locked){let a=norm(answer).split(' '),p=a.findIndex((x,i)=>v.split(' ')[i]!==x);$('#feedback').textContent+=p<0?' احذف الكلمات الزائدة.':' راجع الكلمة رقم '+(p+1)+'، تبدأ بحرف '+a[p][0]}}
 function check(ok,el){
  if(locked)return
  if(!ok){missed=true;if(id<36&&!s.errors.includes(id))s.errors.push(id);save();if(el)el.style.borderColor='#ec8c86';$('#feedback').textContent='حاول مرة ثانية. راجع التلميح إذا احتجت.';return}
- stopAudio();locked=true;$('.panel').innerHTML='<small>✓　كفو، صح عليك</small><div class=en>'+answer+'</div>'+data[id][3]+'<p>'+data[id][4]+'</p>'+btn('التالي　←',mode==='quick'||step===4?'finish()':'advance()','primary')
+ stopAudio();locked=true;$('.panel').innerHTML='<small>✓　كفو، صح عليك</small><div class=en>'+answer+'</div>'+data[id][3]+'<p>'+data[id][4]+'</p>'+(mode==='writingReview'?btn('رجوع لسجلّ الكتابة','review(historyFilter)','primary'):btn('التالي　←',mode==='quick'||step===4?'finish()':'advance()','primary'))
 }
 let speechPack,loading,selected='',useLocal=false,wins=0
 const nativeSpeech=()=>window.SpeechRecognition||window.webkitSpeechRecognition
