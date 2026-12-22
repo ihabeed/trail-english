@@ -51,7 +51,7 @@ html{background-color:#16152a;color-scheme:dark;overscroll-behavior-y:none}body{
 #heard:empty:before{content:'كلامك بيظهر هنا'}
 #heard.unclear{border-color:#ad8a6c;color:#e3d3bf}
 #reply[aria-invalid=true]{border-color:#ff8b98}.entry{border-bottom:1px solid #55445e;padding:2px 0 12px}.entry summary{color:#fff1df}.entry time{display:block;font-size:13px;color:#b8b2d1}.retry{color:#ffb1b9}.good{color:#ffdc9b}.diff{color:#fff3e5;padding:10px 12px;background:#111426;border-radius:10px;font-size:19px;text-align:left;overflow-wrap:anywhere;margin:6px 0 12px}.diff mark{color:#ffb9b9;background:#582d43;border-radius:4px;padding:2px;text-decoration:underline}.correction{color:#ffdfc8}.correction ul{padding-inline-start:20px}.correction li{margin:6px 0}.correction bdi{color:#fff;font-weight:bold}.yourAnswer{margin:14px 0}.entry[open]{padding-inline:4px}.entry>div[lang=en]{margin:9px 0}
-</style>
+.study-hubs,.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.study-hubs .card{padding:17px;min-height:76px;background:linear-gradient(145deg,#453044,#26243f);font-size:17px}.study-hubs .card:before{display:none}.vocab-alphabet{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;direction:ltr}.panel button.vocab-letter{display:flex;flex-direction:column;align-items:center;margin:0;padding:8px;min-height:72px}.vocab-letter bdi{font:700 23px/1.3 Arial}.vocab-letter small{font-size:13px}.vocab-cue{padding:20px;border-radius:12px;text-align:center;font-size:24px;background:#202044;color:#ffd09f}.grammar-prep h1,.grammar-library h1{font-size:clamp(25px,4vw,35px)}.grammar-prep h3,.grammar-reference h3{font-size:18px;color:#ffdfb3;margin:18px 0 6px}.grammar-prep .grammar-reference h3:first-child{display:none}.grammar-examples,.grammar-contractions{margin:14px 0;border-radius:12px;border:1px solid #51445e;background:#151429;padding:12px}.grammar-examples>div,.grammar-contractions>div{padding:8px 0;border-bottom:1px solid #403855}.grammar-examples>div:last-child,.grammar-contractions>div:last-child{border-bottom:0}.grammar-examples bdi,.grammar-contractions bdi{display:block;text-align:left;font-weight:bold;color:#ffe3c6;font-size:17px}.grammar-examples p,.grammar-contractions p{margin:4px 0;color:#e3deed;font-size:14px}.grammar-wrong{border-color:#ff8b98;color:#ffcdd1}#grammarFeedback{color:#ffdfa5;margin:10px 0;min-height:26px}.grammar-prep .guide .grammar-reference{display:none}.skillRoute{background:#201e35;border:1px solid #52415d;border-radius:16px;padding:16px;margin:14px 0}.trailSkillChoice{display:block;text-align:left;overflow-wrap:anywhere;min-height:50px}.skillResult{padding:10px 3px;border-bottom:1px solid #49405b}.skillRoute textarea,.translation-box textarea{width:100%;max-width:100%;min-height:112px;resize:vertical;border:1px solid #52415d;background:#121426;color:#fff;border-radius:12px;padding:12px;font:18px/1.55 Arial;overflow-wrap:anywhere}.skillRoute textarea:focus,.translation-box textarea:focus{outline:2px solid #ffca9f;outline-offset:2px}</style>
 <header><strong dir=ltr><svg viewBox="0 0 42 38"><path fill="#ffca9f" d="M0 34L17 4l8 14 5-8 12 24H23l-6-11-6 11z"/><path fill="#0e1222" d="M11 22l6-11 6 11-6-4z"/></svg>Trail <em>English</em></strong><nav></nav><div class=stats></div></header><main></main><footer>Trail English　·　<span id=status>جارٍ التحميل</span></footer>
 <script>
 const levels=['A1','A2','B1','B2','C1','C2'],names=['مخيّم البداية','محطة القطار','مدينة الأضواء','استوديو البث','قمّة الابتكار','مجلس الرحّالة']
@@ -133,19 +133,18 @@ function personalize(){
  }
  if(p.age)add(36,'age','عمرك','How old are you?','I am '+numberWord(+p.age)+' years old.','عمري '+p.age+' سنة.','نستخدم I am للتعبير عن العمر. اكتب الرقم بالحروف.',+p.age>=10&&+p.age<=40?p.age:null,numberWord(+p.age)+' years old')
  if(p.city)add(37,'city','مدينتك','Where do you live?','I live in '+p.city+'.','أسكن في '+p.city+'.','نستخدم in مع المدن.',['mecca','makkah','jeddah','riyadh'].includes(p.city.toLowerCase())?'city-'+p.city.toLowerCase():null,p.city)
- if(Object.hasOwn(picks,p.hobby)){const [en,ar]=picks[p.hobby];add(38,'hobby','هوايتك','What do you do for fun?','I enjoy '+en+'.','أستمتع بـ'+ar+'.','بعد enjoy نستخدم فعلًا ينتهي بـ ing.',['gaming','reading','swimming','football'].includes(p.hobby)?'hobby-'+p.hobby:null,en)}
- if(p.food)add(39,'food','أكلتك المفضلة',"What's your favorite food?",'My favorite food is '+p.food+'.','أكلتي المفضّلة '+p.food+'.','favorite تعني المفضّل.',['pizza','kabsa'].includes(p.food.toLowerCase())?'food-'+p.food.toLowerCase():null,p.food)
+
+
 }
 function editProfile(){
  const p=s.profile||{}
  const field=(key,label,ph)=>`<label>${label}<input dir=ltr name="${key}" maxlength=32 pattern="[A-Za-z][A-Za-z ']{0,31}" title="اكتبها بالحروف الإنجليزية" placeholder="${ph}" value="${p[key]||''}"></label>`
- set(`<form id=profile class=panel><small>حسابك · ${username}</small><h2>عرّفنا عليك</h2><p>كل الخانات اختيارية. اكتب الاسم والمدينة والأكلة بالإنجليزية عشان تتدرّب عليها. تنحفظ إجاباتك في حسابك وتقدر تمسح أي خانة وتحفظ.</p>
+ set(`<form id=profile class=panel><small>حسابك · ${username}</small><h2>عرّفنا عليك</h2><p>اختر مستواك، واكتب اسمك والمدينة بالإنجليزية إذا ودّك. تنحفظ إجاباتك بحسابك.</p>
  ${field('name','اسمك في الدروس',firstName)}
  <label>أنت من وين؟<select name=country><option value="">بدون تحديد</option>${countries.map(c=>`<option value="${c}" ${p.country===c?'selected':''}>${arRegion.of(c)} · ${enRegion.of(c)}</option>`).join('')}</select></label>
  <label>كم عمرك؟<input type=number inputmode=numeric min=2 max=119 name=age placeholder="18" value="${p.age||''}"></label>
  ${field('city','في أي مدينة ساكن؟','Makkah')}
- <label>وش هوايتك؟<select name=hobby><option value="">بدون تحديد</option>${Object.entries(picks).map(([k,v])=>`<option value="${k}" ${p.hobby===k?'selected':''}>${v[1]}</option>`).join('')}</select></label>
- ${field('food','وش أكلتك المفضلة؟','Kabsa')}
+ <label>مستواك بالإنجليزية<select name=level required>${levelOptions(pathLevel())}</select></label>
  <p class=muted>جهازك ممكن يستخدم خدمة النطق عشان يقرأ إجاباتك. إذا ودّك، استخدم اسم مستعار.</p><button class=primary>حفظ وتخصيص الأسئلة</button><button type=button class=link onclick="home()">الرجوع للمغامرات</button><div id=notice role=status></div></form>`)
  $('#profile').onsubmit=async e=>{
  e.preventDefault();const f=e.target,values=Object.fromEntries(new FormData(f))
@@ -154,7 +153,7 @@ function editProfile(){
  const old=s.profile;s.profile=values;personalize();f.querySelector('.primary').disabled=true
  save();await queue
  if(unsaved){s.profile=old;personalize();f.querySelector('.primary').disabled=false;$('#notice').textContent='ما قدرنا نحفظ معلوماتك. حدّث الصفحة وجرّب مرّة ثانية.'}
- else if(f.isConnected)myQuestions()
+ else if(f.isConnected)routePath(values.level)
  }
 }
 function myQuestions(){
@@ -292,7 +291,7 @@ function enter(a){
  username=a.name;revision=a.rev;s=a.s||{done:[],errors:[],daily:{},next:0}
  personalize()
  note('تقدّمك مرتبط بحساب '+username)
- home()
+ if(!pathLevel())pathSetup(false);else home()
  }
 function offerImport(){
  try{if(!s.done.length&&localStorage.trail&&JSON.parse(localStorage.trail).done?.length){
@@ -315,8 +314,8 @@ function set(html,n=0){
 const slots=l=>Array.from({length:6},(_,i)=>l*6+i),count=l=>slots(l).filter(i=>s.done.includes(i)).length,bar=(v,m)=>`<progress value="${v}" max="${m}"></progress>`
 function home(){
  let a=s.next,l=Math.floor(a/6)
- set(`<div class=row style="margin-bottom:12px"><small>هلا، <bdi>${firstName}</bdi></small>${btn('أسئلة عنّي','myQuestions()')}${btn('حسابي','manage()','link')}</div><section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية يا '+firstName+'.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
- <div class=row><h2>خريطة الرحلة</h2><span class=muted>${s.done.length} من 36 مهمة</span></div><div class=grid>${names.map((x,i)=>btn(`<div class=row><i>${levels[i]}</i><span class=muted>${count(i)} / 6 مهام</span></div><h2>${x}　<span style="float:left">←</span></h2>${bar(count(i),6)}`,'world('+i+')','card')).join('')}</div>`)
+ set(`<div class=row style="margin-bottom:12px"><small>هلا، <bdi>${firstName}</bdi></small>${btn('أسئلة عنّي','myQuestions()')}${btn('حسابي','manage()','link')}</div><section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية يا '+firstName+'.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${pathLevel()==='pre'&&!s.done.length?btn('ابدأ من الصفر','TrailVocab.foundation()','primary'):btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
+ <h2>مسارات التعلّم</h2><div class=study-hubs>${btn('🔤 من الصفر · الحروف والأصوات','TrailVocab.foundation()','card')}${btn('📖 منهج القواعد · 52 درسًا','grammarLibrary('+l+')','card')}${btn('🧠 المفردات وألعاب المراجعة','TrailVocab.open()','card')}${btn('🎧 مختبر المواقف والمهارات','trailSkillsHome()','card')}${btn('🌐 المترجم المحلي','TrailTranslator.open()','card')}</div><p class=muted>خريطة المغامرات الحالية تضم 36 مهمة تطبيقية. إنها تدريبات ضمن البرنامج، وليست دليلًا على إتقان المستوى كاملًا.</p><div class=row><h2>خريطة الرحلة</h2><span class=muted>${s.done.length} من 36 مهمة</span></div><div class=grid>${names.map((x,i)=>btn(`<div class=row><i>${levels[i]}</i><span class=muted>${count(i)} / 6 مهام</span></div><h2>${x}　<span style="float:left">←</span></h2>${bar(count(i),6)}`,'world('+i+')','card')).join('')}</div>`)
  art();offerImport()
 }
 function art(c=$('canvas'),strip=false){
@@ -341,7 +340,7 @@ function art(c=$('canvas'),strip=false){
  for(let j=0;j<9;j++)rect(78+j,145-j,15-1.5*j,1,j<6?'#fff490':'#ff7243')
  for(let j=0;j<28;j++)rect(56+r()*120,151+r()*17,2,1,'#935161')
 }
-function world(l){set(`<div class=panel>${btn('→ الخريطة','home()','link')}<h2>${levels[l]} · ${names[l]}</h2>${slots(l).map((i,k)=>btn((s.done.includes(i)?'✓　':(k+1)+'　')+data[i][0]+(k===5?'　✦ تحدّي المرحلة':''),'start('+i+')')).join('')}</div>`)}
+function world(l){set(`<div class=panel>${btn('→ الخريطة','home()','link')}<h2>${levels[l]} · ${names[l]}</h2>${btn('قواعد المستوى','grammarLibrary('+l+')')}${btn('مفردات المستوى','TrailVocab.list('+l+')')}${btn('تدريب واقعي','trailSkillsStart('+2*l+')','primary')}${slots(l).map((i,k)=>btn((s.done.includes(i)?'✓　':(k+1)+'　')+data[i][0]+(k===5?'　✦ تحدّي المرحلة':''),'start('+i+')')).join('')}</div>`)}
 const skills=['فهم الحوار','الاستماع','ترتيب الكلمات','الكتابة','النطق الأمريكي']
 function gym(l=level){level=l;set(`<div class=panel><h2>تدريب سريع</h2><p>اختر مستواك والمهارة اللي ودّك تتدرّب عليها، وبنعطيك موقف عشوائي.</p><div class=grid>${levels.map((x,i)=>btn(x,'gym('+i+')',l===i?'selected':'')).join('')}</div><h2>المهارة</h2>${skills.map((x,i)=>btn(x,'randomTask('+i+')')).join('')}</div>`,1)}
 function randomTask(k){start(level*6+Math.floor(Math.random()*6),k,'quick')}
@@ -522,6 +521,7 @@ function writeCheck(){
  check(true)
  const model=$('.panel .en')
  model.insertAdjacentHTML('beforebegin','<div class=yourAnswer><small>إجابتك المقبولة</small><div class=diff lang=en>'+escapeText(raw)+'</div></div><small>جواب الدرس</small>')
+ model.insertAdjacentHTML('afterend',grammarContractions(raw,form,answer))
  if(/^im\b/i.test(raw))model.insertAdjacentHTML('afterend','<p>فهمنا قصدك وقبلناها. في الكتابة القياسية نكتب <bdi lang=en>I’m</bdi> بفاصلة علوية، أو <bdi lang=en>I am</bdi> كاملة. الاثنين نفس المعنى.</p>')
 }
 let historyFilter='all'
@@ -545,10 +545,11 @@ function review(filter='all'){
 }
 function reviewBy(j){review(['all','bad','ok'][j])}
 function retryWriting(i){start(i,3,'writingReview')}
-function stats(){set(`<div class=panel><h2>هدف اليوم · 3 تدريبات</h2>${bar(s.daily[day()]||0,3)}<p>أنجزت ${s.daily[day()]||0} اليوم　·　أيام النشاط ${Object.keys(s.daily).length}</p><h2>${s.done.length*50} XP</h2>كل مهمة جديدة تخلّصها تعطيك 50 نقطة.${names.map((x,i)=>`<h3>${levels[i]} · ${x}　${count(i)}/6</h3>${bar(count(i),6)}`).join('')}<p>المستويات ترتّب لك التمارين حسب الصعوبة. إذا خلّصتها ما يعني إنك أخذت شهادة إتقان.</p></div>`,3)}
+function stats(){set(`<div class=panel><h2>هدف اليوم · 3 تدريبات</h2>${bar(s.daily[day()]||0,3)}<p>أنجزت ${s.daily[day()]||0} اليوم　·　أيام النشاط ${Object.keys(s.daily).length}</p><h2>${s.done.length*50} XP</h2>كل مهمة جديدة تخلّصها تعطيك 50 نقطة.${names.map((x,i)=>`<h3>${levels[i]} · ${x}　${count(i)}/6</h3>${bar(count(i),6)}`).join('')}<p>المستويات ترتّب لك التمارين حسب الصعوبة. إذا خلّصتها ما يعني إنك أخذت شهادة إتقان.</p><h2>لوحة التعلّم</h2><p>قواعد تدربت عليها: ${Object.keys(s.grammar||{}).length} من 52 · كلمات تمت مراجعتها: ${Object.keys(s.vocab||{}).length} من 120</p>${btn('نتائج اختبارات المهارات','trailSkillsHome()')}${btn('تغيير نقطة البداية بدون مسح','pathSetup(false)')}${btn('إعادة بدء التقدم','pathSetup(true)','danger')}</div>`,3)}
 let words,chosen,answer,locked
 const shuffle=a=>{for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
-function start(i,k=0,m='story'){id=i;mode=m;step=k;missed=false;if(m==='story'){s.next=i;save()}task()}
+function start(i,k=0,m='story'){if(m==='story'||m==='personal'||m==='quick')return grammarPreview(i,k,m);beginMission(i,k,m)}
+function beginMission(i,k=0,m='story'){id=i;mode=m;step=k;missed=false;if(m==='story'){s.next=i;save()}task()}
 function advance(){step++;task()}
 const notes=[
  [
@@ -809,7 +810,7 @@ function explain(i){
  <h3>وش يقصد بالسؤال؟</h3><div class=phrase lang=en>${q}</div><p>${question}</p>
  <h3>كيف ترد؟</h3><div class=phrase lang=en>${a}</div><p>${ar}</p>
  <h3>نفهمها جزء جزء</h3><dl>${rows.map(([word,meaning])=>`<div><dt lang=en>${word}</dt><dd>${meaning}</dd></div>`).join('')}</dl>
- <h3>ترتيب الجملة</h3><p>${syntax}</p>
+ <h3>ترتيب الجملة</h3><p>${syntax}</p>${grammarReference(i)}
  <div class=context><h3>حسب الموقف</h3><p>${context.replaceAll('@',firstName)}</p></div></details>`
 }
 function task(){
@@ -1173,6 +1174,308 @@ function finish(){
  if(!quick){if(fresh)s.done.push(id);if(!missed)s.errors=s.errors.filter(i=>i!==id);s.next=Array.from({length:36},(_,i)=>(i+id+1)%36).find(i=>!s.done.includes(i))??0}
  save();set('<div class=panel><small>✦　'+(!quick&&fresh?'50 XP +':'تم التدريب')+'</small><h1>كفو، صح عليك!</h1><div class=en>'+answer+'</div><p>'+data[id][3]+'</p>'+btn(quick?'تدريب ثاني':'المهمة التالية',quick?'randomTask('+step+')':'start(s.next)','primary')+btn('الخريطة','home()','link')+'</div>',quick?1:0)
 }
+const grammarUnits=`التعريف والضمائر|I مع am، وyou/we/they مع are، وhe/she/it مع is. في الإنجليزية فعل الربط لازم.|I am ready. = أنا جاهز. / She is ready. = هي جاهزة.|I ___ Ahmed.|am;is;are|مع I نستخدم am.
+السؤال عن المكان والأصل|Where تعني أين؛ نضع am/is/are قبل الفاعل. from للأصل وin للمكان.|Where are you? = وينك؟ / Where are you from? = من وين أنت؟|Where ___ you from?|are;am;is|you يأخذ are.
+It is وأدوات التعريف|it ضمير مفرد؛ it's اختصار it is هنا. a/an لمفرد غير محدد، the للمحدد، an قبل صوت علّة.|This is a tent. = هذه خيمة. / The tent is near the lake. = الخيمة قرب البحيرة.|I see ___ apple.|an;a;any|apple تبدأ بصوت علّة.
+الطلبات والكميات|I like أحب عمومًا، I would like ودي الآن بأدب. some كمية غير محددة، bread غير معدود.|I like tea. = أحب الشاي. / I'd like some tea. = ودي بشاي.|I'd like ___ bread.|some;a;an|bread غير معدود.
+الجو والأمر|It is في وصف الجو والوقت. الأمر يبدأ بفعل مجرد؛ الصفة قبل الاسم أو بعد be.|It is cold. = الجو بارد. / Bring a jacket. = جيب جاكيت.|___ cold outside.|It is;They are;I am is|نستخدم It is للجو.
+المضارع البسيط|للعادات والمواعيد. he/she/it يأخذ s، do/does للسؤال وat مع الساعة.|We leave at six. = نطلع الساعة ستة. / When does she leave? = متى تطلع؟|When does he ___?|leave;leaves;left|بعد does الفعل الأساسي.
+can وcould|can للقدرة والإذن؛ could للطلب بأدب، ثم فعل مجرد.|Can I buy a ticket? = أقدر أشتري تذكرة؟ / Could you help? = ممكن تساعد؟|Could you ___ me?|help;to help;helping|بعد could فعل مجرد.
+المفرد والجمع|a/an للمفرد المعدود، s/es للجمع، or تربط الخيارين.|A ticket, please. = تذكرة لو سمحت. / Two tickets, please. = تذكرتين.|Two ___, please.|tickets;ticket;a ticket|Two للجمع.
+القدرة والإذن|can قد تعني قدرة أو إذن حسب السياق. can't عدم قدرة أو منع.|You can sit here. = تقدر تجلس هنا. / Can you swim? = تعرف تسبح؟|You can ___ here.|sit;to sit;sits|بعد can فعل مجرد.
+which وshould|which للاختيار بين أشياء محددة، what سؤال عام. should للنصيحة.|Which bus should I take? = أي باص أركب؟ / You should wait. = الأفضل تنتظر.|Which train should I ___?|take;takes;to take|بعد should فعل مجرد.
+الماضي البسيط|الأفعال المنتظمة ed والشاذة مثل lose→lost. did للسؤال أو النفي ثم الفعل الأساسي.|I lost my bag. = ضيعت شنطتي. / Did you lose it? = ضيعتها؟|Did you ___ your bag?|lose;lost;loses|did هي علامة الماضي.
+المضارع المستمر|am/is/are + ing لحدث مستمر أو وضع مؤقت.|The train is running late. = القطار متأخر. / We are waiting. = إحنا ننتظر.|They ___ waiting now.|are;is;do|they يأخذ are.
+الماضي مع وقت محدد|yesterday وlast night تدلان على وقت منتهٍ، فنستعمل الماضي البسيط.|I booked a room yesterday. = حجزت غرفة أمس.|Yesterday, I ___ a room.|booked;book;have booked|yesterday وقت انتهى.
+المضارع التام|have/has + التصريف الثالث لخبرة أو حدث له صلة بالحاضر دون تحديد وقت منتهٍ.|Have you ever been here? = قد جيت هنا؟ / I've never visited. = ما قد زرت.|She has never ___ here.|been;be;was|been تصريف ثالث من be.
+الشرط المفتوح|if + مضارع بسيط، ثم نتيجة بـ will أو أمر أو نصيحة.|If you like fish, try the salmon. = إذا تحب السمك جرب السلمون.|If you ___ fish, try this meal.|like;will like;liked|في الشرط المفتوح المضارع.
+المستقبل|will للقرار أو التوقع؛ going to للخطة أو النية.|We'll visit tomorrow. = بنزور بكرة. / We're going to visit. = ناوين نزور.|We will ___ the museum.|visit;to visit;visiting|بعد will فعل مجرد.
+الماضي المستمر|was/were + ing لحدث مستمر في الماضي؛ الماضي البسيط لحدث وقع أثناءه.|I was reading when you called. = كنت أقرأ يوم اتصلت.|I ___ reading when you called.|was;were;did|I مع was.
+جمل الزمن|until بمعنى لين، when وقت حدوث شيء. المستقبل في جمل الزمن مع المضارع البسيط عادة.|I'll call when I arrive. = بدق عليك يوم أوصل.|Go straight until you ___ the bridge.|reach;will reach;reaching|نستخدم المضارع بعد until هنا.
+الاحتمال|might/may/could للاحتمال. too much لغير المعدود وtoo many لجمع معدود.|We might be using too much data. = يمكن نستهلك بيانات كثيرة.|It might ___ raining.|be;is;being|بعد might فعل مجرد.
+أفعال تتبعها ing|keep/enjoy/avoid بعدها ing غالبًا. want/decide بعدها to + فعل.|I enjoy reading. = أستمتع بالقراءة. / I want to read. = أبي أقرأ.|He keeps ___ mistakes.|making;to make;make|بعد keep نستخدم ing.
+التفضيل|would rather + فعل مجرد؛ would prefer + to + فعل.|I'd rather leave. = أفضّل أطلع. / I'd prefer to wait. = أفضّل أنتظر.|I'd rather ___ now.|leave;to leave;leaving|would rather بلا to.
+الشرط الثالث|if + had + التصريف الثالث؛ would have + التصريف الثالث لشيء افتراضي في الماضي.|If I'd known, I would've called. = لو كنت أدري كان دقيت.|If I had known, I would have ___.|called;call;calling|بعد would have التصريف الثالث.
+الكلام المنقول|will تتحول كثيرًا إلى would عند نقل كلام ماضٍ؛ نستخدم ترتيب خبري في السؤال المنقول.|She said she'd be here. = قالت إنها بتكون هنا.|She said she ___ arrive later.|would;will to;would to|would يناسب نقل الوعد.
+التعارض والربط|although/even though تتبعها جملة كاملة؛ لا نجمع although وbut في نفس الربط القياسي.|Although views fell, sales rose. = رغم انخفاض المشاهدات زادت المبيعات.|___ she was tired, she finished.|Although;Because of;Despite of|although تتبعها جملة.
+التركيز باستخدام what|What matters most تعني أهم شيء؛ نستخدم ترتيب خبري بعد how في الجملة غير المباشرة.|What I need is a break. = اللي أحتاجه استراحة.|What I need ___ a break.|is;are;do|الجملة الاسمية تعامل كمفرد هنا.
+الترجيح والنفي|unlikely غير مرجح؛ can't = cannot. entirely ظرف يعدّل الفعل.|It's unlikely, but we can't dismiss it. = مو مرجح لكن ما نقدر نستبعده.|We can't ___ it.|dismiss;dismisses;to dismiss|بعد can't فعل مجرد.
+القلب النحوي|بعد Only then/Only after في الأسلوب الرسمي نقدّم المساعد على الفاعل.|Only then did we realize. = وقتها بس استوعبنا.|Only then ___ we realize.|did;we did;was|did ثم الفاعل والفعل.
+الشرط الافتراضي الرسمي|Were + subject + to + verb بديل رسمي عن If subject were to.|Were she to arrive, we'd begin. = لو وصلت، بنبدأ.|Were she to arrive, we ___ begin.|would;will to;had|جواب الشرط الافتراضي would.
+whether والأسئلة غير المباشرة|whether بمعنى هل/ما إذا؛ نستخدم ترتيب خبري فاعل ثم فعل.|I wonder whether she's ready. = أتساءل هل هي جاهزة.|I wonder whether she ___ ready.|is;does;be|الترتيب she is.
+الطلب الرسمي والمبني للمجهول|insist/recommend + that قد تتبعها صيغة الفعل الأساسية؛ be + التصريف الثالث للمجهول.|They insisted that it be documented. = أصرّوا يتوثق.|They demanded that it be ___.|changed;change;changing|بعد be للمجهول تصريف ثالث.
+المصادر|to أو ing قد تجعل الفعل عبارة اسمية؛ understatement وصف أقل من الحقيقة.|To say it's easy would be misleading. = إن قلنا سهل بنضلل.|To say it was easy ___ be misleading.|would;would to;has to could|بعد would فعل مجرد.
+التوازي|rather than تربط بدائل متوازية: اسم مع اسم أو فعل مع فعل.|Quality rather than quantity. = الجودة بدل الكمية.|He focused on quality rather ___ quantity.|than;then;that|rather than تركيب ثابت.
+التنازل الرسمي|يمكن تقديم الصفة قبل though مع ترتيب خبري.|Difficult though it was, we finished. = رغم صعوبته خلصنا.|Difficult though it ___, we finished.|was;did;were|it يأخذ was.
+جملة التركيز|It is/was + العنصر المهم + that/who + البقية.|It was Ahmed who helped us. = أحمد هو اللي ساعدنا.|It was the shortcut ___ delayed us.|that;what;whose|that تربط العنصر.
+without وing|without حرف جر؛ بعده فعل بـ ing.|She left without saying goodbye. = طلعت دون ما تودع.|He left without ___ goodbye.|saying;say;to say|بعد without فعل ing.
+المقارنة والتوكيد|far/much more تقوي المقارنة وthan تقدم الطرف الثاني.|It was far more useful than expected. = كان أفيد بكثير من المتوقع.|It was far ___ useful than expected.|more;most;much|far more + صفة.
+العمر|نقول I am + رقم + years old، وليس I have عمر.|I am eighteen years old. = عمري ثمانطعش.|She ___ eighteen years old.|is;has;are|she يأخذ is.
+مكان السكن|live + in + مدينة؛ does للسؤال عن he/she.|I live in Makkah. = أسكن مكة.|Where does he ___?|live;lives;living|بعد does فعل مجرد.
+الهوايات|enjoy يتبعها اسم أو ing، وlike قد تتبعها ing أو to.|I enjoy swimming. = أحب السباحة.|I enjoy ___ football.|playing;to play;play|enjoy + ing.
+الملكية|my/your/his/her قبل الاسم؛ favorite المفضل.|My favorite food is kabsa. = أكلتي المفضلة كبسة.|My favorite food ___ rice.|is;are;am|food مفرد غير معدود.
+الضمائر الشخصية|I/he/she/we/they فاعل؛ me/him/her/us/them مفعول، mine ملكية مستقلة.|She helps me. = هي تساعدني. / This is mine. = هذا حقي.|Sara helps ___.|me;I;my|بعد helps ضمير مفعول.
+الإشارة والكميات|this/these للقريب، that/those للبعيد. many لجمع معدود وmuch لغير المعدود.|These are books. = هذي كتب. / A little water. = شوي موية.|How ___ books are there?|many;much;little|books جمع معدود.
+المقارنة والتفضيل|er/est للصفات القصيرة غالبًا؛ more/most للطويلة. good→better→best.|This hotel is cheaper. = هالفندق أرخص.|This hotel is ___ than that one.|cheaper;cheapest;more cheap|cheap قصيرة.
+الماضي التام|had + التصريف الثالث لحدث سبق حدثًا ماضيًا.|I had eaten before he arrived. = أكلت قبل وصوله.|When I arrived, she had ___.|left;leave;leaving|had + التصريف الثالث.
+المضارع التام المستمر|have/has been + ing؛ since للبداية وfor للمدة.|I've been studying for two hours. = لي ساعتين أدرس.|I have been studying ___ two hours.|for;since;at|for للمدة.
+المستقبل المستمر والتام|will be + ing لحدث مستمر مستقبلًا؛ will have + التصريف الثالث لحدث سيكتمل.|By eight, I'll have finished. = عند ثمانية بكون خلصت.|By tomorrow, I will have ___ the book.|finished;finish;finishing|will have + التصريف الثالث.
+الشرط الصفري والثاني|if + مضارع ثم مضارع للحقائق؛ if + ماضٍ، ثم would للفرض البعيد.|If I had time, I would travel. = لو عندي وقت كان سافرت.|If I had time, I ___ travel.|would;will to;did|فرض غير حقيقي.
+المبني للمجهول|be بالزمن المناسب + التصريف الثالث؛ نركز على الفعل لا الفاعل.|The room was cleaned. = تنظفت الغرفة.|The room was ___ yesterday.|cleaned;clean;cleaning|بعد was للمجهول تصريف ثالث.
+الجمل الموصولة|who للأشخاص وwhich للأشياء، that بديل في جمل التحديد. غير المحددة تفصل بفواصل.|The man who helped me is here. = اللي ساعدني هنا.|The person ___ helped was kind.|who;where;when|who للشخص.
+الاستنتاج عن الماضي|must have استنتاج قوي، might have احتمال، can't have استبعاد قوي؛ ثم التصريف الثالث.|She might have forgotten. = يمكن نسيت.|She might have ___ the message.|missed;miss;missing|بعد might have التصريف الثالث.
+الشروط المختلطة|If + had + التصريف الثالث لسبب ماضٍ، ثم would + فعل لنتيجة الآن.|If I had studied, I would know now. = لو ذاكرت كان أعرف الحين.|If I had slept, I ___ feel better now.|would;will have;would have been|النتيجة الآن.
+التراكيب المختزلة|يمكن اختزال جملة الصلة إذا لم يتغير المعنى: people who are waiting→people waiting.|People waiting outside were cold. = الناس اللي تنتظر برا بردانة.|People ___ outside were waiting.|standing;stand;were standing|standing وصف مختزل.`.split('\n').map(r=>{const [title,rule,examples,question,choices,why]=r.split('|');return {title,rule,examples,question,choices:choices.split(';'),why}})
+const grammarExtraLevels=[0,0,1,1,2,2,3,3,4,4,5,5]
+function grammarLevel(i){return i>=40?grammarExtraLevels[i-40]:i>=36?0:Math.floor(i/6)}
+const contractionWords={"i'm":"I am","you're":"you are","we're":"we are","they're":"they are","i've":"I have","you've":"you have","we've":"we have","they've":"they have","i'll":"I will","you'll":"you will","he'll":"he will","she'll":"she will","it'll":"it will","we'll":"we will","they'll":"they will","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","don't":"do not","doesn't":"does not","didn't":"did not","haven't":"have not","hasn't":"has not","hadn't":"had not","couldn't":"could not","wouldn't":"would not","shouldn't":"should not","mustn't":"must not","mightn't":"might not","needn't":"need not","could've":"could have","would've":"would have","should've":"should have","might've":"might have","must've":"must have","let's":"let us"}
+function grammarContractionRows(...strings){
+ const rows=new Map()
+ for(const str of strings){const words=String(str||'').match(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)||[];words.forEach((original,i)=>{
+ const w=original.replaceAll('’',"'").toLowerCase(),next=(words[i+1]||'').toLowerCase();let full=contractionWords[w],note=''
+ if(!full&&/^(i|you|he|she|it|we|they|that|who)'d$/.test(w)){const subject=w.split("'")[0].replace(/^i$/,'I');if(/^(known|been|gone|done|seen|had|taken|written|eaten|left|made|found|said|heard|thought)$/.test(next)||next.endsWith('ed')){full=subject+' had';note='هنا قبل التصريف الثالث؛ وقد تعني '+subject+' would قبل الفعل الأساسي.'}else if(/^(like|rather|prefer|have|be|go|call|record|postpone|arrive|come|leave|say|want|help|improve|begin|try|take|love)$/.test(next)){full=subject+' would';note='هنا قبل الفعل الأساسي؛ وقد تعني '+subject+' had قبل التصريف الثالث.'}else{full=subject+' would / '+subject+' had';note='would قبل الفعل الأساسي، وhad قبل التصريف الثالث؛ السياق يحدد.'}}
+ if(!full&&/^(he|she|it|that|there|here|what|who|where|when|why|how|name|tent|train)'s$/.test(w)){const subject=w.split("'")[0];if(/^(been|gone|done|seen|taken|made|had|written|eaten|finished)$/.test(next)||next.endsWith('ed')){full=subject+' has / '+subject+' is';note='قد تكون has مع التصريف الثالث، أو is مع صفة أو المبني للمجهول.'}else if(/^(your|my|the|a|an|cold|near|unlikely|free|close|next|late|many|much|ready)$/.test(next)||next.endsWith('ing')){full=subject+' is';note='وقد تعني has في المضارع التام.'}else{full=subject+' is / '+subject+' has';note='is للربط والوصف، وhas في المضارع التام؛ السياق يحدد.'}}
+ if(full)rows.set(w+'|'+full,[original,full,note])})}return [...rows.values()]
+}
+function grammarContractions(...strings){const rows=grammarContractionRows(...strings);return rows.length?'<div class=grammar-contractions><h3>نفكّ الاختصارات</h3>'+rows.map(([short,full,note])=>'<div><bdi lang=en>'+escapeText(short)+' = '+escapeText(full)+'</bdi>'+(note?'<p>'+escapeText(note)+'</p>':'')+'</div>').join('')+'</div>':''}
+function grammarExamples(u){return '<div class=grammar-examples>'+u.examples.split(' / ').map(example=>{const [en,ar]=example.split(' = ');return '<div><bdi lang=en>'+escapeText(en)+'</bdi><p>'+escapeText(ar||'')+'</p></div>'}).join('')+'</div>'}
+function grammarReference(i){const u=grammarUnits[i];if(!u)return '';const [,q,a]=data[i]||[];return '<div class=grammar-reference><h3>قاعدة الدرس · '+escapeText(u.title)+'</h3><p>'+escapeText(u.rule)+'</p>'+grammarExamples(u)+grammarContractions(q,a,u.examples,u.question)+'</div>'}
+let grammarRoute=null,grammarPassed=false
+function grammarPreview(i,k=0,m='story'){
+ const u=grammarUnits[i];if(!u||(!data[i]&&m!=='grammar')){beginMission(i,k,m);return}
+ level=grammarLevel(i);grammarRoute={i,k,m};grammarPassed=false
+ const choices=shuffle(u.choices.map((label,n)=>({label,n})))
+ const back=m==='personal'?'myQuestions()':m==='quick'?'gym()':m==='grammar'?'grammarLibrary('+level+')':'world('+level+')'
+ set('<div class="panel grammar-prep"><div class=row><small>'+levels[level]+' · قبل التدريب</small>'+btn('رجوع',back,'link')+'</div><h1>'+escapeText(u.title)+'</h1><p>نفهم القاعدة والكلمات أول، ثم نتدرّب عليها في الموقف.</p>'+grammarReference(i)+(data[i]?explain(i).replace('<details class=guide>','<details class=guide open>').replace('<summary>تلميح وشرح</summary>','<summary>معاني الكلمات وصياغة الجملة</summary>'):'')+'<h2>جرّب القاعدة</h2><div class=en>'+escapeText(u.question)+'</div><div id=grammarChoices>'+choices.map(x=>btn('<span lang=en>'+escapeText(x.label)+'</span>','grammarAnswer('+x.n+',this)')).join('')+'</div><div role=status id=grammarFeedback></div>'+btn(m==='grammar'?'القاعدة التالية':'ابدأ التطبيق','grammarContinue()','primary')+'</div>',m==='quick'?1:0)
+ $('.grammar-prep .primary').disabled=true
+}
+function grammarAnswer(choice,el){if(!grammarRoute||grammarPassed)return;const u=grammarUnits[grammarRoute.i];if(choice!==0){el.classList.add('grammar-wrong');$('#grammarFeedback').textContent='مو هذي. '+u.why+' جرّب مرة ثانية.';return}grammarPassed=true;s.grammar=s.grammar||{};s.grammar[grammarRoute.i]=Date.now();save();el.classList.add('selected');$('#grammarFeedback').textContent='صح عليك! '+u.why;$('#grammarChoices').querySelectorAll('button').forEach(el=>el.disabled=true);$('.grammar-prep .primary').disabled=false}
+function grammarContinue(){if(!grammarPassed||!grammarRoute)return;const {i,k,m}=grammarRoute;grammarRoute=null;if(m==='grammar'){const l=grammarLevel(i),ids=[...slots(l),...grammarExtraLevels.flatMap((x,j)=>x===l?[j+40]:[])],next=ids[ids.indexOf(i)+1];if(next!==undefined)grammarPreview(next,0,'grammar');else grammarLibrary(l<5?l+1:l)}else beginMission(i,k,m)}
+function grammarLibrary(l=0){level=l;set('<div class="panel grammar-library">'+btn('→ الخريطة','home()','link')+'<h1>منهج القواعد</h1><p>تعلّم القاعدة بالأمثلة والمعاني، ثم جرّبها بنفسك. المستويات تمشي من البداية إلى التراكيب المتقدمة.</p><div class=grid>'+levels.map((x,i)=>btn(x,'grammarLibrary('+i+')',i===l?'selected':'')).join('')+'</div><h2>'+levels[l]+' · '+names[l]+'</h2>'+[...slots(l),...grammarExtraLevels.flatMap((x,j)=>x===l?[j+40]:[])].map((i,k)=>btn((k+1)+'　'+escapeText(grammarUnits[i].title),'grammarPreview('+i+',0,\'grammar\')')).join('')+'</div>')}
+
+const trailVocabularyData=[
+`hello|مرحبًا|Hello, my name is Sara.
+goodbye|مع السلامة|Goodbye, see you tomorrow.
+please|من فضلك|Water, please.
+thank you|شكرًا لك|Thank you for your help.
+name|اسم|What is your name?
+family|عائلة|My family lives in Makkah.
+friend|صديق|She is my friend.
+house|منزل|This is my house.
+room|غرفة|The room is small.
+water|ماء|I drink water.
+food|طعام|The food is ready.
+work|عمل|I go to work.
+school|مدرسة|The school is near my house.
+today|اليوم|I am busy today.
+tomorrow|غدًا|See you tomorrow.
+early|مبكرًا|We wake up early.
+near|قريب من|The bank is near the station.
+open|مفتوح|The shop is open.
+help|مساعدة|I need help.
+understand|يفهم|I understand the question.`,
+`appointment|موعد|I have a doctor's appointment.
+available|متاح|Is this seat available?
+borrow|يستعير|Can I borrow your pen?
+lend|يُعير|Can you lend me a book?
+choose|يختار|Choose the blue shirt.
+compare|يقارن|Compare the two prices.
+crowded|مزدحم|The bus is crowded.
+delayed|متأخر عن الموعد|Our train is delayed.
+directions|إرشادات الطريق|Can you give me directions?
+enough|كافٍ|We have enough time.
+explain|يشرح|Please explain the word.
+forget|ينسى|Don't forget your keys.
+improve|يحسّن|I want to improve my English.
+instead|بدلًا من ذلك|Let's walk instead.
+invite|يدعو|They invite us to dinner.
+prefer|يفضّل|I prefer tea to coffee.
+receipt|إيصال شراء|Keep your receipt.
+repair|يصلح|They repair phones here.
+return|يُرجع|I need to return this jacket.
+weather|طقس|The weather is hot today.`,
+`achieve|يحقق|She worked hard to achieve her goal.
+although|مع أن|Although it rained, we went out.
+avoid|يتجنب|Avoid driving when you are tired.
+benefit|فائدة|One benefit of walking is better health.
+confident|واثق|He feels more confident speaking English.
+consequence|نتيجة مترتبة|Every choice has a consequence.
+describe|يصف|Describe your first day at work.
+encourage|يشجّع|Teachers encourage students to ask questions.
+experience|تجربة|It was a useful experience.
+figure out|يكتشف الحل|We need to figure out the problem.
+goal|هدف|My goal is to speak fluently.
+manage|يتمكن من|We managed to arrive on time.
+opportunity|فرصة|This job is a great opportunity.
+participate|يشارك|Everyone can participate in the discussion.
+predict|يتوقع|It is difficult to predict the weather.
+prepare|يستعد|Prepare for the interview tonight.
+recommend|يوصي|I recommend taking the train.
+reduce|يقلّل|Turn off the light to reduce waste.
+reliable|جدير بالثقة|She is a reliable teammate.
+require|يتطلب|This task will require patience.`,
+`adapt|يتكيّف|We need to adapt to the new conditions.
+assumption|افتراض|That assumption is not supported by evidence.
+challenge|تحدٍّ|Learning a language can be a rewarding challenge.
+clarify|يوضّح|Let me clarify what I mean.
+consistent|متّسق|The results are consistent with our predictions.
+contribute|يساهم|Everyone can contribute to the project.
+debate|نقاش|They held a debate about the proposal.
+efficient|فعّال دون هدر|The new system is more efficient.
+estimate|يقدّر تقريبًا|Can you estimate the total cost?
+evaluate|يقيّم|We need to evaluate the results.
+evidence|دليل|There is no evidence for that claim.
+flexible|مرن|Our schedule is flexible.
+impact|أثر|The decision had a major impact.
+maintain|يحافظ على|Try to maintain a healthy routine.
+negotiate|يفاوض|They negotiated a better contract.
+policy|سياسة متّبعة|The company changed its policy.
+priority|أولوية|Safety is our first priority.
+relevant|ذو صلة|Please include only relevant details.
+resolve|يحلّ|We resolved the disagreement.
+significant|ملحوظ أو مهم|The study found a significant difference.`,
+`ambiguous|ملتبس|The instructions were ambiguous.
+coherent|مترابط|She presented a coherent argument.
+compelling|مقنع للغاية|The report offers compelling evidence.
+concede|يقرّ بنقطة|He conceded that the plan had weaknesses.
+constraint|قيد|Time is our main constraint.
+controversial|مثير للجدل|The decision remains controversial.
+conviction|قناعة راسخة|She expressed her conviction that change was needed.
+credible|ذو مصداقية|We need a credible source.
+deteriorate|يتدهور|The situation began to deteriorate.
+discrepancy|تباين غير متوقع|We found a discrepancy between the figures.
+distinguish|يميّز بين|Distinguish fact from opinion.
+explicit|صريح|The agreement includes explicit conditions.
+feasible|قابل للتنفيذ|Their proposal is technically feasible.
+implication|أثر ضمني|Consider the implications of your decision.
+inevitable|حتمي|Some delays were inevitable.
+justify|يبرّر|Can you justify this conclusion?
+mitigate|يخفف حدة|Better planning can mitigate the risk.
+nuance|فرق دقيق في المعنى|The translation misses an important nuance.
+substantial|كبير أو جوهري|The project requires a substantial investment.
+undermine|يقوّض|Repeated mistakes can undermine trust.`,
+`alleviate|يخفف معاناة|The measures aim to alleviate poverty.
+arbitrary|اعتباطي|The committee rejected the arbitrary limit.
+assertion|ادّعاء جازم|The author offers no support for this assertion.
+circumvent|يلتفّ على|The company tried to circumvent the regulations.
+contradictory|متناقض|The two accounts appear contradictory.
+corroborate|يؤيد بدليل مستقل|The records corroborate her account.
+dismissive|مستخفّ|His dismissive tone frustrated the team.
+disseminate|ينشر على نطاق واسع|Researchers disseminate their findings in journals.
+elusive|صعب المنال|A lasting solution remained elusive.
+equivocal|غير واضح في موقفه|Her response was deliberately equivocal.
+exacerbate|يفاقم|The shortage could exacerbate the problem.
+fallacy|مغالطة|The argument rests on a logical fallacy.
+inherent|متأصل|There are inherent limits to this method.
+meticulous|دقيق للغاية|Her meticulous notes revealed the error.
+paradox|مفارقة|The paradox is that more choice can reduce satisfaction.
+pervasive|منتشر على نطاق واسع|The influence of social media is pervasive.
+plausible|معقول ظاهريًا|That is a plausible explanation.
+relinquish|يتخلّى عن|They refused to relinquish control.
+scrutinize|يدقق بعناية|Experts scrutinized every detail of the report.
+tentative|مبدئي غير نهائي|We reached a tentative agreement.`];
+const TrailVocab=(()=>{
+const lv=['A1','A2','B1','B2','C1','C2'],D=86400000,intervals=[D,3*D,7*D,14*D,30*D,60*D];
+const words=trailVocabularyData.flatMap((block,l)=>block.trim().split('\n').map((line,i)=>{const [en,ar,ex]=line.split('|');return {key:'v1-'+lv[l].toLowerCase()+'-'+String(i).padStart(2,'0'),l,en,ar,ex};}));
+const index=Object.fromEntries(words.map((w,i)=>[w.key,i]));
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normV=x=>String(x??'').toLowerCase().normalize('NFKC').trim().replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const progress=()=>s.vocab&&typeof s.vocab==='object'&&!Array.isArray(s.vocab)?s.vocab:(s.vocab={});
+const get=w=>Object.hasOwn(progress(),w.key)?progress()[w.key]:null;
+const valid=r=>Array.isArray(r)&&r.length===4&&r.every(Number.isSafeInteger)&&r[0]>=0&&r[1]>=0&&r[1]<=6&&r[2]>=1&&r[2]<=10000&&r[3]>=0&&r[3]<=r[2];
+const isDue=(r,now)=>valid(r)&&r[0]<=now;
+function update(prev,ok,typed,now=Date.now()){const r=valid(prev)?prev:[0,0,0,0];const streak=ok?(typed?Math.min(r[1]+1,6):r[1]):0;const due=ok?(typed?now+intervals[streak-1]:Math.max(r[0],now+10*60000)):now+10*60000;const total=Math.min(10000,r[2]+1),errors=Math.min(total,r[3]+(!ok?1:0));return [due,streak,total,errors]}
+const poolFor=l=>l===-1?words:words.filter(w=>w.l===l);
+function select(l,kind,now=Date.now()){const pool=poolFor(l),due=pool.filter(w=>isDue(get(w),now)).sort((a,b)=>get(a)[0]-get(b)[0]),fresh=pool.filter(w=>!valid(get(w)));return kind==='due'?due.slice(0,10):kind==='game'?shuffle(pool).slice(0,10):[...due,...fresh].slice(0,10)}
+function audio(t){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw Error();window.speechSynthesis.cancel();const u=new window.SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;const voice=window.speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==='en-us');if(voice)u.voice=voice;u.onerror=()=>{const n=$('#vocabAudioStatus');if(n)n.textContent='ما اشتغل الصوت. حاول مرة ثانية.'};window.speechSynthesis.speak(u)}catch{const n=$('#vocabAudioStatus');if(n)n.textContent='قراءة الصوت غير متاحة على جهازك.'}}
+const audioStatus='<p class=muted id=vocabAudioStatus role=status>الصوت قراءة آلية من جهازك، وليس تقييمًا لمخارج الحروف.</p>';
+function open(){const now=Date.now(),due=words.filter(w=>isDue(get(w),now)).length,attempted=words.filter(w=>valid(get(w))).length,mastered=words.filter(w=>valid(get(w))&&get(w)[1]>=4).length;set('<div class=panel><small>محطة المفردات</small><h1>تعرّف على الكلمات واسترجعها</h1><p>تدرّبت على '+attempted+' من '+words.length+'؛ ثبّتّ '+mastered+' بالكتابة المتكررة. كل كلمة لها موعد مراجعة خاص.</p>'+btn('من الصفر: الحروف والأصوات','TrailVocab.foundation()','primary')+btn('مراجعة المستحق ('+due+')','TrailVocab.start(-1,\'due\')')+'<p class=muted>الإجابة الكتابية الصحيحة تمدّد موعد المراجعة إلى 1، 3، 7، 14، 30، 60 يومًا. الخطأ يرجع بعد عشر دقائق.</p><div class=vocab-grid>'+lv.map((x,l)=>'<div class=context><h3>'+x+' · '+poolFor(l).filter(w=>valid(get(w))).length+' / 20</h3>'+btn('تعلّم واسترجع','TrailVocab.start('+l+',\'learn\')','primary')+btn('لعبة المعاني','TrailVocab.start('+l+',\'game\')')+btn('قاموس المستوى','TrailVocab.list('+l+')','link')+'</div>').join('')+'</div>'+btn('رجوع للخريطة','home()','link')+'</div>')}
+let session=null,pos=0,score=0,answerLocked=false;
+function start(l,kind){if(![-1,0,1,2,3,4,5].includes(l)||!['learn','game','due'].includes(kind))return;session={l,kind,items:select(l,kind)};pos=0;score=0;if(!session.items.length){set('<div class=panel><h2>ما فيه كلمات مستحقة الآن</h2><p>راجعها بعد موعدها، أو جرّب قاموس المستوى.</p>'+btn('رجوع','TrailVocab.open()','primary')+'</div>');return}round()}
+function round(){if(!session)return open();if(pos>=session.items.length){set('<div class=panel><h2>انتهت الجولة: '+score+' من '+session.items.length+'</h2><p>حفظنا المحاولات والمراجعات.</p>'+btn('جولة جديدة','TrailVocab.start('+session.l+',\''+session.kind+'\')','primary')+btn('رجوع','TrailVocab.open()')+'</div>');return}const w=session.items[pos];answerLocked=false;if(session.kind==='learn'&&!valid(get(w))){set('<div class=panel><small>كلمة جديدة · '+lv[w.l]+' · '+(pos+1)+' / '+session.items.length+'</small><h2>تعرّف عليها</h2><div class=en lang=en>'+esc(w.en)+'</div><p>'+esc(w.ar)+'</p><div class=en lang=en>'+esc(w.ex)+'</div>'+btn('اسمع الكلمة','TrailVocab.say('+index[w.key]+')')+btn('اسمع المثال','TrailVocab.say('+index[w.key]+',true)')+audioStatus+btn('جاهز: اختبرني','TrailVocab.quiz()','primary')+btn('خروج','TrailVocab.open()','link')+'</div>');return}quiz()}
+function quiz(){if(!session||pos>=session.items.length||answerLocked)return;const w=session.items[pos],game=session.kind==='game';let controls=game?'<div class=en lang=en>'+esc(w.en)+'</div>'+btn('اسمع الكلمة','TrailVocab.say('+index[w.key]+')')+shuffle([w,...shuffle(words.filter(x=>x.l===w.l&&x.ar!==w.ar)).slice(0,3)]).map(x=>btn(esc(x.ar),'TrailVocab.grade('+index[x.key]+')')).join(''):'<div class=vocab-cue>'+esc(w.ar)+'</div><label for=vocabInput>اكتب الكلمة المطلوبة بالإنجليزي</label><input dir=ltr lang=en id=vocabInput autocomplete=off autocapitalize=off spellcheck=false maxlength=100 placeholder="Type your answer"><div class=row>'+btn('تحقق','TrailVocab.grade()','primary')+btn('ما أتذكر','TrailVocab.grade(-1)')+'</div>';set('<div class=panel><small>'+lv[w.l]+' · '+(pos+1)+' / '+session.items.length+'</small><h2>'+(game?'وش معنى الكلمة؟':'استرجع الكلمة من ذاكرتك')+'</h2>'+controls+'<p class=muted id=vocabFeedback aria-live=polite></p><div id=vocabResult></div>'+btn('خروج','TrailVocab.open()','link')+'</div>');$('#vocabInput')?.addEventListener('keydown',e=>{if(!e.isComposing&&e.key==='Enter'){e.preventDefault();grade()}})}
+function grade(choice){if(answerLocked||!session||pos>=session.items.length||!$('#vocabFeedback'))return;const w=session.items[pos],typed=session.kind!=='game',input=$('#vocabInput'),raw=typed&&input?input.value:'';if(typed&&choice!==-1&&!raw.trim())return $('#vocabFeedback').textContent='اكتب إجابة أو اختر ما أتذكر.';const ok=typed?choice!==-1&&normV(raw)===normV(w.en):choice===index[w.key];answerLocked=true;if(ok)score++;progress()[w.key]=update(get(w),ok,typed);save();$('#vocabFeedback').textContent=ok?'ممتاز!':'مو الكلمة المطلوبة، شوفها تحت.';document.querySelectorAll('.panel button').forEach(b=>b.disabled=true);if(input)input.disabled=true;$('#vocabResult').innerHTML='<div class=context><h3>الكلمة المطلوبة: <bdi lang=en>'+esc(w.en)+'</bdi></h3><p>'+esc(w.ar)+'</p><div class=en lang=en>'+esc(w.ex)+'</div>'+btn('اسمع المثال','TrailVocab.say('+index[w.key]+',true)')+btn('التالي','TrailVocab.next()','primary')+btn('رجوع','TrailVocab.open()','link')+'</div>'}
+function next(){if(answerLocked){pos++;round()}}
+function list(l){if(!Number.isInteger(l)||l<0||l>5)return;set('<div class=panel><h2>قاموس '+lv[l]+'</h2>'+poolFor(l).map(w=>'<details><summary><bdi lang=en>'+esc(w.en)+'</bdi> · '+esc(w.ar)+'</summary><div class=context><div class=en lang=en>'+esc(w.ex)+'</div>'+grammarContractions(w.ex)+btn('اسمع الكلمة','TrailVocab.say('+index[w.key]+')')+btn('اسمع المثال','TrailVocab.say('+index[w.key]+',true)')+'</div></details>').join('')+audioStatus+btn('تدرّب','TrailVocab.start('+l+',\'learn\')','primary')+btn('رجوع','TrailVocab.open()','link')+'</div>')}
+const letters='apple,book,cat,dog,egg,fish,goat,hat,ice,juice,kite,lion,milk,nest,orange,pen,queen,rain,sun,table,umbrella,van,water,box,yellow,zebra'.split(',');
+const phonics=[['a /æ/','cat','صوت قصير؛ مختلف عن اسم الحرف A.'],['e /ɛ/','bed','صوت قصير وليس اسم الحرف E.'],['i /ɪ/','sit','أخف من ee في seat.'],['o /ɑ/','hot','صوت o القصير الأمريكي غالبًا.'],['u /ʌ/','cup','ليس you.'],['a_e /eɪ/','cake','e الأخيرة غالبًا صامتة وتغيّر صوت a.'],['i_e /aɪ/','bike','قارن sit وbike.'],['ee /iː/','see','صوت طويل؛ قارن sit وseat.'],['oo /uː/','moon','يختلف في book.'],['oo /ʊ/','book','أقصر من moon.'],['sh /ʃ/','ship','مثل الشين؛ حرفان لصوت واحد.'],['ch /tʃ/','chair','قريب من t وsh.'],['th /θ/','think','قريب من الثاء، طرف اللسان بين الأسنان.'],['th /ð/','this','قريب من الذال مع اهتزاز الحنجرة.'],['ng /ŋ/','sing','صوت أنفي؛ لا تضف g منفصلة غالبًا.'],['ph /f/','phone','غالبًا صوت f.'],['wh /w/','what','غالبًا مثل w في اللهجة الأمريكية.'],['r /ɹ/','red','الراء الأمريكية غالبًا بلا تكرار.'],['p /p/','pen','مثل ب بلا اهتزاز، مع نفخة أول الكلمة غالبًا.'],['v /v/','van','الشفة السفلى تلامس الأسنان العليا مع اهتزاز الحنجرة.']];
+function foundation(){set('<div class=panel><small>Pre-A1 · من الصفر</small><h1>الحروف لها أسماء وأصوات</h1><p>كل حرف له شكل كبير وصغير. اضغطه لسماع اسمه ومثال للكلمة. نفس الحرف ممكن ينطق بعدة أصوات.</p><div class=vocab-alphabet>'+letters.map((ex,i)=>'<button class=vocab-letter onclick="TrailVocab.letter('+i+')"><bdi lang=en>'+String.fromCharCode(65+i)+' '+String.fromCharCode(97+i)+'</bdi><small lang=en>'+ex+'</small></button>').join('')+'</div><h2>أصوات شائعة ومفيدة</h2><div class=vocab-grid>'+phonics.map(([sound,word,guide],i)=>'<div class=context><h3><bdi lang=en>'+esc(sound)+' · '+esc(word)+'</bdi></h3><p>'+esc(guide)+'</p>'+btn('اسمع المثال','TrailVocab.sound('+i+')')+'</div>').join('')+'</div>'+audioStatus+btn('ابدأ كلمات A1','TrailVocab.start(0,\'learn\')','primary')+btn('رجوع للمفردات','TrailVocab.open()','link')+'</div>')}
+function say(i,example=false){if(words[i])audio(example?words[i].ex:words[i].en)}
+function letter(i){if(letters[i])audio(String.fromCharCode(65+i)+'. '+letters[i])}
+function sound(i){if(phonics[i])audio(phonics[i][1])}
+return {open,start,quiz,grade,next,list,foundation,say,letter,sound,update,select,valid,words,phonics};
+})();
+
+const trailSkillPacks=`المقهى والموعد|The café opens at eight. Lina meets Omar there at nine. A sandwich costs ten riyals.|When does the café open?;At eight;At nine;At ten|What costs ten riyals?;A sandwich;A drink;A ticket|Hello! This is Sam. I am at the bus stop. My bus number is five. It leaves at eleven.|Where is Sam?;At the bus stop;In the café;At home|Which bus is his?;Number five;Number eleven;Number eight|You're at a café. What would you like?;I'd like tea, please.;I am ten.;Where are you from?|For here or to go?;For here, please.;I live near the park.;It's Monday.|اكتب 3 جمل تعرّف فيها بنفسك وتطلب مشروبًا.|عرّف بنفسك لشخص أول مرة واسأله عن اسمه.
+رسالة الجار|Hi, I'm Ali. I live in flat 12. My sister Sara is visiting on Tuesday. There is a small shop next to our building.|Where does Ali live?;Flat 12;Flat 2;Flat 20|When is Sara visiting?;On Tuesday;On Thursday;On Sunday|Good morning. The library is closed today. It opens tomorrow at ten. The entrance is on King Street.|When does the library open?;Tomorrow;Today;Tonight|Where is the entrance?;King Street;The train station;Flat 12|You are lost. Can I help you?;Where is the station, please?;I would like a coffee.;I am tired.|It's next to the school. Is that clear?;Yes, thank you.;I am from Dammam.;It costs three riyals.|اكتب رسالة لجارك تسأله عن مكان قريب.|اسأل عن مكتبة واشكر الشخص.
+يوم السفر|Maya bought a train ticket yesterday. She will leave at noon, but she must collect her ticket twenty minutes before departure.|When did Maya buy the ticket?;Yesterday;At noon today;Next week|When must she collect it?;11:40;12:20;12:00|Your order is ready. We can deliver it on Friday. You may collect it before five on Thursday instead.|Which day can they deliver?;Friday;Thursday;Saturday|What is the other option?;Collect before five on Thursday;Collect after six on Friday;Cancel the order|Your train is full. Would you like a later train?;Yes, what time does it leave?;I bought bread.;My train is on the road.|The later train leaves at three. Would you like a ticket?;Yes, one ticket, please.;I was a ticket.;It is a ticket to go.|اطلب تغيير موعد رحلتك واذكر الوقت.|اشرح خطتك للسفر بكرة.
+موعد الطبيب|Nadia missed the appointment because her car broke down. The clinic offered Wednesday at four, although she originally requested Thursday.|Why did she miss it?;Her car broke down;The clinic was closed;She forgot|When is the new appointment?;Wednesday at four;Thursday at four;Wednesday at six|The bus to the museum is running fifteen minutes late. Your tickets are also valid on bus twenty-one, leaving from platform four.|Why is there an announcement?;The bus is late;Tickets are sold out;The museum is closed|Where does bus 21 leave from?;Platform four;Platform fifteen;Platform twenty-one|We have no morning appointments. Is afternoon possible?;Yes, what times are available?;No, I sold my appointment.;I am morning.|The nurse offers 3:30. You finish work at three.;That works. May I book it?;I finished tomorrow.;I have three jobs.|اعتذر عن موعد فاتك واطلب بديلًا.|اطلب موعدًا واتفق على وقت يناسبك.
+مشكلة في العمل|A hotel received complaints about noise. The manager moved affected guests to quieter rooms and asked maintenance to inspect the air conditioners. If noise continues, guests will receive a partial refund.|What did the manager do first for guests?;Moved them to quieter rooms;Refunded everyone;Closed the hotel|When might a partial refund happen?;If noise continues;If guests request breakfast;If weather changes|I've completed the slides, but I'm still checking the figures. Could you send me the sales report before lunch? Without it, I won't finish.|What has the speaker finished?;The slides;The sales report;Checking the figures|What does the speaker need?;The sales report;New slides;An extension|My room is too noisy and I can't sleep.;I'm sorry. Let me check if another room is available.;You should leave.;It is not my room.|I need to wake up early.;I'll arrange a wake-up call if you'd like.;I never wake up.;You should sleep tomorrow.|اكتب بريدًا مهذبًا عن مشكلة في العمل.|صف مشكلة وطريقة حلها.
+مشروع جماعي|The group planned to finish on Thursday. One member was absent and the experiment failed. They decided to repeat it Friday and submit the report Monday.|Why did they postpone?;An absent member and a failed experiment;The report was submitted;They had finished early|When will they submit?;Monday;Thursday;Friday|I used to cycle to work, but traffic has become heavier. I take the bus because it's safer, although it takes ten minutes longer. I still cycle on weekends.|Why change commuting habits?;Safety in heavier traffic;The bus is faster;They dislike cycling|When does the speaker cycle?;On weekends;Every morning;Only Fridays at work|The deadline is tomorrow, but I haven't finished my part.;Which part remains? Perhaps we can divide the work.;Tomorrow was last week.;I won't help.|I need help with the introduction.;I can draft it now if you check the references.;I don't read sentences.;The introduction is my address.|اكتب خطة لفريق متأخر وحدد المسؤوليات.|احكِ عن عادة غيّرتها والسبب.
+تقرير وقرار|The council considered extending library hours. Students wanted evening access, while staff worried about overtime. A three-month trial will measure attendance and staffing costs.|Why choose a limited trial?;To assess demand and costs;To end all concerns immediately;To avoid evidence|Who had different concerns?;Students and staff;Parents and drivers;Council and contractors|The new website attracted more visitors, but purchases declined. The analyst suspected checkout was confusing and recommended testing a simpler checkout on a small group.|What surprised the analyst?;More visits but fewer purchases;Fewer visits and higher purchases;No change|What did she propose?;A limited checkout test;A full redesign;Removing accounts|Our campaign got more views, so it must be successful.;Views are useful, but did conversions improve?;Views always prove sales.;Delete the data.|Conversion was unchanged.;Let's test the call to action before increasing the budget.;The campaign sold everything.;No reason to compare.|قارن اقتراحين وادعم رأيك واعترف بميزة للطرف الآخر.|ناقش فائدة وضرر تنظيم استخدام الجوال.
+خبر ومصدر|The newspaper reported new rental listings fell by five percent. The survey covered new listings, not existing contracts.|What is measured?;New listings;All existing rent contracts;House prices|Why be cautious?;The sample excludes existing contracts;The figure is invented;All tenants moved|Remote interviews reduced travel costs but made teamwork harder to observe. HR suggests a collaborative task later.|What is the drawback?;Assessing teamwork is harder;Travel costs rose;Applicants refuse|What adjustment is suggested?;Add a collaborative task later;Return entirely in person;Remove teamwork assessment|Eight people agreed, so everyone agrees.;The result suggests a trend, but the sample is too small.;Eight people represent the world.;Surveys are worthless.|How could we improve it?;Include more participants from different backgrounds.;Ask the same person eight times.;Ignore the questions.|لخّص خبرًا وحدد معلومة تحتاج لتحقق.|ناقش العمل عن بعد من وجهتي نظر.
+مقترحات وسياسة|The committee acknowledged that stricter rules could reduce misuse, yet warned excessive restrictions may exclude legitimate users. It backed appeals and targeted monitoring.|What does the committee balance?;Misuse prevention and access;Higher prices and hours;Appeals without enforcement|What does proportionate mean?;Restrictions matched to risk;Identical sanctions;No restrictions|The project is technically feasible, but whether benefits justify expense is uncertain. Funds will be released in stages if measurable targets are met.|Which issue remains uncertain?;Whether benefits justify cost;Whether technology exists;Whether targets are met|How will funding be managed?;In stages based on performance;All paid in advance;Always cancelled|We should implement the policy immediately without consultation.;Consultation could reveal unintended consequences.;Nobody deserves consultation.;There are no risks.|What alternative do you propose?;A pilot followed by evidence-based revisions.;Ignore complaints.;Cancel all policies.|اكتب مذكرة مهنية عن فوائد ومخاطر سياسة جديدة.|اشرح قرارًا معقدًا وميّز بين المعلوم والاحتمال.
+تفسير الأدلة|The audit detected irregularities but stopped short of establishing deliberate wrongdoing. Incomplete records complicated analysis, so further investigation was recommended.|What did it establish?;Irregularities but not deliberate wrongdoing;Proof of wrongdoing;No problems|Why investigate further?;Incomplete records;Suspects confirmed;To publish fewer facts|Traffic declined when the policy changed, but seasonal patterns may explain part of the effect. Correlation is not causation.|What can safely be concluded?;The decline coincided with the change;The change caused all of it;Seasonality had no effect|What might explain part?;Seasonal patterns;An overseas election;The conclusion|State the result as certain although the evidence is mixed.;I can report findings but shouldn't state unsupported certainty.;I'll guarantee it.;Evidence doesn't matter.|How would you phrase it?;The findings suggest an association. More research is needed.;There is no association.;The cause is proved.|قيّم مقالًا يخلط بين الارتباط والسببية.|اشرح حدود الاستدلال بالبيانات.
+فهم الدلالات|The architect's proposal was praised as ambitious, though its grand gestures may obscure mundane concerns. The review suggested elegance should serve practicality, not supersede it.|What is the stance?;Appreciative but qualified;Unreservedly enthusiastic;Entirely dismissive|What does supersede mean?;Take precedence over;Cooperate with;Improve through|It is misleading to call the talks fruitless. No agreement was signed, yet parties narrowed differences and established a timetable.|Why is fruitless misleading?;Progress without signed agreement;Agreement signed;Talks never began|What is inferred?;Progress may enable breakthroughs;All differences resolved;Talks should stop|Why does your novel avoid spelling out its conclusion?;Ambiguity allows readers to weigh interpretations.;I forgot to finish it.;All novels must confuse.|Does ambiguity risk losing the reader?;Yes, earlier narrative should provide clues.;It never does.;Ignore earlier events.|راجع عملًا فنيًا وميّز الصريح عن الضمني.|ناقش عبارة حرفية ومجازية.
+موقف تحليلي متقدم|The essay concedes automation can broaden opportunity, but rejects that efficiency alone ensures equitable outcomes. Institutional choices determine who captures gains.|What assumption is challenged?;Efficiency guarantees fairness;Automation can be efficient;Institutions matter|What can apparent neutrality conceal?;Existing advantages;Only impartiality;No inequality|Describing the dispute as innovation versus tradition oversimplifies it. The underlying issue is who sets criteria for legitimacy and whose interests they privilege.|What distinction is simplistic?;Innovation versus tradition;Interests versus legitimacy;Policy versus evidence|What is the deeper disagreement?;Authority over legitimacy criteria;Better technology;Whether debate continues|Assess a policy whose impact varies by group.;Aggregate benefits may obscure uneven costs. Disaggregated evidence clarifies trade-offs.;Average benefits prove no harm.;Groups are irrelevant.|Which principle guides compromise?;Balance objectives against actual burdens with transparent criteria.;Choose the powerful group's preference.;Avoid measuring burdens.|اكتب حجة باعتراض وردّ وحدود الأدلة.|ادافع عن رأي مخالف لرأيك ثم قارن.`.split('\n').map(line=>{const [title,reading,r1,r2,audio,l1,l2,d1,d2,writing,speaking]=line.split('|');const q=v=>{const [prompt,...choices]=v.split(';');return{prompt,choices}};return {title,reading,audio,writing,speaking,readingQ:[q(r1),q(r2)],listeningQ:[q(l1),q(l2)],dialogueQ:[q(d1),q(d2)]}})
+let trailSkillRun=null,trailSkillVoice=null
+const trailSkillNames=['القراءة والفهم','الاستماع','الرد في موقف واقعي']
+const trailSkillEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+function trailSkillHistory(){return s.skills&&typeof s.skills==='object'&&!Array.isArray(s.skills)?s.skills:(s.skills={})}
+function trailSkillHalt(){try{window.speechSynthesis?.cancel()}catch{}trailSkillVoice=null}
+function trailSkillsHome(){trailSkillHalt();trailSkillRun=null;const h=trailSkillHistory();set('<div class=panel><small>✦ مختبر المهارات</small><h1>الإنجليزية في مواقف حقيقية</h1><p>تدرّب على القراءة والاستماع واتخاذ القرار في محادثة، ثم اكتب وتكلّم بنفسك. الاختبارات هنا مصغّرة ولا تُثبت إتقان CEFR وحدها.</p>'+levels.map((name,l)=>{const old=h[l]?.[0],score=old?.scores?.map(v=>v===null?'غير مقاس':v+'/2').join(' · ');return '<div class=context skillRoute><h3>'+name+' · '+trailSkillEsc(trailSkillPacks[2*l].title)+'</h3>'+(score?'<p class=muted>آخر نتيجة: قراءة · استماع · حوار: '+score+'</p>':'')+btn('موقف تدريبي','trailSkillsStart('+2*l+')')+btn('اختبار مصغّر بأسئلة مختلفة','trailSkillsStart('+(2*l+1)+')','primary')+'</div>'}).join('')+btn('رجوع للخريطة','home()','link')+'</div>',1)}
+function trailSkillsStart(i){if(!Number.isInteger(i)||!trailSkillPacks[i])return;trailSkillHalt();trailSkillRun={i,part:0,q:0,responses:[[],[],[]],feedback:null,audioReady:false,skipped:false,recorded:false};trailSkillsRender()}
+function trailSkillsRender(){const r=trailSkillRun;if(!r)return trailSkillsHome();const p=trailSkillPacks[r.i],checkpoint=r.i%2===1;if(r.part>=3)return trailSkillsSummary();const qs=[p.readingQ,p.listeningQ,p.dialogueQ][r.part],q=qs[r.q];if(!q)return;let context='';if(r.part===0)context='<div class=en lang=en>'+trailSkillEsc(p.reading)+'</div>';if(r.part===1)context='<div class=context><p>اسمع المقطع بدون عرض النص، ثم جاوب. الصوت آلي من جهازك.</p><div class=row>'+btn('▶ استمع','trailSkillsListen(1)')+btn('ببطء','trailSkillsListen(.78)')+'</div><div id=trailSkillAudioStatus role=status class=muted>شغّل المقطع أول.</div>'+btn('الصوت ما يشتغل · تجاوز الاستماع','trailSkillsSkipListening()','link')+'</div>';if(r.part===2)context='<p>اختر أفضل ردّ مناسب للموقف.</p>';const choices=r.feedback?'':shuffle(q.choices.map((t,k)=>({t,k}))).map(({t,k})=>'<button class=trailSkillChoice lang=en dir=ltr '+(r.part===1&&!r.audioReady?'disabled':'')+' onclick="trailSkillsAnswer('+k+')">'+trailSkillEsc(t)+'</button>').join('');const feedback=r.feedback?'<div class=context role=status>'+(checkpoint?'تم تسجيل الإجابة. بنكشف التصحيح بعد انتهاء الاختبار.':r.feedback.correct?'صح، رد مناسب.':'الأصح: <bdi lang=en>'+trailSkillEsc(q.choices[0])+'</bdi>')+'</div>'+btn(r.q===0?'السؤال التالي':'انتقل للمهارة التالية','trailSkillsNext()','primary'):'';set('<div class=panel><div class=row><small>'+(checkpoint?'اختبار':'تدريب')+' · '+levels[Math.floor(r.i/2)]+'</small>'+btn('خروج ×','trailSkillsHome()','link')+'</div><h2>'+trailSkillEsc(p.title)+'</h2><p class=muted>'+trailSkillNames[r.part]+' · '+(r.q+1)+'/2</p>'+context+'<h3 lang=en dir=ltr>'+trailSkillEsc(q.prompt)+'</h3>'+choices+feedback+'</div>',1)}
+function trailSkillsListen(rate){const r=trailSkillRun;if(!r||r.part!==1)return;const status=$('#trailSkillAudioStatus');trailSkillHalt();try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw Error();const u=new SpeechSynthesisUtterance(trailSkillPacks[r.i].audio);u.lang='en-US';u.rate=rate;trailSkillVoice=u;u.onstart=()=>{if(trailSkillRun!==r||trailSkillVoice!==u)return;r.audioReady=true;document.querySelectorAll('.trailSkillChoice').forEach(b=>b.disabled=false);if(status)status.textContent='المقطع يُقرأ الآن…'};u.onend=()=>{if(trailSkillVoice===u&&status)status.textContent='انتهى المقطع.'};u.onerror=()=>{if(status)status.textContent='ما اشتغل الصوت؛ جرّب ثانية أو تجاوز بدون درجة.'};speechSynthesis.speak(u)}catch{if(status)status.textContent='النطق غير متاح. تجاوز بدون احتساب درجة.'}}
+function trailSkillsSkipListening(){const r=trailSkillRun;if(!r||r.part!==1)return;trailSkillHalt();r.skipped=true;r.part=2;r.q=0;r.feedback=null;r.audioReady=false;trailSkillsRender()}
+function trailSkillsAnswer(k){const r=trailSkillRun;if(!r||r.feedback||r.part>=3||!Number.isInteger(k)||(r.part===1&&!r.audioReady))return;const p=trailSkillPacks[r.i],q=[p.readingQ,p.listeningQ,p.dialogueQ][r.part][r.q];if(k<0||k>=q.choices.length)return;trailSkillHalt();r.feedback={prompt:q.prompt,choice:q.choices[k],expected:q.choices[0],correct:k===0};r.responses[r.part].push(r.feedback);trailSkillsRender()}
+function trailSkillsNext(){const r=trailSkillRun;if(!r||!r.feedback)return;r.feedback=null;r.q++;if(r.q>=2){r.part++;r.q=0;r.audioReady=false}trailSkillsRender()}
+function trailSkillScores(r){return r.responses.map((a,i)=>i===1&&r.skipped?null:a.filter(x=>x.correct).length)}
+function trailSkillsSummary(){trailSkillHalt();const r=trailSkillRun;if(!r||r.part<3)return;const p=trailSkillPacks[r.i],scores=trailSkillScores(r),checkpoint=r.i%2===1;if(checkpoint&&!r.recorded){const h=trailSkillHistory(),l=Math.floor(r.i/2);h[l]=[{scores,at:Date.now()},...(h[l]||[])].slice(0,8);r.recorded=true;save()}const results=r.responses.map((items,i)=>'<details class=guide><summary>'+trailSkillNames[i]+' · '+(scores[i]===null?'غير مقاس':scores[i]+'/2')+'</summary>'+(i===1?'<p>نص الاستماع للمراجعة:</p><div class=en>'+trailSkillEsc(p.audio)+'</div>':'')+items.map(x=>'<div class=skillResult><div lang=en>'+trailSkillEsc(x.prompt)+'</div><p>إجابتك: <bdi lang=en>'+trailSkillEsc(x.choice)+'</bdi></p>'+(x.correct?'✓':'<p>الأصح: <bdi lang=en>'+trailSkillEsc(x.expected)+'</bdi></p>')+'</div>').join('')+'</details>').join('');set('<div class=panel><h2>نتيجة '+(checkpoint?'الاختبار المصغّر':'التدريب')+'</h2>'+results+'<p class=muted>النتائج تقيس فهم النص والصوت واختيار الرد فقط، وليست شهادة إتقان.</p><div class=context skillRoute><h3>✍️ اكتب من نفسك</h3><p>'+trailSkillEsc(p.writing)+'</p><textarea id=trailFreeText lang=en dir=ltr rows=5 maxlength=2000 placeholder="Write your own answer..."></textarea><p id=trailFreeCount class=muted>0 كلمة تقريبًا</p><details><summary>راجع كتابتك بنفسك</summary><p>هل نفذت المطلوب؟ هل الأزمنة صحيحة؟ هل ترتيب الكلمات واضح؟ اطلب من معلّم أو متحدث متمرس المراجعة؛ ما نعطي درجة لغوية آلية هنا.</p></details><h3>🎙️ محادثة حرة</h3><p>'+trailSkillEsc(p.speaking)+'</p><p class=muted>تكلّم بصوتك ثم جرّب مع شخص فعلي. راجع الوضوح وإتمام المطلوب وترتيب الأفكار.</p></div>'+btn(checkpoint?'تدرب مرة ثانية':'اختبار مصغّر','trailSkillsStart('+(checkpoint?r.i-1:r.i+1)+')','primary')+btn('رجوع لمختبر المهارات','trailSkillsHome()','link')+'</div>',1);const input=$('#trailFreeText');input?.addEventListener('input',()=>$('#trailFreeCount').textContent=(input.value.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)?/gu)||[]).length+' كلمة تقريبًا')}
+
+const pathLevels=[['pre','من الصفر · ما أعرف إنجليزي'],['A1','مبتدئ · كلمات وجمل بسيطة'],['A2','أساسي · مواقف يومية'],['B1','متوسط · أتكلم عن حياتي'],['B2','فوق المتوسط · نقاش وفهم جيد'],['C1','متقدم · لغة مرنة ومتنوعة'],['C2','متقن جدًا · فهم وتعبير عالي المستوى']]
+function levelOptions(value){return '<option value="">اختر مستواك</option>'+pathLevels.map(([k,t])=>'<option value="'+k+'" '+(k===value?'selected':'')+'>'+ (k==='pre'?'Pre-A1':k)+' · '+t+'</option>').join('')}
+function pathLevel(){return pathLevels.some(x=>x[0]===s.profile?.level)?s.profile.level:''}
+function routePath(k){if(k==='pre')return TrailVocab.foundation();const at=levels.indexOf(k);if(at>=0)return world(at);home()}
+function pathSetup(reset=false){const title=reset?'إعادة بدء التقدم':'اختر نقطة بدايتك';set('<div class=panel><small>مسارك الشخصي</small><h1>'+title+'</h1><p>اختيار المستوى يحدد نقطة البداية، وما يعطيك علامة إتقان للمستويات السابقة.</p><label for=pathLevel>مستواك الحالي بالإنجليزية<select id=pathLevel>'+levelOptions(reset?'':pathLevel())+'</select></label>'+(reset?'<div class=context><p>سيتم حذف تقدمك الدراسي: النقاط، سجل الكتابة، الأخطاء، القواعد، الكلمات، نتائج الاختبارات والمراجعات. اسم حسابك وكلمة المرور ومعلومات الحساب تبقى.</p><label class=choice><input type=checkbox id=resetConfirm> أفهم أن التقدم السابق سيُمسح</label></div>':'')+'<button class=primary id=pathGo onclick="applyPath('+reset+')">'+(reset?'إعادة التقدم والبداية من المستوى المختار':'ابدأ التعلم')+'</button>'+btn('رجوع','home()','link')+'<div id=pathNotice role=status></div></div>',3)}
+async function applyPath(reset){const k=$('#pathLevel')?.value;if(!pathLevels.some(x=>x[0]===k))return $('#pathNotice').textContent='اختر مستواك أول.';if(reset&&!$('#resetConfirm')?.checked)return $('#pathNotice').textContent='أكد أنك تريد مسح التقدم.';const at=levels.indexOf(k),before=structuredClone(s),owner=username;await queue;if(owner!==username||!$('#pathGo'))return;$('#pathGo').disabled=true;const profile={...s.profile,level:k};if(reset){s={done:[],errors:[],daily:{},next:Math.max(0,at)*6,writing:[],vocab:{},skills:{},grammar:{},profile}}else{s.profile=profile;s.next=Math.max(0,at)*6}save();await queue;if(owner!==username)return;if(unsaved){s=before;if($('#pathGo'))$('#pathGo').disabled=false;if($('#pathNotice'))$('#pathNotice').textContent='ما تم الحفظ. حدّث الصفحة وحاول من جديد.';return}routePath(k)}
+
+function trailTranslationNotes(english){
+ const notes=[],t=english.toLowerCase().replace(/[’‘]/g,"'");const add=(test,n)=>{if(test.test(t))notes.push(n)}
+ add(/\bi am\b|\bi'm\b/,'I = أنا، وam فعل الربط مع I. بعدها وصف أو اسم أو فعل بـ ing.')
+ add(/\b(?:you|we|they) are\b|\b(?:you|we|they)'re\b/,'are فعل الربط مع you وwe وthey.')
+ add(/\b(?:he|she|it) is\b/,'is فعل الربط مع he وshe وit.')
+ add(/\bi(?: would|'d) like\b/,'I would like = ودي / أرغب بأدب. بعدها اسم أو to + فعل.')
+ add(/^(?:do|does) (?:you|they|we|he|she|it)\b/,'do/does فعل مساعد للسؤال في المضارع البسيط؛ الفعل الأساسي بصيغته الأساسية.')
+ add(/^did\b/,'did فعل مساعد للسؤال عن الماضي؛ والفعل الأساسي بعد الفاعل بصيغته الأصلية.')
+ add(/^where (?:am|is|are)\b/,'Where = أين، ثم فعل be قبل الفاعل.')
+ add(/\bi (?:want|need) to\b/,'I want/need to = أبي / أحتاج أن، وبعد to فعل بصيغته الأساسية.')
+ add(/\b(?:can|could|will|might|should|must)\b/,'الأفعال المساعدة مثل can أو will أو should يليها فعل مجرد.')
+ add(/\b(?:a|an)\b/,'a أو an للمفرد المعدود غير المحدد؛ an قبل صوت حرف علّة.')
+ add(/\bthe\b/,'the للتعريف؛ تدل على اسم محدد حسب السياق.')
+ for(const [short,full,note] of grammarContractionRows(english))notes.push(short+' = '+full+(note?'؛ '+note:''))
+ const englishWords=t.replace(/[^a-z ]/g,' ').replace(/ +/g,' ').trim()
+ const terms=TrailVocab.words.filter(w=>(' '+englishWords+' ').includes(' '+w.en+' ')).slice(0,10).map(w=>w.en+' = '+w.ar+' (من قاموس الدروس)')
+ const a=[...new Set(notes),...terms]
+ return a.length?'ملاحظات على تراكيب وكلمات معروفة؛ ليست تحليلًا كاملًا للجملة:\n• '+a.join('\n• '):'المترجم المحلي لا يشرح هذه الصياغة تلقائيًا. ارجع إلى منهج القواعد لمراجعة التحليل.'
+}
+const TrailTranslator=(()=>{let local,portable,loading;const options={sourceLanguage:'ar',targetLanguage:'en'};
+function open(){set('<div class="panel translation-box"><div class=row><small>مساعدك في التعبير</small>'+btn('رجوع','home()','link')+'</div><h1>المترجم العربي إلى الإنجليزي</h1><p>اكتب جملة بالعربي. نعطيك ترجمة مقترحة بالإنجليزي وملاحظات على القواعد المعروفة. اللهجات والسياق قد تحتاج تصحيحًا.</p><label for=trSource>العربية</label><textarea id=trSource lang=ar dir=rtl maxlength=300 rows=5 placeholder="مثال: أبي أشرب موية"></textarea><small id=trCount>0 / 300</small><button id=trLocal class=primary>ترجم على الجهاز</button><button id=trPortable>مترجم محلي بديل (تحميل أول مرة)</button><p class=muted>بدون إرسال الجمل إلى خادم الترجمة. بعض المتصفحات تدعم الترجمة المدمجة. المترجم البديل تجريبي ويحمّل ملفات لغة بحجم يقارب 120 ميغا أو أكثر أول مرة؛ قد يحتاج ذاكرة أكبر على الجوال. لا يضمن دقة كل اللهجات. الشرح الكامل عبر الخدمة السحابية غير مفعّل حاليًا.</p><div id=trStatus role=status></div><div id=trOut class=en lang=en dir=ltr style="white-space:pre-wrap;min-height:72px" aria-live=polite></div><div class=context><h3>كيف تكوّنت الجملة؟</h3><p id=trExplain dir=rtl style="white-space:pre-wrap"></p></div><div class=row><button id=trListen disabled>استمع</button><button id=trCopy disabled>نسخ</button></div></div>');
+ const src=$('#trSource'),out=$('#trOut'),explain=$('#trExplain'),status=$('#trStatus'),a=$('#trLocal'),b=$('#trPortable'),copy=$('#trCopy'),listen=$('#trListen');let busy=false;
+ src.addEventListener('input',()=>$('#trCount').textContent=Array.from(src.value).length+' / 300')
+ a.disabled=!globalThis.Translator;if(a.disabled)a.textContent='الترجمة المدمجة غير متاحة على هذا المتصفح'
+ async function run(kind){if(busy)return;const text=src.value.trim();if(!text||!/[\u0600-\u06ff]/.test(text)){status.textContent='اكتب جملة عربية أول.';return}if(Array.from(text).length>300){status.textContent='اختصر الجملة إلى 300 حرف.';return}busy=true;a.disabled=b.disabled=true;copy.disabled=listen.disabled=true;out.textContent=explain.textContent='';status.textContent='جارٍ الترجمة…';
+ try{let translated;
+ if(kind==='native'){if(await Translator.availability(options)==='unavailable')throw Error('العربية غير مدعومة في المترجم المدمج؛ جرّب البديل.');if(!local)local=await Translator.create({...options,monitor(m){m.addEventListener('downloadprogress',e=>{if(src.isConnected)status.textContent='تحميل ملفات الترجمة: '+Math.round(e.loaded*100)+'٪'})}});translated=await local.translate(text)}
+ else{if(!portable){if(!loading)loading=(async()=>{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;return pipeline('translation','Xenova/opus-mt-ar-en',{device:'wasm',dtype:'q8',revision:'09c7556',progress_callback:p=>{if(src.isConnected&&Number.isFinite(p.progress))status.textContent='تجهيز ملفات اللغة: '+Math.round(p.progress)+'٪ من الملف الحالي'}})})();try{portable=await loading}finally{loading=null}}if(!src.isConnected)return;status.textContent='جارٍ الترجمة محليًا…';const res=await portable(text,{max_new_tokens:256});translated=res?.[0]?.translation_text}
+ if(typeof translated!=='string'||!translated.trim()||!/[A-Za-z]/.test(translated))throw Error('ما وصلت ترجمة إنجليزية صالحة. حاول بصياغة أخرى.')
+ if(src.isConnected){out.textContent=translated.trim();explain.textContent=trailTranslationNotes(translated);status.textContent='تمت الترجمة المحلية (اقتراح يمكن مراجعته).';copy.disabled=listen.disabled=false}
+ }catch(e){if(src.isConnected)status.textContent='تعذرت الترجمة على جهازك. جرّب متصفح Chrome حديثًا أو جملة أقصر. '+(kind==='native'&&e.message?.includes('العربية')?e.message:'')}
+ finally{busy=false;if(src.isConnected){a.disabled=!globalThis.Translator;b.disabled=false}}}
+ a.onclick=()=>run('native');b.onclick=()=>{if(portable||confirm('المترجم البديل يحتاج تنزيل ملفات كبيرة، حوالي 120 ميغا أو أكثر. تبدأ التنزيل؟'))run('portable')};copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='تم النسخ.'}catch{status.textContent='حدد الترجمة وانسخها يدويًا.'}};listen.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(out.textContent);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch{status.textContent='الصوت غير متاح في متصفحك.'}}
+}
+return {open}})()
+
 const landscape=document.createElement('canvas')
 art(landscape,true)
 document.documentElement.style.setProperty('--trail','url('+landscape.toDataURL()+')')
