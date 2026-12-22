@@ -871,7 +871,7 @@ function check(ok,el){
  if(!ok){missed=true;if(id<36&&!s.errors.includes(id))s.errors.push(id);save();if(el)el.style.borderColor='#ec8c86';$('#feedback').textContent='حاول مرة ثانية. راجع التلميح إذا احتجت.';return}
  stopAudio();locked=true;$('.panel').innerHTML='<small>✓　كفو، صح عليك</small><div class=en>'+answer+'</div>'+data[id][3]+'<p>'+data[id][4]+'</p>'+(mode==='writingReview'?btn('رجوع لسجلّ الكتابة','review(historyFilter)','primary'):btn('التالي　←',mode==='quick'||step===4?'finish()':'advance()','primary'))
 }
-let speechPack,loading,selected='',useLocal=false,wins=0
+let speechPack,loading,selected='',useLocal=false,wins=0,nameRetryPrefix=''
 const nativeSpeech=()=>window.SpeechRecognition||window.webkitSpeechRecognition
 function warmSpeech(){
  if(speechPack)return Promise.resolve(speechPack)
@@ -904,12 +904,16 @@ function warmSpeech(){
  }).finally(()=>{loading=null})
  return loading
 }
-function displayWords(text){
- const words=text.trim().replace(/\bi\b/g,'I')
- const name=typeof firstName==='string'?firstName:''
- const pretty=words.split(/\s+/).map(w=>name&&spoken(w)===spoken(name)?name:w).join(' ')
- return pretty.charAt(0).toUpperCase()+pretty.slice(1)
-}
+const nameGroups=[['ahmed','ahmad','akhmed','akhmad','athmed','ahmet','أحمد','احمد'],['mohammed','mohammad','muhammad','muhammed','mohamed','محمد'],['mahmoud','mahmood','محمود'],['abdullah','abdallah','عبد الله','عبدالله'],['abdulrahman','abdurrahman','abd al rahman','abdul rahman','عبد الرحمن','عبدالرحمن'],['saad','سعد'],['saleh','salih','صالح'],['salah','صلاح'],['khalid','khaled','خالد'],['omar','umar','عمر'],['hassan','hasan','حسن'],['hussein','husain','hussain','husein','حسين'],['ali','aly','علي'],['yousef','yusuf','youssef','يوسف'],['ibrahim','ebraheem','إبراهيم','ابراهيم'],['ismail','ismael','إسماعيل','اسماعيل'],['mustafa','mostafa','مصطفى'],['faisal','faysal','فيصل'],['turki','تركي'],['nasser','nasir','ناصر'],['salman','سلمان'],['fahad','fahd','فهد'],['sultan','sultaan','سلطان'],['sara','sarah','سارة','سارا'],['fatima','fatimah','fatma','فاطمة'],['aisha','ayesha','aishah','عائشة'],['maryam','mariam','مريم'],['noor','nour','nur','نور'],['reem','rim','ريم'],['hana','هناء'],['layla','leila','laila','ليلى'],['noura','nora','نورة','نورا']];
+function nameKey(v){return String(v||'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
+function nameAliases(name){const key=nameKey(name),group=nameGroups.find(g=>g.some(x=>nameKey(x)===key));return [...new Set([name,...(group||[])].filter(Boolean))]}
+function sameName(candidate,name){const key=nameKey(candidate);return !!key&&nameAliases(name).some(x=>nameKey(x)===key)}
+function introduction(text){const matched=String(text).trim().match(/^(my\s+name\s+is|my\s+name['’]s)(?:\s+|$)(.*)$/iu);return matched?{prefix:matched[1],name:matched[2].trim()}:null}
+function recognizedNameLine(text){const p=id===0?introduction(text):null;return p&&sameName(p.name,firstName)?'My name is '+firstName:text}
+function displayWords(text){const words=String(text).trim().replace(/\bi\b/g,'I');return words.charAt(0).toUpperCase()+words.slice(1)}
+function canRetryName(text){return id===0&&!selected&&!!nativeSpeech()&&!!introduction(text)&&!sameName(introduction(text).name,firstName)}
+function offerNameRetry(text){if(!canRetryName(text))return false;nameRetryPrefix=introduction(text).prefix;const button=$('#nameRetry');if(button)button.hidden=false;return true}
+function applyNameHints(recognizer){if(id!==0||!window.SpeechRecognitionPhrase||!('phrases' in recognizer))return;try{recognizer.phrases=nameAliases(firstName).slice(0,10).map(x=>new window.SpeechRecognitionPhrase(x,3))}catch{}}
 function confident(v){
  if(id===0&&spoken(v)===spoken('I am '+firstName))return true
  const a=spoken(answer).split(' '),b=spoken(v).split(' ')
@@ -927,6 +931,8 @@ function speechUI(a){
  <div id=msg role=status>قل الجملة مرتين، كل مرّة لحالها.</div>
  <div class=row><button id=record class=primary onclick="speak()">ابدأ النطق</button><button id=confirmVoice onclick="rec?.confirm()" disabled>تأكيد إجابتي</button></div>
  <button id=cancelVoice class=link onclick="cancelSpeech()" hidden>إلغاء المحاولة</button>
+<div id=nameRetry hidden><p class=muted>جرّب الاسم لحاله باللغة الأصلية. يستخدم المايك الافتراضي وخدمة المتصفح، وقد يرسل الصوت لها.</p><label>لغة اسمك<select id=nameLanguage><option value="ar-SA">العربية (السعودية)</option><option value="en-US">الإنجليزية</option><option value="es-ES">الإسبانية</option><option value="fr-FR">الفرنسية</option><option value="de-DE">الألمانية</option><option value="tr-TR">التركية</option><option value="hi-IN">الهندية</option><option value="ur-PK">الأردية</option><option value="zh-CN">الصينية</option><option value="ja-JP">اليابانية</option><option value="ko-KR">الكورية</option><option value="ru-RU">الروسية</option></select></label><label>اسمك بكتابته الأصلية (اختياري، للأسماء غير المعروفة)<input id=nameAlias dir=auto maxlength=64 autocomplete=off placeholder="مثلاً: أحمد"></label><button type=button class=link onclick="speak(false,true)">انطق الاسم فقط</button></div>
+<div id=nameReading class=muted dir=auto hidden></div>
  <details><summary>ما اشتغل المايك؟</summary>تأكّد من إذن المايك في إعدادات المتصفح. إذا ما طلعت لك كل المايكات، اختر المدخل من إعدادات الجهاز. تقدر تطلع من التمرين وترجع له بدون ما ينحسب لك نجاح.</details></div>`
 }
 function tell(t){if($('#msg'))$('#msg').textContent=t}
@@ -934,6 +940,7 @@ function resetControls(){
  if(!$('#studio'))return
  for(const x of ['mic','refresh','record','local'])$('#'+x).disabled=locked
  $('#confirmVoice').disabled=true;$('#cancelVoice').hidden=true
+ if($('#nameRetry'))$('#nameRetry').hidden=locked||!nameRetryPrefix||!!selected||!nativeSpeech()
  $('#record').textContent=wins?'كرّر الجملة':'ابدأ النطق'
  $('#local').disabled=locked||!!selected||!(window.SpeechRecognition||window.webkitSpeechRecognition)
 }
@@ -969,25 +976,25 @@ async function listMics(ask=false){
 }
 navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if($('#mic')&&!rec)listMics()})
 function prepareSpeech(){
- wins=0
+ wins=0;nameRetryPrefix=''
  $('#mic').onchange=e=>{selected=e.target.value;showMode();tell('جاهز. اضغط ابدأ النطق.')}
  $('#local').onchange=e=>{useLocal=e.target.checked;showMode()}
  showMode();listMics();if(!speechPack&&!loading)warmSpeech().catch(()=>{})
 }
-function spoken(v){
- return norm(v.replace(/أحمد|احمد/g,'Ahmed').replace(/\b\d{1,3}\b/g,x=>+x<=119?numberWord(+x):x)).replace(/\b(?:ahmad|akhmed|akhmad|athmed|ahmet)\b/g,'ahmed').replace(/\bi m\b/g,'im').replace(/\bwouldve\b/g,'would have').replace(/\bim\b/g,'i am').replace(/\bive\b/g,'i have').replace(/\b(?:its|it s)\b/g,'it is').replace(/\bcant\b/g,'cannot').replace(/\bwe ll\b/g,'well')
-}
-function assess(text){
- const ok=spoken(text)===spoken(answer),box=$('#heard')
- box.textContent=text;box.className=ok?'right':'wrong'
+function spoken(v){const line=recognizedNameLine(v);return line.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').replace(/\b\d{1,3}\b/g,x=>+x<=119?numberWord(+x):x).replace(/[^\p{L}\p{N} _]/gu,' ').trim().replace(/ +/g,' ').replace(/\bi m\b/g,'im').replace(/\bwouldve\b/g,'would have').replace(/\bim\b/g,'i am').replace(/\bive\b/g,'i have').replace(/\b(?:its|it s)\b/g,'it is').replace(/\bcant\b/g,'cannot').replace(/\bwe ll\b/g,'well')}
+function assess(text,verifiedNameAlias=false){
+ const ok=verifiedNameAlias||spoken(text)===spoken(answer),box=$('#heard')
+ box.textContent=displayWords(text);box.className=ok?'right':'wrong'
  if(!ok){
+  if(id===0&&introduction(text)){const canRetry=offerNameRetry(text);box.className='unclear';tell(canRetry?'فهمنا بداية التعريف، بس الاسم مو واضح. قل الاسم بلغتك لحاله أو كرّر الجملة. ما حسبناها غلط عليك.':'فهمنا بداية التعريف، بس الاسم مو واضح. ما حسبناها غلط عليك. جرّب مايك الجهاز الافتراضي وخدمة المتصفح.');resetControls();return}
  missed=true
  if(id<36&&!s.errors.includes(id)){s.errors.push(id);save()}
  if(id===0&&spoken(text)===spoken('I am '+firstName))tell('تعريفك بنفسك صحيح، بس المطلوب هنا تبدأ بـ My name is. جرّب مرّة ثانية.')
  else tell('اللي سمعناه مختلف عن الجملة المطلوبة. قارن بينهم وجرّب مرّة ثانية.')
  resetControls();$('#record').textContent='جرّب مرّة ثانية';return
  }
- wins++
+ nameRetryPrefix='';wins++
+ const resolved=verifiedNameAlias?'My name is '+firstName:recognizedNameLine(text),reading=$('#nameReading');if(reading){reading.hidden=resolved===text;reading.textContent=resolved===text?'':'صياغة الاسم بالإنجليزية: '+resolved}
  $('#stars').textContent=wins===1?'★ ☆':'★ ★'
  $('#take').textContent=wins===1?'المحاولة الثانية':'كمّلت المحاولتين'
  if(wins===1){
@@ -1003,10 +1010,15 @@ function assess(text){
  setTimeout(()=>{if(token===t)finish()},1400)
  }
 }
-async function speak(again=false){
+async function speak(again=false,arabicName=false){
  if(rec||locked||!$('#studio'))return
+ if(arabicName&&(!nameRetryPrefix||selected||!nativeSpeech()))return
+ const priorNamePrefix=arabicName?nameRetryPrefix:'',nameLanguage=arabicName?$('#nameLanguage').value:'en-US',nativeAlias=arabicName?$('#nameAlias').value.trim():''
+ const validNativeName=v=>sameName(v,firstName)||(!!nameKey(nativeAlias)&&nameKey(v)===nameKey(nativeAlias))
+ if(!arabicName)nameRetryPrefix=''
+ const reading=$('#nameReading');if(reading)reading.hidden=true
  stopAudio()
- const local=$('#local').checked,box=$('#heard'),job=rec={},live=()=>rec===job
+ const local=!arabicName&&$('#local').checked,box=$('#heard'),job=rec={},live=()=>rec===job
  let timer,stream,r,ctx,processor,source,finalizing=false,confirmed=false,transcript='',length=0,loud=0,last=0
  const timeout=(fn,ms)=>{clearTimeout(timer);timer=setTimeout(()=>{if(live())fn()},ms)}
  function release(){
@@ -1024,11 +1036,12 @@ async function speak(again=false){
  function unsure(){
  if(!live())return
  box.className='unclear'
- fail('مو متأكّدين من الكلام اللي وصل. ما حسبناها غلط عليك، جرّب مرّة ثانية.')
+ const canRetry=arabicName||offerNameRetry(transcript);fail(canRetry?'الاسم مو واضح. ما حسبناها غلط عليك. قل الاسم بلغتك لحاله أو جرّب الجملة مرة ثانية.':'مو متأكّدين من الكلام اللي وصل. ما حسبناها غلط عليك، جرّب مرّة ثانية.')
  }
  function done(v){
  if(!live())return
  if(!v.trim())return fail('ما وصلنا كلام واضح. قرّب من المايك وجرّب مرّة ثانية.')
+ if(arabicName){if(!validNativeName(v))return unsure();const full=priorNamePrefix+' '+v.trim();job.abort();assess(full,!sameName(v,firstName));return}
  if(spoken(v)!==spoken(answer)&&!confident(v))return unsure()
  finalizing=false;job.abort();assess(v.trim())
  }
@@ -1036,18 +1049,19 @@ async function speak(again=false){
  if(innerWidth<740&&$('#confirmVoice').getBoundingClientRect().bottom>innerHeight)$('#studio').scrollIntoView({block:'center'})
  for(const x of ['mic','refresh','record','local'])$('#'+x).disabled=true
  $('#cancelVoice').hidden=false;$('#record').textContent='نجهّز المايك…'
+ if($('#nameRetry'))$('#nameRetry').hidden=true
  tell('نجهّز المايك…')
  function listening(){
  if(!live()||confirmed)return
  box.className='';box.textContent=''
  $('#confirmVoice').disabled=false;$('#record').textContent='● أسمعك'
- tell(again?'قلها مرّة ثانية الحين.':'تكلّم الحين. إذا خلصت اضغط تأكيد، أو انتظر شوي.')
+ tell(arabicName?'قل اسمك فقط باللغة اللي اخترتها.':again?'قلها مرّة ثانية الحين.':'تكلّم الحين. إذا خلصت اضغط تأكيد، أو انتظر شوي.')
  timeout(()=>job.confirm(),17000)
  }
  if(!local){
  try{
  r=new (window.SpeechRecognition||window.webkitSpeechRecognition)()
- r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=4
+ r.lang=nameLanguage;r.interimResults=true;r.continuous=false;r.maxAlternatives=4;applyNameHints(r)
  job.confirm=()=>{
  if(confirmed||!live())return
  confirmed=true;$('#confirmVoice').disabled=true;tell('نراجع كلامك…')
@@ -1059,11 +1073,12 @@ async function speak(again=false){
  if(!live())return
  let parts=[],complete=true
  for(let j=0;j<e.results.length;j++){parts.push(e.results[j][0].transcript);complete=complete&&e.results[j].isFinal}
- transcript=parts.join(' ').trim();box.textContent=transcript
+ transcript=parts.join(' ').trim();box.textContent=displayWords(arabicName?priorNamePrefix+' '+transcript:transcript)
  if(complete&&transcript){
  const top=e.results[0][0]
- if(e.results.length===1&&spoken(transcript)!==spoken(answer)){
- const alt=Array.from(e.results[0]).find(x=>spoken(x.transcript)===spoken(answer)&&x.confidence>=.62&&top.confidence-x.confidence<=.12)
+ const matches=v=>arabicName?validNativeName(v):spoken(v)===spoken(answer)
+ if(e.results.length===1&&!matches(transcript)){
+ const alt=Array.from(e.results[0]).find(x=>matches(x.transcript)&&x.confidence>=.62&&top.confidence-x.confidence<=.12)
  if(alt)transcript=alt.transcript
  else if(top.confidence>0&&top.confidence<.56)return unsure()
  }
@@ -1073,6 +1088,7 @@ async function speak(again=false){
  r.onerror=e=>{
  if(!live())return
  if(transcript&&confirmed)return done(transcript)
+ if(arabicName&&['network','service-not-allowed','language-not-supported'].includes(e.error)){fail('هذي اللغة مو متاحة للتعرّف في متصفحك. جرّب لغة ثانية أو متصفح يدعمها.');return}
  if(['network','service-not-allowed','language-not-supported'].includes(e.error)){useLocal=true;fail('خدمة المتصفح ما استجابت. اخترنا التعرّف على جهازك، اضغط للتجربة.');showMode();return}
  fail(e.error==='not-allowed'?'فعّل إذن المايك والتعرّف على الكلام من إعدادات المتصفح.':e.error==='no-speech'?'ما سمعنا كلام واضح. جرّب مرّة ثانية.':'ما قدرنا نسمعك. اختر التعرّف على جهازك أو غيّر المايك.')
  }
@@ -1162,3 +1178,4 @@ art(landscape,true)
 document.documentElement.style.setProperty('--trail','url('+landscape.toDataURL()+')')
 boot()
 </script></html>
+
