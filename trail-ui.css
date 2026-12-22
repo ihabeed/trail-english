@@ -159,3 +159,21 @@ html[data-trail-theme] .font-credit-link{font-size:11px;opacity:.65;color:inheri
  html[data-trail-theme] .brand-ar::after{content:'';position:absolute;left:74%;top:35%;width:10%;height:2px;transform:rotate(-24deg);border-radius:2px;background:currentColor}
  @media(max-width:730px){html[data-trail-theme] .brand-ar{width:78px}html[data-trail-theme] .brand-ar::after{height:1.8px}}
 }
+
+/* Ahmed's pocket-watch identity, displayed without altering the original user-provided JPEG. */
+html[data-trail-theme] header strong{gap:12px}
+html[data-trail-theme] .brand-mark{display:block;flex:0 0 auto;width:76px;height:75px;object-fit:contain;mix-blend-mode:screen}
+html[data-trail-theme=sketch] .theme-scene-art[data-theme-scene=sketch]{display:block!important;position:absolute;inset:0 auto 0 1.2%;width:48.5%;height:100%;pointer-events:none}
+html[data-trail-theme=sketch] .theme-scene-art[data-theme-scene=sketch] svg{width:100%;height:100%;opacity:.88}
+html[data-trail-theme=sketch] section article{max-width:53%!important;width:53%;padding:clamp(24px,4vw,48px) 5%!important;padding-inline-end:12px!important}
+html[data-trail-theme=sketch] section{min-height:285px}
+html[data-trail-theme=sketch] main:has(#auth) .theme-scene-art[data-theme-scene=sketch]{display:none!important}
+html[data-trail-theme=sketch] main:has(#auth) section article{max-width:100%!important;width:100%}
+@media(max-width:730px){
+ html[data-trail-theme] .brand-mark{width:60px;height:59px}
+ html[data-trail-theme] header strong{gap:8px}
+ html[data-trail-theme=sketch] section{min-height:0}
+ html[data-trail-theme=sketch] section article{max-width:100%!important;width:100%;padding:22px 18px 9px!important}
+ html[data-trail-theme=sketch] .theme-scene-art[data-theme-scene=sketch]{position:relative;inset:auto;width:min(100%,420px);height:clamp(135px,47vw,220px);margin:0 auto 12px}
+}
+@media(max-width:375px){html[data-trail-theme] .brand-mark{width:52px;height:52px}}
