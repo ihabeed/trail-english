@@ -18,7 +18,7 @@ export async function onRequest({env,request:r,waitUntil}){
  const [active,...saved]=(r.headers.get('Cookie')?.match(/(?:^|; *)__Host-trail=([^;]+)/)?.[1]||'').split('.').slice(0,7)
  const tok=await digest(active||'')
  const pack=(current,others)=>[current||'-',...others].join('.')
- const send=async u=>respond({name:u.display,s:u.progress?JSON.parse(u.progress):null,rev:u.rev,isAdmin:!!await ownerEntry(u.name)})
+ const send=async u=>respond({name:u.display,s:u.progress?JSON.parse(u.progress):null,rev:u.rev,isAdmin:!!await ownerEntry(u.name),canActivateAdmin:!!await pendingEntry(u.name)})
  const unblocked="NOT EXISTS (SELECT 1 FROM trail_account_status b WHERE b.name=u.name AND b.blocked=1)"
  const session=key=>q('SELECT u.name,u.display FROM sessions t JOIN users u ON u.name=t.name WHERE t.token=? AND t.expires>? AND '+unblocked,key,now).first()
  const touch=async(key,name)=>{
@@ -28,6 +28,7 @@ export async function onRequest({env,request:r,waitUntil}){
  q('INSERT INTO trail_session_activity(token,name,last_seen) SELECT t.token,u.name,?'+activeSql+' ON CONFLICT(token) DO UPDATE SET last_seen=MAX(last_seen,excluded.last_seen)',now,key,name,now)])
  }
  const ownerEntry=async name=>q('SELECT 1 AS yes FROM trail_admin_owners a JOIN users u ON u.name=a.name AND u.salt=a.user_salt WHERE a.name=?',name).first()
+ const pendingEntry=async name=>q('SELECT 1 AS yes FROM trail_admin_pending p JOIN users u ON p.name=u.name AND p.user_salt=u.salt WHERE p.name=? AND p.expires>?',name,now).first()
  const list=async()=>{const items=[]
  for(const rawToken of saved){
  if(!/^[a-f0-9]{64}$/.test(rawToken))continue
@@ -132,7 +133,7 @@ export async function onRequest({env,request:r,waitUntil}){
  if(!logged[logged.length-1].meta.changes)return respond({},403)
  await touch(key,name)
  await q('DELETE FROM trail_session_activity WHERE token NOT IN (SELECT token FROM sessions)').run()
- return respond({name:u.display,rev:u.rev,s:u.progress?JSON.parse(u.progress):null,isAdmin:!!await ownerEntry(name)},200,pack(token,others))
+ return respond({name:u.display,rev:u.rev,s:u.progress?JSON.parse(u.progress):null,isAdmin:!!await ownerEntry(name),canActivateAdmin:!!await pendingEntry(name)},200,pack(token,others))
  }catch{return respond({},500)}
 }
 

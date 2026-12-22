@@ -95,7 +95,7 @@ const $=s=>document.querySelector(s),main=$('main'),day=()=>new Date().toLocaleD
 const currentMission=()=>id
 let s={done:[],errors:[],daily:{},next:0},id,step,mode,rec,token=0,missed=false,level=0
 let username='',revision=0,queue=Promise.resolve(),unsaved=false
-let isAdmin=false,presenceTimer=0,presenceBusy=false
+let isAdmin=false,canActivateAdmin=false,presenceTimer=0,presenceBusy=false
 function startPresence(){clearInterval(presenceTimer);presenceTimer=setInterval(heartbeat,60000);heartbeat()}
 async function heartbeat(){if(!username||document.hidden||presenceBusy)return;presenceBusy=true;try{await api('presence')}catch(err){if(err===401||err===403){clearInterval(presenceTimer);isAdmin=false;location.reload()}}finally{presenceBusy=false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()})
@@ -258,7 +258,7 @@ function setupPasswords(create){
  }
  }
 }
-function loginForm(create=false){isAdmin=false;clearInterval(presenceTimer);username=''
+function loginForm(create=false){isAdmin=false;canActivateAdmin=false;clearInterval(presenceTimer);username=''
  $('nav').innerHTML=$('.stats').innerHTML=''
  note('حسابك خاص بموقع Trail English')
  main.innerHTML=`<section><canvas width=540 height=170></canvas><article><small>TRAIL ENGLISH</small><h1>رحلتك مع الإنجليزية</h1></article></section>
@@ -291,8 +291,8 @@ function loginForm(create=false){isAdmin=false;clearInterval(presenceTimer);user
  }}
 }
 function enter(a){
- warmSpeech().catch(()=>{})
- username=a.name;revision=a.rev;s=a.s||{done:[],errors:[],daily:{},next:0};isAdmin=a.isAdmin===true;startPresence()
+ voiceEngineChoice=false;voiceEngine='standard';useLocal=false;
+ username=a.name;revision=a.rev;s=a.s||{done:[],errors:[],daily:{},next:0};isAdmin=a.isAdmin===true;canActivateAdmin=a.canActivateAdmin===true;startPresence()
  personalize()
  note('تقدّمك مرتبط بحساب '+username)
  if(!pathLevel())pathSetup(false);else home()
@@ -318,7 +318,7 @@ function set(html,n=0){
 const slots=l=>Array.from({length:6},(_,i)=>l*6+i),count=l=>slots(l).filter(i=>s.done.includes(i)).length,bar=(v,m)=>`<progress value="${v}" max="${m}"></progress>`
 function home(){
  let a=s.next,l=Math.floor(a/6)
- set(`<div class=row style="margin-bottom:12px"><small>هلا، <bdi>${firstName}</bdi></small>${btn('أسئلة عنّي','myQuestions()')}${btn('حسابي','manage()','link')}${isAdmin?'<a class="admin-link" href="/admin">لوحة الإدارة</a>':''}</div><section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية يا '+firstName+'.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${pathLevel()==='pre'&&!s.done.length?btn('ابدأ من الصفر','TrailVocab.foundation()','primary'):btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
+ set(`<div class=row style="margin-bottom:12px"><small>هلا، <bdi>${firstName}</bdi></small>${btn('أسئلة عنّي','myQuestions()')}${btn('حسابي','manage()','link')}${isAdmin?'<a class="admin-link" href="/admin">لوحة الإدارة</a>':canActivateAdmin?'<a class="admin-link" href="/admin">تفعيل لوحة الإدارة</a>':''}<a class="admin-link" href="/support">${isAdmin?"صندوق الوارد · الدعم":"الدعم الفني"}</a></div><section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية يا '+firstName+'.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${pathLevel()==='pre'&&!s.done.length?btn('ابدأ من الصفر','TrailVocab.foundation()','primary'):btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
  <h2>مسارات التعلّم</h2><div class=study-hubs>${btn('🔤 من الصفر · الحروف والأصوات','TrailVocab.foundation()','card')}${btn('📖 منهج القواعد · 52 درسًا','grammarLibrary('+l+')','card')}${btn('🧠 المفردات وألعاب المراجعة','TrailVocab.open()','card')}${btn('🎧 مختبر المواقف والمهارات','trailSkillsHome()','card')}${btn('🌐 المترجم والشرح','TrailTranslator.open()','card')}</div><p class=muted>خريطة المغامرات الحالية تضم 36 مهمة تطبيقية. إنها تدريبات ضمن البرنامج، وليست دليلًا على إتقان المستوى كاملًا.</p><div class=row><h2>خريطة الرحلة</h2><span class=muted>${s.done.length} من 36 مهمة</span></div><div class=grid>${names.map((x,i)=>btn(`<div class=row><i>${levels[i]}</i><span class=muted>${count(i)} / 6 مهام</span></div><h2>${x}　<span style="float:left">←</span></h2>${bar(count(i),6)}`,'world('+i+')','card')).join('')}</div>`)
  art();offerImport()
 }
@@ -987,7 +987,7 @@ function prepareSpeech(){
  wins=0;nameRetryPrefix=''
  $('#mic').onchange=e=>{selected=e.target.value;showMode();tell('جاهز. اضغط ابدأ النطق.')}
  $('#local').onchange=e=>{useLocal=e.target.checked;showMode()}
- setVoiceEngineUI();showMode();listMics();if(!speechPack&&!loading)warmSpeech().catch(()=>{})
+ setVoiceEngineUI();showMode();listMics()
 }
 function spoken(v){const line=recognizedNameLine(v);return line.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[’']/g,'').replace(/\b\d{1,3}\b/g,x=>+x<=119?numberWord(+x):x).replace(/[^\p{L}\p{N} _]/gu,' ').trim().replace(/ +/g,' ').replace(/\bi m\b/g,'im').replace(/\bwouldve\b/g,'would have').replace(/\bim\b/g,'i am').replace(/\bive\b/g,'i have').replace(/\b(?:its|it s)\b/g,'it is').replace(/\bcant\b/g,'cannot').replace(/\bwe ll\b/g,'well')}
 function assess(text,verifiedNameAlias=false){
@@ -1020,6 +1020,7 @@ function assess(text,verifiedNameAlias=false){
 }
 async function speak(again=false,arabicName=false){
  if(rec||locked||!$('#studio'))return
+ if(!arabicName&&voiceEngine==='cloud'&&languageCapped('speech')){tell(switchSpeechFallback());return}
  if(!arabicName&&voiceEngine!=='standard')return speakMulti(again)
  if(arabicName&&(!nameRetryPrefix||selected||!nativeSpeech()))return
  const priorNamePrefix=arabicName?nameRetryPrefix:'',nameLanguage=arabicName?$('#nameLanguage').value:'en-US',nativeAlias=arabicName?$('#nameAlias').value.trim():''
@@ -1027,7 +1028,7 @@ async function speak(again=false,arabicName=false){
  if(!arabicName)nameRetryPrefix=''
  const reading=$('#nameReading');if(reading)reading.hidden=true
  stopAudio()
- const local=!arabicName&&$('#local').checked,box=$('#heard'),job=rec={},live=()=>rec===job
+ const local=!arabicName&&$('#local').checked;if(local&&!speechPack&&!loading&&!confirm('التعرف المحلي يحتاج تحميل ملفات اللغة أول مرة (حوالي 40 ميغا أو أكثر). تبدأ التحميل؟')){tell('ما بدأنا التحميل. تقدر تختار محركًا آخر.');return}const box=$('#heard'),job=rec={},live=()=>rec===job
  let timer,stream,r,ctx,processor,source,finalizing=false,confirmed=false,transcript='',length=0,loud=0,last=0
  const timeout=(fn,ms)=>{clearTimeout(timer);timer=setTimeout(()=>{if(live())fn()},ms)}
  function release(){
@@ -1492,41 +1493,116 @@ function trailTranslationNotes(english){
  const a=[...new Set(notes),...terms]
  return a.length?'ملاحظات على تراكيب وكلمات معروفة؛ ليست تحليلًا كاملًا للجملة:\n• '+a.join('\n• '):'المترجم المحلي لا يشرح هذه الصياغة تلقائيًا. ارجع إلى منهج القواعد لمراجعة التحليل.'
 }
-const TrailTranslator=(()=>{let local,portable,loading;const options={sourceLanguage:'ar',targetLanguage:'en'};
-function open(){set('<div class="panel translation-box"><div class=row><small>مساعدك في التعبير</small>'+btn('رجوع','home()','link')+'</div><h1>المترجم العربي إلى الإنجليزي</h1><p>اكتب جملة بالعربي. نعطيك ترجمة مقترحة بالإنجليزي وملاحظات على القواعد المعروفة. اللهجات والسياق قد تحتاج تصحيحًا.</p><label for=trSource>العربية</label><textarea id=trSource lang=ar dir=rtl maxlength=300 rows=5 placeholder="مثال: أبي أشرب موية"></textarea><small id=trCount>0 / 300</small><button id=trLocal hidden>ترجم على الجهاز</button><button id=trPortable hidden>مترجم محلي بديل</button><button id=trCloud class=primary disabled>ترجمة وشرح كامل عبر الخدمة</button><p id=trCloudPrivacy class=muted>يُرسل النص إلى Cloudflare للترجمة والشرح عند الضغط. لا تدخل معلومات شخصية أو سرية.</p><p class=muted>الترجمة السحابية تشرح صياغة الجملة بالعربية. إذا كانت الخدمة غير متاحة، لا يعرض الموقع ترجمة تخمينية أو يطلب تنزيل ملفات.</p><div id=trStatus role=status></div><div id=trOut class=en lang=en dir=ltr style="white-space:pre-wrap;min-height:72px" aria-live=polite></div><div class=context><h3>كيف تكوّنت الجملة؟</h3><p id=trExplain dir=rtl style="white-space:pre-wrap"></p></div><div class=row><button id=trListen disabled>استمع</button><button id=trSlow disabled>أبطأ</button><button id=trCopy disabled>نسخ</button></div></div>');
- const src=$('#trSource'),out=$('#trOut'),explain=$('#trExplain'),status=$('#trStatus'),a=$('#trLocal'),b=$('#trPortable'),copy=$('#trCopy'),listen=$('#trListen'),slow=$('#trSlow'),cloudButton=$('#trCloud');let busy=false,cloudAvailable=false;fetch('/language',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(x=>{cloudAvailable=x.cloud===true;if(src.isConnected){cloudButton.disabled=!cloudAvailable;status.textContent=cloudAvailable?'جاهز للترجمة.':'خدمة الترجمة السحابية غير مفعلة حاليًا.'}}).catch(()=>{if(src.isConnected)status.textContent='خدمة الترجمة السحابية غير مفعلة حاليًا.'});
- src.addEventListener('input',()=>$('#trCount').textContent=Array.from(src.value).length+' / 300')
- a.disabled=!globalThis.Translator;if(a.disabled)a.textContent='الترجمة المدمجة غير متاحة على هذا المتصفح'
- async function run(kind){if(busy)return;const text=src.value.trim();if(!text||!/[\u0600-\u06ff]/.test(text)){status.textContent='اكتب جملة عربية أول.';return}if(Array.from(text).length>300){status.textContent='اختصر الجملة إلى 300 حرف.';return}busy=true;a.disabled=b.disabled=cloudButton.disabled=true;copy.disabled=listen.disabled=slow.disabled=true;out.textContent=explain.textContent='';status.textContent='جارٍ الترجمة…';
- try{let translated,details='';
- if(kind==='cloud'){const res=await fetch('/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});const data=await res.json();if(!res.ok)throw Error(data.message||'خدمة الترجمة غير متاحة.');translated=data.translation;details=data.explanation;if(typeof details!=='string'||!details.trim())throw Error('ما وصلنا شرح صالح.')}
- else if(kind==='native'){if(await Translator.availability(options)==='unavailable')throw Error('العربية غير مدعومة في المترجم المدمج؛ جرّب البديل.');if(!local)local=await Translator.create({...options,monitor(m){m.addEventListener('downloadprogress',e=>{if(src.isConnected)status.textContent='تحميل ملفات الترجمة: '+Math.round(e.loaded*100)+'٪'})}});translated=await local.translate(text)}
- else{if(!portable){if(!loading)loading=(async()=>{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;return pipeline('translation','Xenova/opus-mt-ar-en',{device:'wasm',dtype:'q8',revision:'09c7556',progress_callback:p=>{if(src.isConnected&&Number.isFinite(p.progress))status.textContent='تجهيز ملفات اللغة: '+Math.round(p.progress)+'٪ من الملف الحالي'}})})();try{portable=await loading}finally{loading=null}}if(!src.isConnected)return;status.textContent='جارٍ الترجمة محليًا…';const res=await portable(text,{max_new_tokens:256});translated=res?.[0]?.translation_text}
- if(typeof translated!=='string'||!translated.trim()||!/[A-Za-z]/.test(translated))throw Error('ما وصلت ترجمة إنجليزية صالحة. حاول بصياغة أخرى.')
- if(src.isConnected){out.textContent=translated.trim();explain.textContent=details||trailTranslationNotes(translated);status.textContent=kind==='cloud'?'تمت الترجمة والشرح المقترح.':'تمت الترجمة المحلية (اقتراح يمكن مراجعته).';copy.disabled=listen.disabled=slow.disabled=false}
- }catch(e){if(src.isConnected)status.textContent=kind==='cloud'?(e.message||'تعذرت الترجمة السحابية.'):('تعذرت الترجمة على جهازك. جرّب متصفح Chrome حديثًا أو جملة أقصر. '+(kind==='native'&&e.message?.includes('العربية')?e.message:''))}
- finally{busy=false;if(src.isConnected){a.disabled=!globalThis.Translator;b.disabled=false;cloudButton.disabled=!cloudAvailable}}}
- a.onclick=()=>run('native');cloudButton.onclick=()=>{if(cloudAvailable)run('cloud')};b.onclick=()=>{if(portable||confirm('المترجم البديل يحتاج تنزيل ملفات كبيرة، حوالي 120 ميغا أو أكثر. تبدأ التنزيل؟'))run('portable')};copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);status.textContent='تم النسخ.'}catch{status.textContent='حدد الترجمة وانسخها يدويًا.'}};listen.onclick=()=>listenSentence(out.textContent,1,t=>status.textContent=t);slow.onclick=()=>listenSentence(out.textContent,.8,t=>status.textContent=t)
-}
-return {open}})()
+const TrailTranslator=(()=>{
+ let local,portable,loading;const options={sourceLanguage:'ar',targetLanguage:'en'};
+ async function portableCached(){if(portable||loading)return true;try{
+  const cache=await caches.open('transformers-cache'),keys=(await cache.keys()).map(r=>decodeURIComponent(r.url));
+  const matching=keys.filter(k=>k.includes('/Xenova/opus-mt-ar-en/')&&k.includes('/09c7556/'));
+  return matching.some(k=>/\/onnx\/encoder_model_(?:quantized|int8|uint8)\.onnx(?:\?|$)/.test(k))&&matching.some(k=>/\/onnx\/decoder_model_merged_(?:quantized|int8|uint8)\.onnx(?:\?|$)/.test(k))&&matching.some(k=>/\/tokenizer\.json(?:\?|$)/.test(k));
+ }catch{return false}}
+ async function nativeTranslate(text,show,allowDownload=false){
+  if(!globalThis.Translator)throw Error('المترجم المدمج غير متاح.');
+  if(!local){const state=await Translator.availability(options);if(state==='unavailable'||(!allowDownload&&state!=='available'))throw Error('المترجم المدمج غير جاهز.');
+   local=await Translator.create({...options,monitor(m){m.addEventListener('downloadprogress',e=>show('تحميل ملفات الترجمة: '+Math.round(e.loaded*100)+'٪'))}})
+  }return local.translate(text)
+ }
+ async function portableTranslate(text,show,allowDownload=false){
+  if(!portable){if(!allowDownload&&!await portableCached())throw Error('المترجم المحلي غير جاهز.');
+   if(!loading)loading=(async()=>{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.0');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;return pipeline('translation','Xenova/opus-mt-ar-en',{device:'wasm',dtype:'q8',revision:'09c7556',local_files_only:!allowDownload,progress_callback:p=>{if(Number.isFinite(p.progress))show('تجهيز ملفات اللغة: '+Math.round(p.progress)+'٪ من الملف الحالي')}})})();
+   try{portable=await loading}finally{loading=null}}
+  show('جارٍ الترجمة محليًا…');const r=await portable(text,{max_new_tokens:256});return r?.[0]?.translation_text
+ }
+ function validTranslation(t){return typeof t==='string'&&t.trim()&&/[A-Za-z]/.test(t)}
+ function open(){
+  set('<div class="panel translation-box"><div class=row><small>مساعدك في التعبير</small>'+btn('رجوع','home()','link')+'</div><h1>المترجم العربي إلى الإنجليزي</h1><p>اكتب جملة بالعربي. نعطيك ترجمة مقترحة بالإنجليزي وشرح الصياغة أو ملاحظات على القواعد المعروفة. اللهجات والسياق قد تحتاج مراجعة.</p><label for=trSource>العربية</label><textarea id=trSource lang=ar dir=rtl maxlength=300 rows=5 placeholder="مثال: أبي أشرب موية"></textarea><small id=trCount>0 / 300</small><button id=trCloud class=primary disabled>ترجمة وشرح عبر الخدمة</button><button id=trLocal hidden>ترجم على الجهاز (قد يحتاج تحميل ملفات اللغة)</button><button id=trPortable hidden>المترجم المحلي البديل (قد يحتاج تحميلًا أول مرة)</button><p id=trCloudPrivacy class=muted>يُرسل النص إلى Cloudflare للترجمة والشرح عند الضغط على الخدمة السحابية. لا تدخل معلومات شخصية أو سرية.</p><p class=muted>إذا انتهى الحد المجاني نستخدم المترجم المحلي الجاهز تلقائيًا. ما ننزّل ملفات كبيرة من دون اختيارك. الترجمة المحلية تقترح ملاحظات محدودة، ولا تشرح جميع التراكيب. المترجم المحلي البديل تجريبي وقد يحتاج نحو 120 ميغا أو أكثر أول مرة، وذاكرة تناسبه على جهازك.</p><div id=trStatus role=status></div><div id=trOut class=en lang=en dir=ltr style="white-space:pre-wrap;min-height:72px" aria-live=polite></div><div class=context><h3>كيف تكوّنت الجملة؟</h3><p id=trExplain dir=rtl style="white-space:pre-wrap"></p></div><div class=row><button id=trListen disabled>استمع</button><button id=trSlow disabled>أبطأ</button><button id=trCopy disabled>نسخ</button></div></div>');
+  const src=$('#trSource'),out=$('#trOut'),explain=$('#trExplain'),status=$('#trStatus'),a=$('#trLocal'),b=$('#trPortable'),copy=$('#trCopy'),listen=$('#trListen'),slow=$('#trSlow'),cloudButton=$('#trCloud');
+  let busy=false,cloudAvailable=false;
+  const show=t=>{if(src.isConnected)status.textContent=t};
+  function sync(){if(!src.isConnected)return;const limited=languageCapped('translation');a.hidden=!globalThis.Translator;b.hidden=typeof WebAssembly==='undefined';a.disabled=busy||a.hidden;b.disabled=busy||b.hidden;cloudButton.disabled=busy||(!cloudAvailable&&!limited);cloudButton.textContent=limited?'ترجم بالبديل المحلي':'ترجمة وشرح عبر الخدمة';if(limited||!cloudAvailable){a.hidden=!globalThis.Translator;b.hidden=typeof WebAssembly==='undefined'}}
+  fetch('/language',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(x=>{cloudAvailable=x.cloud===true;sync();if(!busy)show(languageCapped('translation')?'الحد السحابي اليومي انتهى؛ نقدر نستخدم المحلي الجاهز.':cloudAvailable?'جاهز للترجمة.':'الخدمة السحابية غير متاحة؛ اختر المترجم المحلي.')}).catch(()=>{sync();if(!busy)show('الخدمة السحابية غير متاحة؛ اختر المترجم المحلي.')});
+  src.addEventListener('input',()=>$('#trCount').textContent=Array.from(src.value).length+' / 300');sync();
+  async function autoLocal(text){
+   if(globalThis.Translator)try{const t=await nativeTranslate(text,()=>{},false);if(validTranslation(t))return t}catch{}
+   if(src.isConnected&&await portableCached())try{const t=await portableTranslate(text,show,false);if(validTranslation(t))return t}catch{}
+   throw Error('ما فيه مترجم محلي جاهز. اختر المترجم المدمج أو المحلي البديل إذا ودّك تجهّزه.')
+  }
+  async function run(kind,allowDownload=false){
+   if(busy)return;const text=src.value.trim();if(!text||!/[\u0600-\u06ff]/.test(text)){show('اكتب جملة عربية أول.');return}if(Array.from(text).length>300||new TextEncoder().encode(text).byteLength>900){show('اختصر الجملة إلى 300 حرف.');return}
+   busy=true;sync();copy.disabled=listen.disabled=slow.disabled=true;out.textContent=explain.textContent='';show('جارٍ الترجمة…');
+   try{let translation,details='',fallback=false;
+    if(kind==='cloud'&&languageCapped('translation')){fallback=true;show('الحد السحابي انتهى. نجرّب الترجمة المحلية الجاهزة…');translation=await autoLocal(text)}
+    else if(kind==='cloud'){const res=await fetch('/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+     if(res.status===429){markLanguageCap('translation');fallback=true;show('الحد السحابي انتهى. نجرّب الترجمة المحلية الجاهزة…');translation=await autoLocal(text)}
+     else{const data=await res.json().catch(()=>({}));if(!res.ok)throw Error(data.message||'خدمة الترجمة غير متاحة.');translation=data.translation;details=data.explanation;if(typeof details!=='string'||!details.trim())throw Error('ما وصلنا شرح صالح.')}
+    }else if(kind==='native')translation=await nativeTranslate(text,show,allowDownload);
+    else translation=await portableTranslate(text,show,allowDownload);
+    if(!validTranslation(translation))throw Error('ما وصلت ترجمة إنجليزية صالحة. جرّب إعادة الصياغة.');
+    if(src.isConnected){out.textContent=translation.trim();explain.textContent=details||trailTranslationNotes(translation);show(fallback?'تمت الترجمة محليًا بدل الخدمة. الشرح ملاحظات محدودة.':details?'تمت الترجمة والشرح المقترح.':'تمت الترجمة المحلية (اقتراح يمكن مراجعته).');copy.disabled=listen.disabled=slow.disabled=false}
+   }catch(e){show(e.message||'تعذرت الترجمة. جرّب بعد قليل.')}finally{busy=false;sync()}
+  }
+  cloudButton.onclick=()=>{if(cloudAvailable||languageCapped('translation'))run('cloud')};
+  a.onclick=()=>run('native',true);
+  b.onclick=async()=>{if(busy)return;const ready=await portableCached();if(ready){run('portable',false);return}if(confirm('المترجم البديل يحتاج تنزيل ملفات كبيرة، نحو 120 ميغا أو أكثر أول مرة. تبدأ التنزيل؟'))run('portable',true)};
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);show('تم النسخ.')}catch{show('حدد الترجمة وانسخها يدويًا.')}};
+  listen.onclick=()=>listenSentence(out.textContent,1,show);slow.onclick=()=>listenSentence(out.textContent,.8,show)
+ }
+ return {open}
+})()
 
-let voiceEngine='standard',multiSpeechModel=null,multiSpeechLoading=null,cloudSpeechAvailable=false;
+const languageCaps=new Map();
+function languageCapKey(kind){return String(username||'')+':'+kind}
+function languageCapped(kind){return (languageCaps.get(languageCapKey(kind))||0)>Date.now()}
+function markLanguageCap(kind){languageCaps.set(languageCapKey(kind),(Math.floor(Date.now()/86400000)+1)*86400000)}
+let voiceEngine='standard',multiSpeechModel=null,multiSpeechLoading=null,cloudSpeechAvailable=false,voiceEngineChoice=false;
+function defaultVoiceEngine(){if(cloudSpeechAvailable&&!languageCapped('speech'))return 'cloud';return multiSpeechModel?'multilingual':'standard'}
+function applyVoiceEngine(engine){voiceEngine=engine;const select=$('#voiceEngine');if(select)select.value=engine;showMode()}
+function selectSpeechFallback(){
+ if(multiSpeechModel)return 'multilingual';
+ if(speechPack||nativeSpeech()&&!selected)return 'standard';
+ return null
+}
+function switchSpeechFallback(){
+ const next=selectSpeechFallback();voiceEngineChoice=true;
+ if(next==='standard'){useLocal=!!speechPack;applyVoiceEngine('standard');return speechPack?'الحد السحابي انتهى. المحرّك المحلي جاهز؛ كرّر الجملة.':'الحد السحابي انتهى. اخترنا تعرّف المتصفح؛ كرّر الجملة. قد ترسل خدمة المتصفح صوتك.'}
+ if(next==='multilingual'){applyVoiceEngine('multilingual');return 'الحد السحابي انتهى. اخترنا المحرّك المحلي الجاهز؛ كرّر الجملة.'}
+ useLocal=!!selected||!nativeSpeech();applyVoiceEngine('standard');return 'الحد السحابي انتهى ولا يوجد محرك محلي جاهز. اختر المايك الافتراضي لاستخدام خدمة المتصفح، أو جهّز المحرك المحلي باختيارك.'
+}
+function transcribeWarmVosk(samples,signal){return new Promise((resolve,reject)=>{
+ if(!speechPack||signal?.aborted)return reject(Error('not ready'));
+ let asr,timer,done=false,events=0,parts=[];
+ const finish=(err,v)=>{if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener('abort',cancel);try{asr?.remove()}catch{}err?reject(err):resolve(v)};
+ const cancel=()=>finish(Error('cancelled'));
+ const receive=e=>{if(e?.result?.text?.trim())parts.push(e.result.text.trim());if(++events>=2)finish(null,parts.join(' '))};
+ try{asr=new speechPack.KaldiRecognizer(16000);asr.setWords(true);asr.on('result',receive);asr.on('partialresult',receive);asr.on('error',()=>finish(Error('recognizer error')));signal?.addEventListener('abort',cancel,{once:true});timer=setTimeout(()=>finish(Error('recognizer timeout')),25000);asr.acceptWaveformFloat(samples,16000);asr.retrieveFinalResult()}catch(e){finish(e)}
+})}
 function pcm16(samples,rate){
  const size=Math.floor(samples.length*16000/rate),out=new Float32Array(size);
  for(let i=0;i<size;i++){const a=i*rate/16000,z=Math.min(samples.length,(i+1)*rate/16000);let sum=0,w=0;for(let j=Math.floor(a);j<z;j++){const f=Math.max(0,Math.min(j+1,z)-Math.max(j,a));sum+=samples[j]*f;w+=f}out[i]=Math.max(-1,Math.min(1,w?sum/w:0))}return out;
 }
 function wav16(samples){const b=new ArrayBuffer(44+samples.length*2),d=new DataView(b),tag=(i,s)=>[...s].forEach((v,j)=>d.setUint8(i+j,v.charCodeAt(0)));tag(0,'RIFF');d.setUint32(4,b.byteLength-8,true);tag(8,'WAVE');tag(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,16000,true);d.setUint32(28,32000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);tag(36,'data');d.setUint32(40,samples.length*2,true);for(let i=0;i<samples.length;i++){const n=samples[i];d.setInt16(44+i*2,n<0?n*32768:n*32767,true)}return b}
 async function warmMulti(){if(multiSpeechModel)return multiSpeechModel;if(!multiSpeechLoading)multiSpeechLoading=(async()=>{const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;return pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{device:'wasm',dtype:'q8',progress_callback:p=>{if($('#studio')&&$('#voiceEngine')?.value==='multilingual'&&Number.isFinite(p.progress))tell('تجهيز ملفات النطق: '+Math.round(p.progress)+'٪ من الملف الحالي.')}})})();try{multiSpeechModel=await multiSpeechLoading;return multiSpeechModel}finally{multiSpeechLoading=null}}
-function pickVoiceEngine(){const box=$('#voiceEngine');if(!box)return;const next=box.value;if(next==='multilingual'&&!multiSpeechModel&&!multiSpeechLoading&&!confirm('المحرّك المحلي متعدد اللغات يحمّل ملفات جديدة (حوالي 50 ميغا أو أكثر) أول مرة. تبغى تبدأ التحميل؟')){box.value=voiceEngine;return}if(next==='cloud'&&!cloudSpeechAvailable){box.value=voiceEngine;return}voiceEngine=next;showMode();if(next==='multilingual'){tell('نجهز المحرك متعدد اللغات…');const t=token;warmMulti().then(()=>{if(t===token&&voiceEngine===next&&!rec)tell('المحرك جاهز. ابدأ النطق.')}).catch(()=>{if(t===token&&voiceEngine===next){tell('ما قدرنا نحمل المحرك. اختر المحرك العادي أو حاول مرة ثانية.')}})}}
-function setVoiceEngineUI(){const el=$('#voiceEngine');if(!el)return;el.value=voiceEngine==='cloud'&&!cloudSpeechAvailable?'standard':voiceEngine;voiceEngine=el.value;$('#voiceEngine').onchange=pickVoiceEngine;const t=token;fetch('/language',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(x=>{cloudSpeechAvailable=x.cloud===true;if(t===token&&$('#voiceEngine'))$('#voiceCloudOption').disabled=!cloudSpeechAvailable}).catch(()=>{});}
+function pickVoiceEngine(){const box=$('#voiceEngine');if(!box)return;const next=box.value;if(next==='multilingual'&&!multiSpeechModel&&!multiSpeechLoading&&!confirm('المحرّك المحلي متعدد اللغات يحمّل ملفات جديدة (حوالي 50 ميغا أو أكثر) أول مرة. تبغى تبدأ التحميل؟')){box.value=voiceEngine;return}if(next==='cloud'&&(!cloudSpeechAvailable||languageCapped('speech'))){box.value=voiceEngine;return}voiceEngineChoice=true;voiceEngine=next;showMode();if(next==='multilingual'){tell('نجهز المحرك متعدد اللغات…');const t=token;warmMulti().then(()=>{if(t===token&&voiceEngine===next&&!rec)tell('المحرك جاهز. ابدأ النطق.')}).catch(()=>{if(t===token&&voiceEngine===next){tell('ما قدرنا نحمل المحرك. اختر المحرك العادي أو حاول مرة ثانية.')}})}}
+function setVoiceEngineUI(){const el=$('#voiceEngine');if(!el)return;
+ if(!voiceEngineChoice||voiceEngine==='cloud'&&languageCapped('speech'))voiceEngine=defaultVoiceEngine();
+ el.value=voiceEngine;el.onchange=pickVoiceEngine;
+ const t=token,opt=$('#voiceCloudOption');
+ function refresh(){if(t!==token||!el.isConnected)return;opt.disabled=!cloudSpeechAvailable||languageCapped('speech');opt.textContent=languageCapped('speech')?'Whisper السحابي · انتهى الحد اليومي':cloudSpeechAvailable?'Whisper السحابي متعدد اللغات':'Whisper السحابي · غير متاح';if(!rec&&!locked&&(!voiceEngineChoice||voiceEngine==='cloud'&&opt.disabled))applyVoiceEngine(defaultVoiceEngine())}
+ refresh();fetch('/language',{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(x=>{cloudSpeechAvailable=x.cloud===true;refresh()}).catch(()=>{cloudSpeechAvailable=false;refresh()});
+}
 async function speakMulti(again=false){
  if(rec||locked||!$('#studio'))return;stopAudio();nameRetryPrefix='';const reading=$('#nameReading');if(reading)reading.hidden=true;const cloud=voiceEngine==='cloud',box=$('#heard'),job=rec={},live=()=>rec===job,ctl=new AbortController();let stream,ctx,source,processor,timer,loading=false,chunks=[],count=0,voiced=0,lastVoice=0;
  const release=()=>{try{processor?.disconnect();source?.disconnect()}catch{}stream?.getTracks().forEach(t=>t.stop());if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{})};
  job.abort=()=>{if(!live())return;rec=null;clearTimeout(timer);ctl.abort();release();chunks=[]};
- const fail=t=>{if(!live())return;job.abort();resetControls();tell(t);$('#record').textContent='جرّب مرّة ثانية'};
+ const fail=t=>{if(!live())return;job.abort();showMode();tell(t);$('#record').textContent='جرّب مرّة ثانية'};
  job.confirm=async()=>{if(!live()||loading)return;if(!ctx||!count||voiced<3)return fail('ما سمعت كلام واضح. قرّب من المايك وجرّب من جديد.');loading=true;clearTimeout(timer);$('#confirmVoice').disabled=true;$('#record').textContent='نراجع…';tell('نحوّل تسجيلك إلى كلمات…');const rate=ctx.sampleRate,pcm=new Float32Array(count);let n=0;for(const c of chunks){pcm.set(c,n);n+=c.length}chunks=[];release();const samples=pcm16(pcm,rate);
  timer=setTimeout(()=>fail('تأخّر التعرّف. جرّب مرة ثانية أو اختر المحرّك العادي.'),cloud?30000:60000);
- try{let text;if(cloud){const response=await fetch('/language',{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav16(samples),signal:ctl.signal,credentials:'same-origin'});if(!live())return;const out=await response.json().catch(()=>({}));if(!response.ok)return fail(response.status===429?'وصلت لحد التعرّف اليومي. استخدم خيار الجهاز.':response.status===401?'سجّل دخولك أول.':'خدمة النطق ما استجابت. جرّب خيار الجهاز.');text=out.text}else{const asr=await warmMulti();if(!live())return;const result=await asr(samples,{task:'transcribe'});text=result?.text}if(!live())return;const t=String(text||'').trim();if(!t)return fail('ما سمعنا كلام واضح. ما حسبناها خطأ.');box.textContent=displayWords(t);if(spoken(t)!==spoken(answer)&&!confident(t)){box.className='unclear';offerNameRetry(t);return fail('ما تأكدنا من كلامك. جرّب مرة ثانية؛ ما حسبناها غلط.')}job.abort();assess(t)}catch(e){if(live())fail('ما قدرنا نتعرف على التسجيل. جرّب مرة ثانية أو غيّر المحرك.')}};
+ try{let text;if(cloud){const response=await fetch('/language',{method:'POST',headers:{'Content-Type':'audio/wav'},body:wav16(samples),signal:ctl.signal,credentials:'same-origin'});if(!live())return;const out=await response.json().catch(()=>({}));if(response.status===429){
+ markLanguageCap('speech');const opt=$('#voiceCloudOption');if(opt){opt.disabled=true;opt.textContent='Whisper السحابي · انتهى الحد اليومي'}
+ clearTimeout(timer);timer=setTimeout(()=>fail('تأخّر المحرّك المحلي. جرّب مرة ثانية.'),60000);
+ if(multiSpeechModel){voiceEngineChoice=true;voiceEngine='multilingual';$('#voiceEngine').value=voiceEngine;tell('الحد السحابي انتهى؛ نراجع التسجيل نفسه على جهازك…');text=(await multiSpeechModel(samples,{task:'transcribe'}))?.text}
+ else if(speechPack){voiceEngineChoice=true;voiceEngine='standard';useLocal=true;$('#voiceEngine').value='standard';tell('الحد السحابي انتهى؛ نراجع التسجيل نفسه بالمحرّك المحلي…');text=await transcribeWarmVosk(samples,ctl.signal)}
+ else{job.abort();resetControls();tell(switchSpeechFallback());return}
+ }else if(!response.ok)return fail(response.status===401?'سجّل دخولك أول.':'خدمة النطق ما استجابت. جرّب خيار الجهاز.');else text=out.text}else{const asr=await warmMulti();if(!live())return;const result=await asr(samples,{task:'transcribe'});text=result?.text}if(!live())return;const t=String(text||'').trim();if(!t)return fail('ما سمعنا كلام واضح. ما حسبناها خطأ.');box.textContent=displayWords(t);if(spoken(t)!==spoken(answer)&&!confident(t)){box.className='unclear';offerNameRetry(t);return fail('ما تأكدنا من كلامك. جرّب مرة ثانية؛ ما حسبناها غلط.')}job.abort();showMode();assess(t)}catch(e){if(live())fail('ما قدرنا نتعرف على التسجيل. جرّب مرة ثانية أو غيّر المحرك.')}};
  for(const x of ['mic','refresh','record','local','voiceEngine'])if($('#'+x))$('#'+x).disabled=true;$('#confirmVoice').disabled=true;$('#cancelVoice').hidden=false;$('#nameRetry').hidden=true;box.textContent='';box.className='';
  try{if(!cloud&&!multiSpeechModel){tell('نجهّز ملفات المحرّك المحلي أول…');await warmMulti();if(!live())return}tell('نجهّز المايك…');const AudioEngine=window.AudioContext||window.webkitAudioContext;ctx=new AudioEngine();await ctx.resume();if(!live()){release();return}const got=await navigator.mediaDevices.getUserMedia({audio:{...(selected?{deviceId:{exact:selected}}:{}),channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(!live()){got.getTracks().forEach(t=>t.stop());return}stream=got;source=ctx.createMediaStreamSource(stream);processor=ctx.createScriptProcessor(2048,1,1);const rate=ctx.sampleRate;
  processor.onaudioprocess=e=>{if(!live()||loading)return;const v=e.inputBuffer.getChannelData(0),remain=Math.floor(rate*17)-count;if(remain<=0)return job.confirm();const copy=new Float32Array(v.subarray(0,remain));chunks.push(copy);count+=copy.length;let p=0;for(const x of copy)p+=x*x;if(Math.sqrt(p/copy.length)>.009){voiced++;lastVoice=count}if(count>=rate*17||(voiced>=3&&count-lastVoice>rate*1.3))job.confirm()};source.connect(processor);processor.connect(ctx.destination);$('#confirmVoice').disabled=false;$('#record').textContent='● أسمعك';tell(again?'كرّرها مرة ثانية.':'تكلّم الحين. بعد ما تخلص، اضغط تأكيد أو انتظر شوي. المحرك يعرض النص النهائي.');timer=setTimeout(()=>job.confirm(),17500);
@@ -1553,13 +1629,19 @@ function audioControlsFor(text,status){const box=document.createElement('div');b
 function attachSentenceAudio(){document.querySelectorAll('main .en,main [lang=en]').forEach(el=>{if(el.closest('.panel')?.querySelector(`button[onclick^="TrailVocab.say("]`))return;if(el.dataset.audioReady||el.closest('.sentence-audio')||el.matches('input,textarea,select')||el.closest('#heard,#trOut,.vocab-alphabet,.vocab-grid')||el.querySelector('[lang=en]'))return;const text=el.textContent.trim();if(!/[A-Za-z]/.test(text)||text.length<2||text.length>1000)return;const b=el.closest('button');if(b&&b.closest('.panel')&&b.querySelector('[lang=en]')!==el&&b!==el)return;if(b&&b.dataset.audioReady)return;const target=b||el;target.dataset.audioReady='1';if(target.nextElementSibling?.querySelector('button[onclick^="say("]'))return;target.after(audioControlsFor(text));})}
 async function playSentenceMedia(url,rate,show,position){const seq=sentenceSequence;const player=sentencePlayer=new Audio();player.src=url;player.playbackRate=rate;player.preservesPitch=true;player.webkitPreservesPitch=true;try{if(position){await new Promise((resolve,reject)=>{player.onloadedmetadata=resolve;player.onerror=reject;player.load()});if(seq!==sentenceSequence)return;player.currentTime=position.start}await player.play();if(seq!==sentenceSequence){player.pause();return}show('استمع…');if(position){sentenceTimer=setInterval(()=>{if(seq===sentenceSequence&&player.currentTime>=position.start+position.duration-.01){clearInterval(sentenceTimer);sentenceTimer=null;player.pause();show('انتهى المقطع.')}},25)}player.onended=()=>{if(seq===sentenceSequence)show('انتهى المقطع.')};player.onerror=()=>{if(seq===sentenceSequence)show('تعذر تشغيل التسجيل.')}}catch{if(seq===sentenceSequence)show('اضغط استماع مرة ثانية إذا كان المتصفح منع التشغيل.')}
 }
+function playDeviceQuotaVoice(text,rate,show,seq){if(seq!==sentenceSequence)return;try{
+ if(!window.speechSynthesis||!globalThis.SpeechSynthesisUtterance)throw Error('unavailable');
+ const voices=window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)),voice=voices.find(v=>/^en-US$/i.test(v.lang))||voices[0];if(!voice)throw Error('no local English voice');const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=rate;u.onstart=()=>{if(seq===sentenceSequence)show('صوت الجهاز (الحد السحابي انتهى)؛ قد تختلف اللهجة.')};u.onend=()=>{if(seq===sentenceSequence)show('انتهى صوت الجهاز البديل.')};u.onerror=()=>{if(seq===sentenceSequence)show('ما قدر الجهاز يشغّل الصوت. جرّب مرة ثانية.')};
+ show('نستخدم صوت الجهاز مؤقتًا؛ قد تختلف اللهجة.');window.speechSynthesis.speak(u)
+ }catch{if(seq===sentenceSequence)show('الحد السحابي انتهى ولا يوجد صوت جهاز مدعوم. التسجيلات الثابتة ما زالت متاحة.')}}
 async function listenSentence(text,rate,show){stopAudio();cancelSpeech();const seq=sentenceSequence;show('جارٍ تجهيز الصوت…');const fixed=staticSentence(text);
  if(fixed?.path){return playSentenceMedia(fixed.path,rate,show)}
  if(fixed?.key&&rate===1||fixed?.slow&&rate<1){return playRecorded([rate<1?fixed.slow:fixed.key],1,{onStart:()=>show('استمع للتسجيل الأمريكي.'),onEnd:()=>show('انتهى المقطع.'),onError:()=>show('تعذر تشغيل التسجيل.')})}
  try{if(fixed?.key){const [group,start,duration]=studyAudioManifest[fixed.key];const r=await fetch('audio/study-'+group+'.b64',{cache:'force-cache'});if(!r.ok)throw Error('missing');const t=atob((await r.text()).trim()),b=Uint8Array.from(t,x=>x.charCodeAt(0));if(seq!==sentenceSequence)return;sentenceUrl=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));return playSentenceMedia(sentenceUrl,rate,show,{start,duration})}
+ if(languageCapped('tts'))return playDeviceQuotaVoice(text,rate,show,seq);
  if(!cloudSpeechAvailable){const r=await fetch('/language',{cache:'no-store'});cloudSpeechAvailable=r.ok&&(await r.json()).cloud===true;if(seq!==sentenceSequence)return}
  if(!cloudSpeechAvailable){show('هذا النص الخاص يحتاج خدمة النطق السحابية. لم تُفعّل بعد.');return}
- const ctl=sentenceRequest=new AbortController(),r=await fetch('/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'speak',text}),signal:ctl.signal});if(!r.ok){const x=await r.json().catch(()=>({}));if(seq===sentenceSequence)show(x.message||'ما اشتغلت خدمة الصوت.');return}const b=await r.blob();if(seq!==sentenceSequence)return;sentenceUrl=URL.createObjectURL(b);return playSentenceMedia(sentenceUrl,rate,show)
+ const ctl=sentenceRequest=new AbortController(),r=await fetch('/language',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'speak',text}),signal:ctl.signal});if(r.status===429){markLanguageCap('tts');if(seq===sentenceSequence)return playDeviceQuotaVoice(text,rate,show,seq);return}if(!r.ok){const x=await r.json().catch(()=>({}));if(seq===sentenceSequence)show(x.message||'ما اشتغلت خدمة الصوت.');return}const b=await r.blob();if(seq!==sentenceSequence)return;sentenceUrl=URL.createObjectURL(b);return playSentenceMedia(sentenceUrl,rate,show)
  }catch{if(seq===sentenceSequence)show('تعذر تشغيل الصوت. جرّب مرة ثانية.')}}
 
 if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>attachSentenceAudio());mo.observe(main,{childList:true,subtree:true})}
