@@ -2,11 +2,12 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e1222;color:#f6f7ff;font:16px/1.65 Tahoma,Arial,sans-serif}main,header{width:min(1100px,92%);margin:auto}header,nav,.row,.stats{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:92px}strong{font:900 24px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:7px}em,small,.active{color:#68efd1;font-style:normal}button,input{font:inherit;color:inherit;border:1px solid #303853;background:#1a2037;border-radius:14px;padding:12px 18px;font-weight:bold;cursor:pointer}button:hover,button:focus-visible,.selected{border-color:#65e7ce;color:#76ffda}button:active{transform:scale(.97)}nav button,.link{background:none;border:0;color:#aab4d0;padding:9px}nav .active{background:#203437}b{color:#ffd27a}.stats{direction:ltr;font:bold 15px Arial}.stats span{padding:10px 14px;background:#1b2035;border-radius:24px}section,.panel{border-radius:24px;overflow:hidden;border:1px solid #303650;background:#171d33}section{position:relative;isolation:isolate;background:#202340}canvas,section:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}section:after{content:'';background:linear-gradient(90deg,transparent 32%,#14193288 58%,#10152ce8)}article{padding:42px 5%;max-width:550px}h1{font-size:clamp(30px,4vw,48px);line-height:1.3;margin:12px 0}p{color:#c0c9e2;margin:8px 0 20px}small{font-weight:bold;font-size:14px}.primary{background:#6ce8c8;color:#0a2930;border:none;box-shadow:0 4px #29998a;padding:12px 28px}.primary:hover,.primary:focus-visible{background:#9effde;color:#13253a}h2{font-size:22px;margin:24px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{text-align:right;padding:20px;border-radius:18px}.card i{font:bold 18px Arial;background:#302e54;color:#c1adff;padding:11px;border-radius:12px}.card:nth-child(3n+1) i{background:#183b40;color:#70e7cf}.card:nth-child(3n) i{background:#41303b;color:#ffbf91}.card h2{margin:14px 0 0;font-size:19px}.muted,footer{color:#a5afcc;font-size:14px;font-weight:400}progress{width:100%;height:7px;display:block;margin-top:14px;border:0;border-radius:20px;overflow:hidden;background:#343c56}progress::-webkit-progress-bar{background:#343c56}progress::-webkit-progress-value{background:#6ae5c6}footer{text-align:center;padding:30px 0}.panel{max-width:710px;margin:16px auto;padding:clamp(16px,4vw,40px)}.panel button:not(.link),input{width:100%;margin:6px 0}.en,[lang=en]{direction:ltr;font-family:Arial;line-height:1.5;overflow-wrap:anywhere}.en{font-size:24px;background:#232b47;padding:18px;border-radius:14px;text-align:left;margin:16px 0}input{background:#10152a;cursor:text;font-size:18px}summary{cursor:pointer;color:#ffd18b;margin:15px 0}#feedback{color:#ffcb88;margin-top:10px}svg{width:40px}button:disabled{opacity:.55;cursor:default}
 @media(max-width:730px){header{flex-wrap:wrap;height:auto;padding:17px 0;gap:10px}nav{order:3;width:100%;gap:0}nav button{font-size:14px}strong{font-size:20px}.stats span{padding:8px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.card{padding:14px 11px}.card h2{font-size:16px}article{padding:22px 20px 162px}section:after{background:linear-gradient(#14182ef5 10%,#17192d98 49%,transparent 75%)}canvas{top:auto;height:265px}h2{font-size:19px}.card .row{gap:3px}.card .muted{font-size:12px}article p{font-size:15px;margin-bottom:11px}.en{font-size:21px}}
+select{display:block;width:100%;background:#11172b;color:white;font:inherit;border:1px solid #394563;padding:13px;border-radius:12px;margin:7px 0 15px}label{display:block;margin:13px 0}main>.row{flex-wrap:wrap}main>.row button{padding:9px;font-size:14px}#sound,#notice{color:#ffce87}#auth{margin-top:12px;padding-top:8px}#auth h2{margin:7px 0}main:has(#auth) article{padding:18px}main:has(#auth) h1{font-size:25px}
 </style>
-<header><strong dir=ltr><svg viewBox="0 0 42 38"><path fill="#65ebcd" d="M0 34L17 4l8 14 5-8 12 24H23l-6-11-6 11z"/><path fill="#0e1222" d="M11 22l6-11 6 11-6-4z"/></svg>Trail <em>English</em></strong><nav></nav><div class=stats></div></header><main></main><footer>Trail English　·　<span id=status>تقدّمك محفوظ في هذا المتصفح</span></footer>
+<header><strong dir=ltr><svg viewBox="0 0 42 38"><path fill="#65ebcd" d="M0 34L17 4l8 14 5-8 12 24H23l-6-11-6 11z"/><path fill="#0e1222" d="M11 22l6-11 6 11-6-4z"/></svg>Trail <em>English</em></strong><nav></nav><div class=stats></div></header><main></main><footer>Trail English　·　<span id=status>جارٍ التحميل</span></footer>
 <script>
 const levels=['A1','A2','B1','B2','C1','C2'],names=['مخيّم البداية','محطة القطار','مدينة الأضواء','استوديو البث','قمّة الابتكار','مجلس الرحّالة']
-const data=`أول لقاء|What's your name?|My name is Sam.|اسمي سام.|name تعني اسم. عرّف بنفسك بعد My name is
+const data=`أول لقاء|What's your name?|My name is …|اسمي …|name تعني اسم. عرّف بنفسك بعد My name is
 بلدك|Where are you from?|I'm from Saudi Arabia.|أنا من السعودية.|استخدم from قبل اسم البلد.
 البحث عن الخيمة|Where is the tent?|It's near the lake.|إنها قرب البحيرة.|near تعني بالقرب من.
 وقت العشاء|Are you hungry?|Yes, I'd like some bread.|نعم، أود بعض الخبز.|I'd like طريقة مهذبة للطلب.
@@ -45,11 +46,119 @@ const data=`أول لقاء|What's your name?|My name is Sam.|اسمي سام.|n
 const $=s=>document.querySelector(s),main=$('main'),day=()=>new Date().toLocaleDateString('sv-SE')
 const currentMission=()=>id
 let s={done:[],errors:[],daily:{},next:0},id,step,mode,rec,token=0,missed=false,level=0
-try{Object.assign(s,JSON.parse(localStorage.trail||'{}'))}catch{}
-function save(){try{localStorage.trail=JSON.stringify(s)}catch{$('#status').textContent='الحفظ غير متاح في هذا المتصفح'}}
+let username='',revision=0,queue=Promise.resolve(),unsaved=false
+const note=t=>$('#status').textContent=t
+async function api(action,extra={}){
+ const r=await fetch('/account',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),keepalive:true})
+ if(!r.ok)throw r.status
+ return r.json()
+}
+function save(){
+ const owner=username,state=structuredClone(s)
+ note('جارٍ الحفظ…')
+ queue=queue.then(async()=>{
+ if(owner!==username)return
+ try{const a=await api('save',{owner,state,rev:revision});revision=a.rev;unsaved=false;note('تم الحفظ في حساب '+owner)}
+ catch(e){unsaved=true;note(e===409?'تغيّر التقدّم بجهاز آخر. حدّث الصفحة لجلبه.':e===401?'انتهت الجلسة. حدّث الصفحة للدخول.':'تعذّر الحفظ. تحقّق من الاتصال.')}
+ })
+}
+const countries='AW AF AO AI AX AL AD AE AR AM AS AQ TF AG AU AT AZ BI BE BJ BQ BF BD BG BH BS BA BL BY BZ BM BO BR BB BN BT BV BW CF CA CC CH CL CN CI CM CD CG CK CO KM CV CR CU CW CX KY CY CZ DE DJ DM DK DO DZ EC EG ER EH ES EE ET FI FJ FK FR FO FM GA GB GE GG GH GI GN GP GM GW GQ GR GD GL GT GF GU GY HK HM HN HR HT HU ID IM IN IO IE IR IQ IS IL IT JM JE JO JP KZ KE KG KH KI KN KR KW LA LB LR LY LC LI LK LS LT LU LV MO MF MA MC MD MG MV MX MH MK ML MT MM ME MN MP MZ MR MS MQ MU MW MY YT NA NC NE NF NG NI NU NL NO NP NR NZ OM PK PA PN PE PH PW PG PL PR KP PT PY PS PF QA RE RO RU RW SA SD SN SG GS SH SJ SB SL SV SM SO PM RS SS ST SR SK SI SE SZ SX SC SY TC TD TG TH TJ TK TM TL TO TT TN TR TV TW TZ UG UA UM UY US UZ VA VC VE VG VI VN VU WF WS YE ZA ZM ZW XK'.split(' '),arRegion=new Intl.DisplayNames(['ar'],{type:'region'}),enRegion=new Intl.DisplayNames(['en'],{type:'region'})
+countries.sort((a,b)=>arRegion.of(a).localeCompare(arRegion.of(b),'ar'))
+let personal=[],firstName,region,profileAudio={}
+const picks={gaming:['gaming','ألعاب الفيديو'],reading:['reading','القراءة'],swimming:['swimming','السباحة'],football:['playing soccer','لعب كرة القدم'],travel:['traveling','السفر'],coding:['coding','البرمجة'],drawing:['drawing','الرسم'],music:['listening to music','سماع الموسيقى'],cooking:['cooking','الطبخ']}
+const ages='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ')
+function numberWord(v){return v<20?ages[v]:v<100?['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'][Math.floor(v/10)]+(v%10?'-'+ages[v%10]:''):'one hundred'+(v>100?' '+numberWord(v-100):'')}
+function personalize(){
+ const p=s.profile||{}
+ firstName=p.name||username.replace(/[_0-9]+/g,' ').trim()
+ firstName=firstName[0].toUpperCase()+firstName.slice(1)
+ region=countries.includes(p.country)?p.country:''
+ const english=region?({US:'the United States',GB:'the United Kingdom',AE:'the United Arab Emirates',NL:'the Netherlands',PH:'the Philippines',MV:'the Maldives',BS:'the Bahamas',GM:'the Gambia',DO:'the Dominican Republic',PS:'Palestine',CZ:'Czechia',CD:'the Democratic Republic of the Congo',CG:'the Republic of the Congo',HK:'Hong Kong',MO:'Macao'}[region]||enRegion.of(region)):''
+ data[0][2]='My name is '+firstName+'.';data[0][3]='اسمي '+firstName+'.'
+ data[1][2]=english?"I'm from "+english+'.':"I'm from Saudi Arabia."
+ data[1][3]=region?'أنا من '+arRegion.of(region)+'.':'أنا من السعودية.'
+ data[1][0]=region?'بلدك':'البلد · مثال'
+ personal=[0];if(region)personal.push(1)
+ data.length=36;profileAudio={}
+ function add(j,k,title,q,a,ar,hint,clip,part){
+ data[j]=[title,q,a,ar,hint];personal.push(j);profileAudio[j]=[k,clip,part]
+ }
+ if(p.age)add(36,'age','عمرك','How old are you?','I am '+numberWord(+p.age)+' years old.','عمري '+p.age+' سنة.','نستخدم I am للتعبير عن العمر. اكتب العدد بالحروف.',+p.age>=10&&+p.age<=40?p.age:null,numberWord(+p.age)+' years old')
+ if(p.city)add(37,'city','مدينتك','Where do you live?','I live in '+p.city+'.','أسكن في '+p.city+'.','نستخدم in مع المدن.',['mecca','makkah','jeddah','riyadh'].includes(p.city.toLowerCase())?'city-'+p.city.toLowerCase():null,p.city)
+ if(Object.hasOwn(picks,p.hobby)){const [en,ar]=picks[p.hobby];add(38,'hobby','هوايتك','What do you do for fun?','I enjoy '+en+'.','أستمتع بـ'+ar+'.','بعد enjoy نستخدم فعلًا ينتهي بـ ing.',['gaming','reading','swimming','football'].includes(p.hobby)?'hobby-'+p.hobby:null,en)}
+ if(p.food)add(39,'food','أكلتك المفضلة',"What's your favorite food?",'My favorite food is '+p.food+'.','أكلتي المفضلة هي '+p.food+'.','favorite تعني المفضّل.',['pizza','kabsa'].includes(p.food.toLowerCase())?'food-'+p.food.toLowerCase():null,p.food)
+}
+function editProfile(){
+ const p=s.profile||{}
+ const field=(key,label,ph)=>`<label>${label}<input dir=ltr name="${key}" maxlength=32 pattern="[A-Za-z][A-Za-z ']{0,31}" title="اكتبها بالحروف الإنجليزية" placeholder="${ph}" value="${p[key]||''}"></label>`
+ set(`<form id=profile class=panel><small>حسابك · ${username}</small><h2>عرّفنا عليك</h2><p>كل الخانات اختيارية. اكتب الاسم والمدينة والأكلة بالإنجليزية عشان تتدرّب عليها. تنحفظ إجاباتك في حسابك وتقدر تمسح أي خانة وتحفظ.</p>
+ ${field('name','اسمك في الدروس',firstName)}
+ <label>من أي بلد أنت؟<select name=country><option value="">بدون تحديد</option>${countries.map(c=>`<option value="${c}" ${p.country===c?'selected':''}>${arRegion.of(c)} · ${enRegion.of(c)}</option>`).join('')}</select></label>
+ <label>كم عمرك؟<input type=number inputmode=numeric min=2 max=119 name=age placeholder="18" value="${p.age||''}"></label>
+ ${field('city','في أي مدينة تسكن؟','Makkah')}
+ <label>وش هوايتك؟<select name=hobby><option value="">بدون تحديد</option>${Object.entries(picks).map(([k,v])=>`<option value="${k}" ${p.hobby===k?'selected':''}>${v[1]}</option>`).join('')}</select></label>
+ ${field('food','وش أكلتك المفضلة؟','Kabsa')}
+ <p class=muted>قد يستخدم جهازك خدمة النطق لقراءة الإجابات المخصّصة. استخدم اسمًا مستعارًا إذا تحب.</p><button class=primary>حفظ وتخصيص الأسئلة</button><button type=button class=link onclick="home()">الرجوع للمغامرات</button><div id=notice role=status></div></form>`)
+ $('#profile').onsubmit=async e=>{
+ e.preventDefault();const f=e.target,values=Object.fromEntries(new FormData(f))
+ for(const key in values)values[key]=values[key].trim().replace(/ +/g,' ')
+ if(values.age)values.age=String(Number(values.age))
+ const old=s.profile;s.profile=values;personalize();f.querySelector('.primary').disabled=true
+ save();await queue
+ if(unsaved){s.profile=old;personalize();f.querySelector('.primary').disabled=false;$('#notice').textContent='تعذّر حفظ البيانات. حدّث الصفحة ثم أعد المحاولة.'}
+ else if(f.isConnected)myQuestions()
+ }
+}
+function myQuestions(){
+ set(`<div class=panel><small>تدريب شخصي · ${firstName}</small><h2>أسئلة عنّي</h2><p>اختر سؤالًا وتدرّب على إجابتك بالاستماع والترتيب والكتابة والنطق. أضف معلومات أكثر لفتح أسئلة جديدة.</p>${btn('تعديل معلوماتي','editProfile()','primary')}${personal.map(j=>btn('<span lang=en>'+data[j][1]+'</span>','start('+j+',0,\'personal\')')).join('')}${btn('العودة للخريطة','home()','link')}</div>`)
+}
+
+function loginForm(create=false){
+ $('nav').innerHTML=$('.stats').innerHTML=''
+ note('حسابك خاص بموقع Trail English')
+ main.innerHTML=`<section><canvas width=540 height=170></canvas><article><small>TRAIL ENGLISH</small><h1>رحلتك مع الإنجليزية</h1></article></section>
+ <form class=panel id=auth><h2>${create?'إنشاء حساب':'تسجيل الدخول'}</h2>
+ <label>اسم المستخدم<input required pattern="[A-Za-z][A-Za-z0-9_]{1,23}" name=user autocomplete=username dir=ltr autocapitalize=none spellcheck=false maxlength=24 placeholder="Ahmed"></label>
+ <div class=muted>اكتب اسمك بالإنجليزية ليظهر في الدروس. ابدأ بحرف، ويمكن إضافة أرقام أو _ (2–24 خانة).</div>
+ <label>كلمة المرور<input required minlength=8 maxlength=128 name=pass type=password dir=ltr autocomplete="${create?'new-password':'current-password'}"></label>
+ <p class=muted>8 خانات على الأقل. احتفظ بها لعدم وجود استرجاع بالبريد.</p>
+ <div role=alert id=feedback></div><button class=primary>${create?'إنشاء حساب وبدء الرحلة':'دخول'}</button>
+ <button type=button class=link onclick="loginForm(${!create})">${create?'لدي حساب · دخول':'مستخدم جديد؟ أنشئ حسابك'}</button></form>`
+ art()
+ $('#auth').onsubmit=async e=>{
+ e.preventDefault();const form=e.target,user=form.user.value,pass=form.pass.value
+ form.querySelectorAll('button').forEach(b=>b.disabled=true)
+ $('#feedback').textContent='لحظة…'
+ try{
+ const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits'])
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('trail-english-v1:'+user.toLowerCase()),iterations:600000,hash:'SHA-256'},key,256)
+ const secret=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')
+ enter(await api(create?'register':'login',{user,secret}));if(create)editProfile()
+ }catch(err){
+ form.querySelectorAll('button').forEach(b=>b.disabled=false)
+ $('#feedback').textContent=({401:'الاسم أو كلمة المرور غير صحيحة',409:'هذا الاسم مستخدم، جرّب إضافة رقم',429:'محاولات كثيرة، حاول بعد عشر دقائق'})[err]||'تعذّر الاتصال بالحساب. حاول مرة ثانية.'
+ }}
+}
+function enter(a){
+ username=a.name;revision=a.rev;s=a.s||{done:[],errors:[],daily:{},next:0}
+ personalize()
+ note('تقدّمك مرتبط بحساب '+username)
+ home()
+ }
+function offerImport(){
+ try{if(!s.done.length&&localStorage.trail&&JSON.parse(localStorage.trail).done?.length){
+ main.insertAdjacentHTML('afterbegin','<div class=panel id=old>فيه تقدّم سابق على هذا الجهاز. هل يخصك؟'+btn('نقله إلى حسابي','importOld()')+btn('تجاهل','document.getElementById(&quot;old&quot;).remove()')+'</div>')}}catch{}
+}
+async function importOld(){const old=JSON.parse(localStorage.trail);s={...s,...old,profile:s.profile};save();await queue;if(!unsaved)localStorage.removeItem('trail');home()}
+async function logout(){
+ stopAudio();await queue
+ if(unsaved&&!confirm('لم يتم حفظ آخر تغييراتك. تسجيل الخروج؟'))return
+ try{await api('logout');location.reload()}catch{note('تعذّر تسجيل الخروج، أعد المحاولة')}
+}
+async function boot(){note('جارٍ فتح حسابك…');try{enter(await api('me'))}catch(e){if(e===401)loginForm();else main.innerHTML='<div class=panel>تعذّر فتح الحساب'+btn('إعادة المحاولة','boot()')+'</div>'}}
 function btn(label,act,cls=''){return `<button class="${cls}" onclick="${act}">${label}</button>`}
 function set(html,n=0){
- token++;if(rec){rec.abort();rec=null}window.speechSynthesis?.cancel()
+ token++;if(rec){rec.abort();rec=null}stopAudio()
  $('nav').innerHTML=['المغامرات','تدريب سريع','المراجعة','تقدّمي'].map((x,i)=>btn(x,['home()','gym()','review()','stats()'][i],i===n?'active':'')).join('')
  $('.stats').innerHTML='<span><b>✦ '+s.done.length*50+' XP</b></span><span><em>'+ (s.daily[day()]||0)+'/3</em> ◎</span>'
  main.innerHTML=html;window.scrollTo(0,0)
@@ -57,9 +166,9 @@ function set(html,n=0){
 const slots=l=>Array.from({length:6},(_,i)=>l*6+i),count=l=>slots(l).filter(i=>s.done.includes(i)).length,bar=(v,m)=>`<progress value="${v}" max="${m}"></progress>`
 function home(){
  let a=s.next,l=Math.floor(a/6)
- set(`<section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
+ set(`<div class=row style="margin-bottom:12px"><small>أهلًا، <bdi>${firstName}</bdi></small>${btn('أسئلة عنّي','myQuestions()')}${btn('تسجيل الخروج','logout()','link')}</div><section><canvas width=540 height=170></canvas><article><small>✦　${levels[l]}　 /　${names[l]}　 /　المهمة ${a%6+1}</small><h1>${data[a][0]}</h1><p>${a===0?'قابل مرشد المخيّم وعرّف بنفسك بالإنجليزية يا '+firstName+'.':'اسمع السؤال وردّ بالإنجليزية في خمس خطوات.'}</p>${btn(s.done.length?'تابع المغامرة　←':'ابدأ المغامرة　←','start('+a+')','primary')}</article></section>
  <div class=row><h2>خريطة الرحلة</h2><span class=muted>${s.done.length} من 36 مهمة</span></div><div class=grid>${names.map((x,i)=>btn(`<div class=row><i>${levels[i]}</i><span class=muted>${count(i)} / 6 مهام</span></div><h2>${x}　<span style="float:left">←</span></h2>${bar(count(i),6)}`,'world('+i+')','card')).join('')}</div>`)
- art()
+ art();offerImport()
 }
 function art(){
  let c=$('canvas'),w=c.width=innerWidth<=730?Math.floor(c.clientWidth*.62):540,h=170,g=c.getContext('2d'),seed=37,r=()=>((seed=seed*16807%2147483647)/2147483647),rect=(x,y,b,a,color)=>{g.fillStyle=color;g.fillRect(x|0,y|0,b|0,a|0)},sky=g.createLinearGradient(0,0,0,162)
@@ -94,7 +203,7 @@ const shuffle=a=>{for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(
 function start(i,k=0,m='story'){id=i;mode=m;step=k;missed=false;if(m==='story'){s.next=i;save()}task()}
 function advance(){step++;task()}
 function task(){
- locked=false;let [title,q,a,ar,hint]=data[id],k=step,body='',l=Math.floor(id/6)
+ locked=false;let [title,q,a,ar,hint]=data[id],k=step,body='',l=id>=36?0:Math.floor(id/6)
  answer=a
  if(k<2){
  let col=k?3:2
@@ -103,29 +212,65 @@ function task(){
  }else if(k===2){words=shuffle(a.replace(/[.?!]$/,'').split(' '));chosen=[];body='<p>رتّب الردّ واضغط على الكلمة لإرجاعها.</p>'+ar+'<div id=tiles dir=ltr></div>'+btn('تحقّق','check(norm(chosen.map(i=>words[i]).join(\' \'))===norm(answer))','primary')}
  else if(k===3)body='<p>اكتب الردّ اللي تعلّمته من الذاكرة.</p>'+ar+'<input dir=ltr lang=en autocomplete=off autocapitalize=off spellcheck=false placeholder="Type your reply…" id=reply onkeydown="if(event.key===\'Enter\')writeCheck()">'+btn('تحقّق','writeCheck()','primary')+listen(2)
  else body='<p>اسمع الجملة وقلّد إيقاعها. الميكروفون يقارن الكلمات وقد يرسل متصفحك الصوت لخدمة التعرّف لديه.</p><div class=en>'+a+'</div>'+listen(2)+btn('تحدّث الآن','speak()','primary')+'<div id=heard dir=ltr></div>'+btn('تدرّبت بنفسي · إنهاء','finish()','link')
- set(`<div class=panel><div class=row><small>${levels[l]} · ${title}</small>${btn('خروج ×',mode==='quick'?'gym()':'world('+l+')','link')}</div>${mode==='story'?bar(k+1,5):''}<h2>${skills[k]}</h2>${body}<div role=status id=feedback></div><details><summary>تلميح وشرح</summary>${hint}<div lang=en>${a}</div>${ar}</details></div>`,mode==='quick'?1:0)
+ set(`<div class=panel><div class=row><small>${levels[l]} · ${title}</small>${btn('خروج ×',mode==='personal'?'myQuestions()':mode==='quick'?'gym()':'world('+l+')','link')}</div>${mode!=='quick'?bar(k+1,5):''}<h2>${skills[k]}</h2>${body}<div role=status id=feedback></div><details><summary>تلميح وشرح</summary>${hint}<div lang=en>${a}</div>${ar}</details></div>`,mode==='quick'?1:0)
  if(k===2)tiles()
+ if(k!==2){player.preload='auto';player.src=fileFor(id,k===0?1:2)}
 }
 function tiles(){let tile=(i,act)=>`<button style="width:auto;margin:4px;padding:8px 11px" onclick="${act};tiles()">${words[i]}</button>`
  $('#tiles').innerHTML='<div style="border-bottom:1px dashed #858bab;min-height:65px;margin:12px 0">'+chosen.map((i,j)=>tile(i,'chosen.splice('+j+',1)')).join('')+'</div>'+words.map((x,i)=>chosen.includes(i)?'':tile(i,'chosen.push('+i+')')).join('')}
-function listen(n){return '<div class=row>'+btn('▶ استمع','say(currentMission(),'+n+')')+btn('ببطء','say(currentMission(),'+n+',.7)')+'</div><div id=sound></div>'}
-function say(i,n,rate=.95){let t=token,fail=()=>{if(t===token)($('#sound')||$('#status')).textContent='تعذّر الصوت · '+data[i][n]}
- try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(data[i][n]);u.lang='en-US';u.rate=rate;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}}
-const norm=x=>x.toLowerCase().replace(/[’']/g,'').replace(/[^a-z ]/g,' ').trim().replace(/ +/g,' ')
+const player=new Audio(),namesRecorded='ahmed ahmad mohammed sara ali omar khalid fahad nora abdullah salem maha reem lama rayan yousef'.split(' ')
+let playId=0,timer
+function stopAudio(){
+ playId++;clearTimeout(timer);player.onended=player.onerror=null;player.pause();window.speechSynthesis?.cancel()
+ if($('#sound'))$('#sound').textContent=''
+}
+function listen(n){return '<div class=row>'+btn('▶ استمع','say(currentMission(),'+n+')')+btn('ببطء','say(currentMission(),'+n+',.78)')+'</div><div class=row>'+btn('تكرار ×3','say(currentMission(),'+n+',.88,3)','link')+btn('إيقاف','stopAudio()','link')+'</div><div id=sound role=status></div>'+(step===1?'<details><summary>عرض النص الإنجليزي</summary><div class=en>'+data[id][n]+'</div></details>':'')}
+function fileFor(i,n){
+ if(i>=36){const [k,clip]=profileAudio[i];return 'audio/p-'+(n===1?k:clip||k+'-a')+'.mp3'}
+ if(i===1&&n===2&&region&&region!=='SA')return 'audio/p-'+('EG AE KW QA OM BH YE SY JO IQ PS MA DZ TN US GB'.split(' ').includes(region)?region:'from')+'.mp3'
+ const key=firstName.toLowerCase()
+ return i===0&&n===2?'audio/name-'+(namesRecorded.includes(key)?key:'')+'.mp3':'audio/'+i+'-'+n+'.mp3'
+}
+function say(i,n,rate=1,total=1){
+ stopAudio();if(rec){rec.abort();rec=null}
+ const uid=playId,path=fileFor(i,n),el=$('#sound'),text=data[i][n]
+ let round=0
+ const msg=x=>{if(el&&uid===playId)el.textContent=x}
+ const next=()=>{if(uid!==playId)return;if(round<total){msg('دورك تردّد الجملة…');timer=setTimeout(run,1800)}else msg('')}
+ function voice(t){
+ if(uid!==playId)return
+ const fail=()=>{if(uid===playId)(el||$('#status')).textContent='تعذّر النطق · '+t}
+ try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9*rate;u.onend=next;u.onerror=fail;speechSynthesis.speak(u)}catch{fail()}
+ }
+ function run(){
+ if(uid!==playId)return
+ round++;msg(total>1?'الاستماع '+round+' من '+total:'جارٍ التشغيل…')
+ let failed=false
+ const fallback=()=>{if(!failed&&uid===playId){failed=true;voice(text)}}
+ player.onerror=fallback
+ player.onended=()=>{if(uid===playId)path.endsWith('name-.mp3')?voice(firstName):path.endsWith('p-from.mp3')?voice(text.slice(9)):path.endsWith('-a.mp3')?voice(profileAudio[i][2]):next()}
+ if(player.getAttribute('src')!==path)player.src=path
+ player.currentTime=0;player.preservesPitch=true;player.webkitPreservesPitch=true;player.playbackRate=rate
+ player.play().catch(fallback)
+ }
+ run()
+}
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9_ ]/g,' ').trim().replace(/ +/g,' ')
 function writeCheck(){let v=norm($('#reply').value);if(!v)return;check(v===norm(answer));if(!locked){let a=norm(answer).split(' '),p=a.findIndex((x,i)=>v.split(' ')[i]!==x);$('#feedback').textContent+=p<0?' احذف الكلمات الزائدة.':' راجع الكلمة رقم '+(p+1)+'، تبدأ بحرف '+a[p][0]}}
 function check(ok,el){
  if(locked)return
- if(!ok){missed=true;if(!s.errors.includes(id))s.errors.push(id);save();if(el)el.style.borderColor='#ec8c86';$('#feedback').textContent='حاول مرة ثانية. راجع التلميح إذا احتجت.';return}
- locked=true;$('.panel').innerHTML='<small>✓　أحسنت</small><div class=en>'+answer+'</div>'+data[id][3]+'<p>'+data[id][4]+'</p>'+btn('التالي　←',mode==='quick'||step===4?'finish()':'advance()','primary')
+ if(!ok){missed=true;if(id<36&&!s.errors.includes(id))s.errors.push(id);save();if(el)el.style.borderColor='#ec8c86';$('#feedback').textContent='حاول مرة ثانية. راجع التلميح إذا احتجت.';return}
+ stopAudio();locked=true;$('.panel').innerHTML='<small>✓　أحسنت</small><div class=en>'+answer+'</div>'+data[id][3]+'<p>'+data[id][4]+'</p>'+btn('التالي　←',mode==='quick'||step===4?'finish()':'advance()','primary')
 }
 function speak(){
  let t=token,fail=()=>{if(t===token)$('#feedback').textContent='تعذّر التعرّف. تأكد من إذن الميكروفون أو تدرّب بنفسك.'}
- try{window.speechSynthesis?.cancel();if(rec)rec.abort();let r=rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-US';r.onresult=e=>{if(t!==token||rec!==r)return;let v=e.results[0][0].transcript;$('#heard').textContent=v;check(norm(v)===norm(answer))};r.onerror=()=>{if(rec===r&&!locked)fail()};r.onend=()=>{if(rec===r){rec=null;if($('#feedback')?.textContent==='أسمعك الآن…')fail()}};r.start();$('#feedback').textContent='أسمعك الآن…'}catch{fail()}}
+ try{stopAudio();if(rec)rec.abort();let r=rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();r.lang='en-US';r.onresult=e=>{if(t!==token||rec!==r)return;let v=e.results[0][0].transcript;$('#heard').textContent=v;check(norm(v.replace(/\b(\d{1,2}|1[01]\d)\b/g,x=>numberWord(+x)))===norm(answer))};r.onerror=()=>{if(rec===r&&!locked)fail()};r.onend=()=>{if(rec===r){rec=null;if($('#feedback')?.textContent==='أسمعك الآن…')fail()}};r.start();$('#feedback').textContent='أسمعك الآن…'}catch{fail()}}
 function finish(){
  let fresh=!s.done.includes(id),quick=mode==='quick'
  s.daily[day()]=(s.daily[day()]||0)+1
+ if(mode==='personal'){save();set('<div class=panel><small>أحسنت!</small><div class=en>'+answer+'</div>'+data[id][3]+btn('السؤال التالي','start('+personal[(personal.indexOf(id)+1)%personal.length]+',0,&quot;personal&quot;)','primary')+btn('أسئلة عنّي','myQuestions()')+'</div>');return}
  if(!quick){if(fresh)s.done.push(id);if(!missed)s.errors=s.errors.filter(i=>i!==id);s.next=Array.from({length:36},(_,i)=>(i+id+1)%36).find(i=>!s.done.includes(i))??0}
  save();set('<div class=panel><small>✦　'+(!quick&&fresh?'50 XP +':'تم التدريب')+'</small><h1>أحسنت!</h1><div class=en>'+answer+'</div><p>'+data[id][3]+'</p>'+btn(quick?'تدريب آخر':'المهمة التالية',quick?'randomTask('+step+')':'start(s.next)','primary')+btn('الخريطة','home()','link')+'</div>',quick?1:0)
 }
-home()
+boot()
 </script></html>

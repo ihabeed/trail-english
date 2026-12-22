@@ -24,7 +24,9 @@ export async function onRequest({env,request:r,waitUntil}){
  if(action==='me')return send(u)
  const valid=i=>Number.isInteger(i)&&i>=0&&i<36
  if(owner!==u.display||!state||!valid(state.next)||![state.errors,state.done].every(a=>Array.isArray(a)&&a.length<=36&&a.every(valid))||!state.daily||!Object.entries(state.daily).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isSafeInteger(v)&&v>=0))return respond({},400)
- const p=JSON.stringify({next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
+ const profile=state.profile||{}
+ if(typeof profile!=='object'||Array.isArray(profile)||!Object.entries(profile).every(([k,v])=>typeof v==='string'&&['name','city','food','age','hobby','country'].includes(k)&&(!v||(k==='age'?/^\d{1,3}$/.test(v)&&+v>=2&&+v<=119:k==='country'?/^[A-Z]{2}$/.test(v):/^[A-Za-z][A-Za-z ']{0,31}$/.test(v)))))return respond({},400)
+ const p=JSON.stringify({profile,next:state.next,done:[...new Set(state.done)],errors:[...new Set(state.errors)],daily:state.daily})
  const result=await q('UPDATE users SET progress=?,rev=rev+1 WHERE name=? AND rev=?',p,u.name,rev).run()
  return result.meta.changes?respond({rev:rev+1}):respond({},409)
  }
